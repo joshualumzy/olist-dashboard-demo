@@ -1,0 +1,103 @@
+{
+  "ok": true,
+  "available": true,
+  "as_of": "2018-08-22",
+  "pin": {
+    "id": "80145251630b18939ac8a0dd2607ca33",
+    "title": "Weekly deliveries, last 3 months",
+    "answer_id": "097a0e96b77d04fee5370b0925fe4fda",
+    "kind": "rolling",
+    "label": "90 d",
+    "period": "Last 90 days to 21 Aug 2018",
+    "window": "90d",
+    "window_label": "90 d",
+    "windows": [
+      "30d",
+      "90d",
+      "12mo",
+      "ytd"
+    ],
+    "window_labels": {
+      "30d": "30 d",
+      "90d": "90 d",
+      "12mo": "12 mo",
+      "ytd": "Year to date"
+    },
+    "chart": {
+      "type": "line",
+      "x": "week_start",
+      "y": "deliveries",
+      "labels": {
+        "week_start": "Week starting",
+        "deliveries": "Deliveries"
+      }
+    },
+    "evidence": "Data as of 22 Aug 2018. Counted deliveries completed before the cutoff. Dates use the delivery date."
+  },
+  "table": {
+    "columns": [
+      "week_start",
+      "deliveries"
+    ],
+    "rows": [
+      {
+        "week_start": "2018-05-21",
+        "deliveries": 422
+      },
+      {
+        "week_start": "2018-05-28",
+        "deliveries": 634
+      },
+      {
+        "week_start": "2018-06-04",
+        "deliveries": 1772
+      },
+      {
+        "week_start": "2018-06-11",
+        "deliveries": 1514
+      },
+      {
+        "week_start": "2018-06-18",
+        "deliveries": 1678
+      },
+      {
+        "week_start": "2018-06-25",
+        "deliveries": 1536
+      },
+      {
+        "week_start": "2018-07-02",
+        "deliveries": 1414
+      },
+      {
+        "week_start": "2018-07-09",
+        "deliveries": 1482
+      },
+      {
+        "week_start": "2018-07-16",
+        "deliveries": 367
+      },
+      {
+        "week_start": "2018-07-23",
+        "deliveries": 1840
+      },
+      {
+        "week_start": "2018-07-30",
+        "deliveries": 1697
+      },
+      {
+        "week_start": "2018-08-06",
+        "deliveries": 1778
+      },
+      {
+        "week_start": "2018-08-13",
+        "deliveries": 2021
+      },
+      {
+        "week_start": "2018-08-20",
+        "deliveries": 773
+      }
+    ]
+  },
+  "partial": false,
+  "note": ""
+}

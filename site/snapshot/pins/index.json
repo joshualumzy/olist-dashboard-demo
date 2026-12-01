@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "as_of": "2018-08-22",
+  "answers": {
+    "1b696447a46acfd32b4c6f0c40f35b63": {
+      "pin_id": "a9e98a7636eed671c9b31bfc5e0579c7",
+      "title": "Highest late-delivery rates by state",
+      "files": {
+        "": "pins/1b696447a46acfd32b4c6f0c40f35b63.json",
+        "30d": "pins/1b696447a46acfd32b4c6f0c40f35b63.30d.json",
+        "90d": "pins/1b696447a46acfd32b4c6f0c40f35b63.90d.json",
+        "12mo": "pins/1b696447a46acfd32b4c6f0c40f35b63.12mo.json",
+        "ytd": "pins/1b696447a46acfd32b4c6f0c40f35b63.ytd.json"
+      }
+    },
+    "d3ea193fd9c874ca61cd2e580677804e": {
+      "pin_id": "a3cb4c6a466e28c1fc0919d4acdd4713",
+      "title": "Late deliveries score lower reviews",
+      "files": {
+        "": "pins/d3ea193fd9c874ca61cd2e580677804e.json"
+      }
+    },
+    "199992e7ed697dd25264491282cf2128": {
+      "pin_id": "192a3d2713b36b68fb244d3d2f81ea06",
+      "title": "Most late deliveries by category",
+      "files": {
+        "": "pins/199992e7ed697dd25264491282cf2128.json",
+        "30d": "pins/199992e7ed697dd25264491282cf2128.30d.json",
+        "90d": "pins/199992e7ed697dd25264491282cf2128.90d.json",
+        "12mo": "pins/199992e7ed697dd25264491282cf2128.12mo.json",
+        "ytd": "pins/199992e7ed697dd25264491282cf2128.ytd.json"
+      }
+    },
+    "097a0e96b77d04fee5370b0925fe4fda": {
+      "pin_id": "0d8ee042c4566b251a390c4c193b4817",
+      "title": "Weekly deliveries, last 3 months",
+      "files": {
+        "": "pins/097a0e96b77d04fee5370b0925fe4fda.json",
+        "30d": "pins/097a0e96b77d04fee5370b0925fe4fda.30d.json",
+        "90d": "pins/097a0e96b77d04fee5370b0925fe4fda.90d.json",
+        "12mo": "pins/097a0e96b77d04fee5370b0925fe4fda.12mo.json",
+        "ytd": "pins/097a0e96b77d04fee5370b0925fe4fda.ytd.json"
+      }
+    }
+  },
+  "by_pin_id": {
+    "a9e98a7636eed671c9b31bfc5e0579c7": "1b696447a46acfd32b4c6f0c40f35b63",
+    "a3cb4c6a466e28c1fc0919d4acdd4713": "d3ea193fd9c874ca61cd2e580677804e",
+    "192a3d2713b36b68fb244d3d2f81ea06": "199992e7ed697dd25264491282cf2128",
+    "0d8ee042c4566b251a390c4c193b4817": "097a0e96b77d04fee5370b0925fe4fda"
+  }
+}

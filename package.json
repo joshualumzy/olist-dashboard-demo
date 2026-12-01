@@ -1,0 +1,17 @@
+{
+  "name": "olist-dashboard-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Static snapshot of the Olist operations dashboard (22 Aug 2018).",
+  "scripts": {
+    "capture": "node capture/capture.mjs",
+    "test": "node tests/click_through.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.0"
+  },
+  "dependencies": {
+    "driver.js": "^1.14.0"
+  }
+}

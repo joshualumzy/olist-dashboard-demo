@@ -1,0 +1,83 @@
+{
+  "ok": true,
+  "available": true,
+  "as_of": "2018-08-22",
+  "pin": {
+    "id": "a7d9f5a23f018e28b2df9281b611144b",
+    "title": "Most late deliveries by category",
+    "answer_id": "199992e7ed697dd25264491282cf2128",
+    "kind": "rolling",
+    "label": "last 3 months",
+    "period": "Last 3 months to 21 Aug 2018",
+    "window": null,
+    "window_label": "last 3 months",
+    "windows": [
+      "30d",
+      "90d",
+      "12mo",
+      "ytd"
+    ],
+    "window_labels": {
+      "30d": "30 d",
+      "90d": "90 d",
+      "12mo": "12 mo",
+      "ytd": "Year to date"
+    },
+    "chart": {
+      "type": "bar",
+      "x": "category",
+      "y": "late_deliveries"
+    },
+    "evidence": "Data as of 22 Aug 2018. Counted deliveries completed before the cutoff. Dates use the delivery date."
+  },
+  "table": {
+    "columns": [
+      "category",
+      "late_deliveries"
+    ],
+    "rows": [
+      {
+        "category": "Health beauty",
+        "late_deliveries": 183
+      },
+      {
+        "category": "Watches gifts",
+        "late_deliveries": 90
+      },
+      {
+        "category": "Housewares",
+        "late_deliveries": 71
+      },
+      {
+        "category": "Bed bath table",
+        "late_deliveries": 71
+      },
+      {
+        "category": "Sports leisure",
+        "late_deliveries": 57
+      },
+      {
+        "category": "Auto",
+        "late_deliveries": 57
+      },
+      {
+        "category": "Furniture decor",
+        "late_deliveries": 54
+      },
+      {
+        "category": "Computers accessories",
+        "late_deliveries": 44
+      },
+      {
+        "category": "Baby",
+        "late_deliveries": 40
+      },
+      {
+        "category": "Perfumery",
+        "late_deliveries": 34
+      }
+    ]
+  },
+  "partial": false,
+  "note": ""
+}

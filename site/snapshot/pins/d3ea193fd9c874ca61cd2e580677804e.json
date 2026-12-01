@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "available": true,
+  "as_of": "2018-08-22",
+  "pin": {
+    "id": "7a2d8b969dfcb33100d3f2b7beeca9df",
+    "title": "Late deliveries score lower reviews",
+    "answer_id": "d3ea193fd9c874ca61cd2e580677804e",
+    "kind": "all",
+    "label": "All history to 21 Aug 2018",
+    "period": "All history to 21 Aug 2018",
+    "window": null,
+    "window_label": "All history to 21 Aug 2018",
+    "windows": [],
+    "window_labels": {
+      "30d": "30 d",
+      "90d": "90 d",
+      "12mo": "12 mo",
+      "ytd": "Year to date"
+    },
+    "chart": {
+      "type": "bar",
+      "x": "delivery_status",
+      "y": "avg_review_score"
+    },
+    "evidence": "Data as of 22 Aug 2018. Counted deliveries completed before the cutoff. Dates use the delivery date."
+  },
+  "table": {
+    "columns": [
+      "delivery_status",
+      "avg_review_score",
+      "reviewed_orders"
+    ],
+    "rows": [
+      {
+        "delivery_status": "Late",
+        "avg_review_score": 2.25,
+        "reviewed_orders": 6138
+      },
+      {
+        "delivery_status": "On time",
+        "avg_review_score": 4.29,
+        "reviewed_orders": 86018
+      }
+    ]
+  },
+  "partial": false,
+  "note": ""
+}
