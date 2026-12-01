@@ -1,0 +1,259 @@
+{
+  "ok": true,
+  "available": true,
+  "as_of": "2018-08-22",
+  "pin": {
+    "id": "80145251630b18939ac8a0dd2607ca33",
+    "title": "Weekly deliveries, last 3 months",
+    "answer_id": "097a0e96b77d04fee5370b0925fe4fda",
+    "kind": "rolling",
+    "label": "12 mo",
+    "period": "Last 12 months to 21 Aug 2018",
+    "window": "12mo",
+    "window_label": "12 mo",
+    "windows": [
+      "30d",
+      "90d",
+      "12mo",
+      "ytd"
+    ],
+    "window_labels": {
+      "30d": "30 d",
+      "90d": "90 d",
+      "12mo": "12 mo",
+      "ytd": "Year to date"
+    },
+    "chart": {
+      "type": "line",
+      "x": "week_start",
+      "y": "deliveries",
+      "labels": {
+        "week_start": "Week starting",
+        "deliveries": "Deliveries"
+      }
+    },
+    "evidence": "Data as of 22 Aug 2018. Counted deliveries completed before the cutoff. Dates use the delivery date."
+  },
+  "table": {
+    "columns": [
+      "week_start",
+      "deliveries"
+    ],
+    "rows": [
+      {
+        "week_start": "2017-08-21",
+        "deliveries": 814
+      },
+      {
+        "week_start": "2017-08-28",
+        "deliveries": 909
+      },
+      {
+        "week_start": "2017-09-04",
+        "deliveries": 752
+      },
+      {
+        "week_start": "2017-09-11",
+        "deliveries": 1048
+      },
+      {
+        "week_start": "2017-09-18",
+        "deliveries": 1049
+      },
+      {
+        "week_start": "2017-09-25",
+        "deliveries": 965
+      },
+      {
+        "week_start": "2017-10-02",
+        "deliveries": 926
+      },
+      {
+        "week_start": "2017-10-09",
+        "deliveries": 908
+      },
+      {
+        "week_start": "2017-10-16",
+        "deliveries": 1093
+      },
+      {
+        "week_start": "2017-10-23",
+        "deliveries": 1135
+      },
+      {
+        "week_start": "2017-10-30",
+        "deliveries": 863
+      },
+      {
+        "week_start": "2017-11-06",
+        "deliveries": 958
+      },
+      {
+        "week_start": "2017-11-13",
+        "deliveries": 872
+      },
+      {
+        "week_start": "2017-11-20",
+        "deliveries": 1301
+      },
+      {
+        "week_start": "2017-11-27",
+        "deliveries": 1534
+      },
+      {
+        "week_start": "2017-12-04",
+        "deliveries": 1740
+      },
+      {
+        "week_start": "2017-12-11",
+        "deliveries": 1850
+      },
+      {
+        "week_start": "2017-12-18",
+        "deliveries": 1815
+      },
+      {
+        "week_start": "2017-12-25",
+        "deliveries": 1335
+      },
+      {
+        "week_start": "2018-01-01",
+        "deliveries": 1043
+      },
+      {
+        "week_start": "2018-01-08",
+        "deliveries": 1493
+      },
+      {
+        "week_start": "2018-01-15",
+        "deliveries": 1373
+      },
+      {
+        "week_start": "2018-01-22",
+        "deliveries": 1709
+      },
+      {
+        "week_start": "2018-01-29",
+        "deliveries": 1662
+      },
+      {
+        "week_start": "2018-02-05",
+        "deliveries": 1392
+      },
+      {
+        "week_start": "2018-02-12",
+        "deliveries": 1156
+      },
+      {
+        "week_start": "2018-02-19",
+        "deliveries": 1696
+      },
+      {
+        "week_start": "2018-02-26",
+        "deliveries": 1555
+      },
+      {
+        "week_start": "2018-03-05",
+        "deliveries": 1567
+      },
+      {
+        "week_start": "2018-03-12",
+        "deliveries": 1483
+      },
+      {
+        "week_start": "2018-03-19",
+        "deliveries": 1643
+      },
+      {
+        "week_start": "2018-03-26",
+        "deliveries": 1504
+      },
+      {
+        "week_start": "2018-04-02",
+        "deliveries": 1995
+      },
+      {
+        "week_start": "2018-04-09",
+        "deliveries": 1963
+      },
+      {
+        "week_start": "2018-04-16",
+        "deliveries": 1709
+      },
+      {
+        "week_start": "2018-04-23",
+        "deliveries": 1793
+      },
+      {
+        "week_start": "2018-04-30",
+        "deliveries": 1711
+      },
+      {
+        "week_start": "2018-05-07",
+        "deliveries": 1923
+      },
+      {
+        "week_start": "2018-05-14",
+        "deliveries": 2073
+      },
+      {
+        "week_start": "2018-05-21",
+        "deliveries": 1494
+      },
+      {
+        "week_start": "2018-05-28",
+        "deliveries": 634
+      },
+      {
+        "week_start": "2018-06-04",
+        "deliveries": 1772
+      },
+      {
+        "week_start": "2018-06-11",
+        "deliveries": 1514
+      },
+      {
+        "week_start": "2018-06-18",
+        "deliveries": 1678
+      },
+      {
+        "week_start": "2018-06-25",
+        "deliveries": 1536
+      },
+      {
+        "week_start": "2018-07-02",
+        "deliveries": 1414
+      },
+      {
+        "week_start": "2018-07-09",
+        "deliveries": 1482
+      },
+      {
+        "week_start": "2018-07-16",
+        "deliveries": 367
+      },
+      {
+        "week_start": "2018-07-23",
+        "deliveries": 1840
+      },
+      {
+        "week_start": "2018-07-30",
+        "deliveries": 1697
+      },
+      {
+        "week_start": "2018-08-06",
+        "deliveries": 1778
+      },
+      {
+        "week_start": "2018-08-13",
+        "deliveries": 2021
+      },
+      {
+        "week_start": "2018-08-20",
+        "deliveries": 773
+      }
+    ]
+  },
+  "partial": false,
+  "note": ""
+}

@@ -1,0 +1,4223 @@
+[
+  {
+    "name": "checkout_eta",
+    "title": "Delivery time at checkout",
+    "purpose": "Estimated days from purchase to customer delivery, shown when the order is placed.",
+    "kind": "regression",
+    "version": 1,
+    "candidate": "ridge_1000",
+    "param_summary": "ridge, alpha 1000",
+    "params": {
+      "family": "ridge",
+      "alpha": "1000.0",
+      "numeric_imputer": "median",
+      "numeric_scaler": "standard",
+      "categorical_encoder": "one_hot",
+      "purchase_hour": "sin_cos",
+      "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+      "random_state": "42"
+    },
+    "train_cutoff": "2018-05-26",
+    "review_share_percent": null,
+    "primary_metric": "mae",
+    "primary_label": "MAE (days)",
+    "lower_is_better": true,
+    "metrics": {
+      "train": {
+        "mae": 5.254272497709825,
+        "rmse": 8.437824310042803,
+        "r2": 0.2574861955881473,
+        "mean_signed_error": 1.1818801170942132e-14
+      },
+      "validation": {
+        "mean": {
+          "mae": 5.7568334534820425,
+          "rmse": 9.308559268275122,
+          "r2": 0.18139771692472992
+        },
+        "windows": [
+          {
+            "window": 0,
+            "mae": 4.000272910705081,
+            "rmse": 6.503014499515864,
+            "r2": 0.261248403175366
+          },
+          {
+            "window": 1,
+            "mae": 6.632036989164825,
+            "rmse": 11.044049674372438,
+            "r2": 0.06509876254563207
+          },
+          {
+            "window": 2,
+            "mae": 5.285015235723741,
+            "rmse": 8.719331567155939,
+            "r2": 0.22868757443671195
+          },
+          {
+            "window": 3,
+            "mae": 5.74004902279046,
+            "rmse": 9.232925533240675,
+            "r2": 0.20211052037555743
+          },
+          {
+            "window": 4,
+            "mae": 7.126793109026104,
+            "rmse": 11.043475067090696,
+            "r2": 0.14984332409038215
+          }
+        ]
+      },
+      "test": {
+        "overall": {
+          "mae": 5.114008700075504,
+          "rmse": 6.54266726698552,
+          "r2": -0.22354911797964183,
+          "mean_signed_error": 3.7680896094337917
+        },
+        "months": [
+          {
+            "month": "2018-05",
+            "metrics": {
+              "mae": 4.4798116834196495,
+              "rmse": 5.76851024404619,
+              "r2": 0.3045563215992235,
+              "mean_signed_error": 2.7160391290253068
+            }
+          },
+          {
+            "month": "2018-06",
+            "metrics": {
+              "mae": 5.74263511874263,
+              "rmse": 7.288014128945431,
+              "r2": -0.21516192765137165,
+              "mean_signed_error": 4.519956230151496
+            }
+          },
+          {
+            "month": "2018-07",
+            "metrics": {
+              "mae": 5.266357456564887,
+              "rmse": 6.74623707464125,
+              "r2": -0.17949155998761834,
+              "mean_signed_error": 3.6820722744553818
+            }
+          },
+          {
+            "month": "2018-08",
+            "metrics": {
+              "mae": 4.439001861141237,
+              "rmse": 5.606463150201919,
+              "r2": -0.6675761888414184,
+              "mean_signed_error": 3.2561716154755285
+            }
+          }
+        ]
+      }
+    },
+    "grid": [
+      {
+        "name": "linear_baseline",
+        "validation_mean": 5.860312872410603,
+        "validation_se": 0.5682021148705761,
+        "gap_to_best": 0.10347941892856038,
+        "gap_signed": 0.10347941892856038,
+        "se_of_gap": 0.03153160740855988,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "linear",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+        }
+      },
+      {
+        "name": "ridge_0.01",
+        "validation_mean": 5.8602582248552775,
+        "validation_se": 0.5682537439763751,
+        "gap_to_best": 0.10342477137323502,
+        "gap_signed": 0.10342477137323502,
+        "se_of_gap": 0.03159697431713734,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": true,
+        "tuning_value": 0.01,
+        "params": {
+          "family": "ridge",
+          "alpha": "0.01",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "ridge_0.1",
+        "validation_mean": 5.860039079331844,
+        "validation_se": 0.5683126658069421,
+        "gap_to_best": 0.10320562584980131,
+        "gap_signed": 0.10320562584980131,
+        "se_of_gap": 0.031687718101062926,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": 0.1,
+        "params": {
+          "family": "ridge",
+          "alpha": "0.1",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "ridge_1",
+        "validation_mean": 5.858245718303063,
+        "validation_se": 0.5683771066444957,
+        "gap_to_best": 0.10141226482102095,
+        "gap_signed": 0.10141226482102095,
+        "se_of_gap": 0.03179257663362386,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": 1,
+        "params": {
+          "family": "ridge",
+          "alpha": "1.0",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "ridge_10",
+        "validation_mean": 5.848423956765368,
+        "validation_se": 0.5691910592747601,
+        "gap_to_best": 0.0915905032833253,
+        "gap_signed": 0.0915905032833253,
+        "se_of_gap": 0.03222281952743036,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": 10,
+        "params": {
+          "family": "ridge",
+          "alpha": "10.0",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "ridge_100",
+        "validation_mean": 5.808535091853213,
+        "validation_se": 0.5648854457837182,
+        "gap_to_best": 0.05170163837117059,
+        "gap_signed": 0.05170163837117059,
+        "se_of_gap": 0.025005425713252163,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": 100,
+        "params": {
+          "family": "ridge",
+          "alpha": "100.0",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "ridge_1000",
+        "validation_mean": 5.7568334534820425,
+        "validation_se": 0.5454892196392702,
+        "gap_to_best": 0,
+        "gap_signed": 0,
+        "se_of_gap": 0,
+        "within_one_se": true,
+        "selected": true,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": 1000,
+        "params": {
+          "family": "ridge",
+          "alpha": "1000.0",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "ridge_10000",
+        "validation_mean": 5.800858677578754,
+        "validation_se": 0.5385566071834096,
+        "gap_to_best": 0.04402522409671139,
+        "gap_signed": 0.04402522409671139,
+        "se_of_gap": 0.011129844449873789,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": 10000,
+        "params": {
+          "family": "ridge",
+          "alpha": "10000.0",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "ridge_100000",
+        "validation_mean": 6.204697403106939,
+        "validation_se": 0.5490268789896364,
+        "gap_to_best": 0.44786394962489684,
+        "gap_signed": 0.44786394962489684,
+        "se_of_gap": 0.012392099268754994,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": true,
+        "tuning_value": 100000,
+        "params": {
+          "family": "ridge",
+          "alpha": "100000.0",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "tree_depth6",
+        "validation_mean": 5.932524868421388,
+        "validation_se": 0.5462162441034201,
+        "gap_to_best": 0.1756914149393456,
+        "gap_signed": 0.1756914149393456,
+        "se_of_gap": 0.02916677819592106,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "tree",
+          "max_depth": "6",
+          "min_samples_leaf": "50",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "tree_baseline",
+        "validation_mean": 7.754225048639677,
+        "validation_se": 0.5664047178285142,
+        "gap_to_best": 1.9973915951576346,
+        "gap_signed": 1.9973915951576346,
+        "se_of_gap": 0.04049576137496103,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "tree",
+          "max_depth": "None",
+          "min_samples_leaf": "1",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "forest_leaf20",
+        "validation_mean": 5.782851401162271,
+        "validation_se": 0.5539826437358273,
+        "gap_to_best": 0.026017947680228914,
+        "gap_signed": 0.026017947680228914,
+        "se_of_gap": 0.018691465826384195,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "forest",
+          "max_depth": "None",
+          "min_samples_leaf": "20",
+          "random_state": "42",
+          "n_estimators": "200",
+          "max_features": "sqrt",
+          "n_jobs": "1"
+        }
+      },
+      {
+        "name": "boost_baseline",
+        "validation_mean": 5.830217609859458,
+        "validation_se": 0.5527879668717317,
+        "gap_to_best": 0.0733841563774158,
+        "gap_signed": 0.0733841563774158,
+        "se_of_gap": 0.015654785202469396,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "boost",
+          "random_state": "42",
+          "numeric_imputer": "median",
+          "categorical_encoder": "ordinal"
+        }
+      },
+      {
+        "name": "boost_slow",
+        "validation_mean": 5.81612017598771,
+        "validation_se": 0.5535589689989744,
+        "gap_to_best": 0.05928672250566791,
+        "gap_signed": 0.05928672250566791,
+        "se_of_gap": 0.016452355879935127,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "boost",
+          "learning_rate": "0.05",
+          "max_iter": "300",
+          "min_samples_leaf": "40",
+          "random_state": "42",
+          "numeric_imputer": "median",
+          "categorical_encoder": "ordinal"
+        }
+      }
+    ],
+    "best_candidate": "ridge_1000",
+    "ladders": {
+      "Linear": [
+        {
+          "candidate": "linear_baseline",
+          "run_id": "611ec7d9abb34752908c95a502032639",
+          "rung": 0,
+          "type": "linear",
+          "label": "Linear",
+          "description": "Linear regression on every available input.",
+          "short_label": "Linear",
+          "params": {
+            "family": "linear",
+            "numeric_imputer": "median",
+            "numeric_scaler": "standard",
+            "categorical_encoder": "one_hot",
+            "purchase_hour": "sin_cos",
+            "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          "train": {
+            "mae": 5.230593300330626,
+            "rmse": 8.399872655904538,
+            "r2": 0.2641505329547824
+          },
+          "validation": {
+            "mean": {
+              "mae": 5.860312872410602,
+              "rmse": 9.463760996539012,
+              "r2": 0.15535359403901686
+            },
+            "se": {
+              "mae": 0.5682021148705761,
+              "rmse": 0.8755741630601173,
+              "r2": 0.03618230512127571
+            },
+            "windows": [
+              {
+                "window": 0,
+                "mae": 3.998681617481341,
+                "rmse": 6.492449988910488,
+                "r2": 0.26364674001340516
+              },
+              {
+                "window": 1,
+                "mae": 6.706104299833513,
+                "rmse": 11.110246970938338,
+                "r2": 0.053857702901764504
+              },
+              {
+                "window": 2,
+                "mae": 5.397364277146853,
+                "rmse": 8.902137102629077,
+                "r2": 0.19600657069893213
+              },
+              {
+                "window": 3,
+                "mae": 5.903894681879659,
+                "rmse": 9.485510838413102,
+                "r2": 0.15785762190149433
+              },
+              {
+                "window": 4,
+                "mae": 7.295519485711646,
+                "rmse": 11.328460081804048,
+                "r2": 0.10539933467948814
+              }
+            ]
+          },
+          "test": {
+            "mae": 4.964258787801161,
+            "rmse": 6.38627391436644,
+            "r2": -0.16575375590064922
+          },
+          "test_gap_vs_headline": 0.2350092690623411,
+          "test_gap_low_vs_headline": 0.003299705014888277,
+          "test_gap_high_vs_headline": 0.43538325000158923,
+          "test_gap_verdict": "better",
+          "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+        },
+        {
+          "candidate": "ridge_1000",
+          "run_id": "8171b9ced75645308d438de293e53c31",
+          "rung": 1,
+          "type": "ridge",
+          "label": "Ridge",
+          "description": "Linear regression with an L2 penalty (alpha 1000).",
+          "short_label": "Ridge",
+          "params": {
+            "family": "ridge",
+            "alpha": "1000.0",
+            "numeric_imputer": "median",
+            "numeric_scaler": "standard",
+            "categorical_encoder": "one_hot",
+            "purchase_hour": "sin_cos",
+            "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+            "random_state": "42"
+          },
+          "train": {
+            "mae": 5.254272497709825,
+            "rmse": 8.437824310042803,
+            "r2": 0.25748619558814734
+          },
+          "validation": {
+            "mean": {
+              "mae": 5.7568334534820425,
+              "rmse": 9.308559268275122,
+              "r2": 0.18139771692472992
+            },
+            "se": {
+              "mae": 0.5454892196392702,
+              "rmse": 0.8439742583097427,
+              "r2": 0.03432390525698491
+            },
+            "windows": [
+              {
+                "window": 0,
+                "mae": 4.000272910705081,
+                "rmse": 6.503014499515864,
+                "r2": 0.261248403175366
+              },
+              {
+                "window": 1,
+                "mae": 6.632036989164825,
+                "rmse": 11.044049674372438,
+                "r2": 0.06509876254563207
+              },
+              {
+                "window": 2,
+                "mae": 5.285015235723741,
+                "rmse": 8.719331567155939,
+                "r2": 0.22868757443671195
+              },
+              {
+                "window": 3,
+                "mae": 5.74004902279046,
+                "rmse": 9.232925533240675,
+                "r2": 0.20211052037555743
+              },
+              {
+                "window": 4,
+                "mae": 7.126793109026104,
+                "rmse": 11.043475067090696,
+                "r2": 0.14984332409038215
+              }
+            ]
+          },
+          "test": {
+            "mae": 5.114008700075504,
+            "rmse": 6.54266726698552,
+            "r2": -0.22354911797964183
+          },
+          "test_gap_vs_headline": 0.08525935678799801,
+          "test_gap_low_vs_headline": -0.19482728413103334,
+          "test_gap_high_vs_headline": 0.32364195009746854,
+          "test_gap_verdict": "level",
+          "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+        }
+      ],
+      "Tree": [
+        {
+          "candidate": "tree_baseline",
+          "run_id": "6acb19e021484fa5b77f59c1c40ad429",
+          "rung": 0,
+          "type": "tree",
+          "label": "Full-depth tree",
+          "description": "One unconstrained decision tree.",
+          "short_label": "Full-depth tree",
+          "params": {
+            "family": "tree",
+            "max_depth": "None",
+            "min_samples_leaf": "1",
+            "random_state": "42"
+          },
+          "train": {
+            "mae": 0.0008488596732168408,
+            "rmse": 0.07252276173716465,
+            "r2": 0.9999451480282522
+          },
+          "validation": {
+            "mean": {
+              "mae": 7.754225048639678,
+              "rmse": 12.220432971940955,
+              "r2": -0.4549702207233143
+            },
+            "se": {
+              "mae": 0.5664047178285142,
+              "rmse": 0.6538743558541974,
+              "r2": 0.10723048675604757
+            },
+            "windows": [
+              {
+                "window": 0,
+                "mae": 5.975207502588938,
+                "rmse": 10.37848433809078,
+                "r2": -0.881641385377741
+              },
+              {
+                "window": 1,
+                "mae": 8.569792676980855,
+                "rmse": 13.43945884049925,
+                "r2": -0.38443507920460696
+              },
+              {
+                "window": 2,
+                "mae": 7.188662500091362,
+                "rmse": 11.46325817315317,
+                "r2": -0.3331532920982958
+              },
+              {
+                "window": 3,
+                "mae": 7.777977765169788,
+                "rmse": 11.874483127579822,
+                "r2": -0.3197555670384973
+              },
+              {
+                "window": 4,
+                "mae": 9.259484798367446,
+                "rmse": 13.94648038038175,
+                "r2": -0.3558657798974303
+              }
+            ]
+          },
+          "test": {
+            "mae": 6.3676125875127605,
+            "rmse": 9.973300175055623,
+            "r2": -1.8430828824581087
+          },
+          "test_gap_vs_headline": -1.1683445306492581,
+          "test_gap_low_vs_headline": -1.4456426496786365,
+          "test_gap_high_vs_headline": -0.8888681435202241,
+          "test_gap_verdict": "worse",
+          "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+        },
+        {
+          "candidate": "tree_depth6",
+          "run_id": "fc8ec8f5385945ce8008080abaf2b00d",
+          "rung": 1,
+          "type": "shallow_tree",
+          "label": "Shallow tree",
+          "description": "Decision tree limited to depth 6 with at least 50 rows per leaf.",
+          "short_label": "Shallow tree",
+          "params": {
+            "family": "tree",
+            "max_depth": "6",
+            "min_samples_leaf": "50",
+            "random_state": "42"
+          },
+          "train": {
+            "mae": 5.221234300851524,
+            "rmse": 8.373504180176846,
+            "r2": 0.26876316811340184
+          },
+          "validation": {
+            "mean": {
+              "mae": 5.932524868421387,
+              "rmse": 9.504853784102817,
+              "r2": 0.14430757805182068
+            },
+            "se": {
+              "mae": 0.5462162441034201,
+              "rmse": 0.8268427513913227,
+              "r2": 0.03364073933795593
+            },
+            "windows": [
+              {
+                "window": 0,
+                "mae": 4.150160551445764,
+                "rmse": 6.750140986478473,
+                "r2": 0.20403370956815614
+              },
+              {
+                "window": 1,
+                "mae": 6.874215329945003,
+                "rmse": 11.324607393155429,
+                "r2": 0.016995873034048814
+              },
+              {
+                "window": 2,
+                "mae": 5.534000704220933,
+                "rmse": 9.068669999972766,
+                "r2": 0.1656444877268073
+              },
+              {
+                "window": 3,
+                "mae": 5.853263074049304,
+                "rmse": 9.284014740897883,
+                "r2": 0.19325605250940348
+              },
+              {
+                "window": 4,
+                "mae": 7.250984682445935,
+                "rmse": 11.096835800009538,
+                "r2": 0.1416077674206877
+              }
+            ]
+          },
+          "test": {
+            "mae": 5.177912692882208,
+            "rmse": 6.798477853722291,
+            "r2": -0.3210982392398747
+          },
+          "test_gap_vs_headline": 0.021355363981294673,
+          "test_gap_low_vs_headline": -0.09623578973871252,
+          "test_gap_high_vs_headline": 0.16313429340885385,
+          "test_gap_verdict": "level",
+          "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+        },
+        {
+          "candidate": "forest_leaf20",
+          "run_id": "4252d68e618c46e9ad65fdbe8e56afe2",
+          "rung": 2,
+          "type": "forest",
+          "label": "Forest",
+          "description": "Random forest of 200 trees with at least 20 rows per leaf.",
+          "short_label": "Forest",
+          "params": {
+            "family": "forest",
+            "max_depth": "None",
+            "min_samples_leaf": "20",
+            "random_state": "42",
+            "n_estimators": "200",
+            "max_features": "sqrt",
+            "n_jobs": "1"
+          },
+          "train": {
+            "mae": 4.889137618279897,
+            "rmse": 7.9389959692985546,
+            "r2": 0.3426831908551691
+          },
+          "validation": {
+            "mean": {
+              "mae": 5.782851401162272,
+              "rmse": 9.339781357139959,
+              "r2": 0.17570393134017206
+            },
+            "se": {
+              "mae": 0.5539826437358273,
+              "rmse": 0.8428676209434579,
+              "r2": 0.03488576381025493
+            },
+            "windows": [
+              {
+                "window": 0,
+                "mae": 3.9723578420131114,
+                "rmse": 6.50881010827667,
+                "r2": 0.25993103778724946
+              },
+              {
+                "window": 1,
+                "mae": 6.697369460466512,
+                "rmse": 11.115677992416837,
+                "r2": 0.0529324714318018
+              },
+              {
+                "window": 2,
+                "mae": 5.356346007288927,
+                "rmse": 8.852963058219956,
+                "r2": 0.2048643121184789
+              },
+              {
+                "window": 3,
+                "mae": 5.748634992936723,
+                "rmse": 9.212228919504785,
+                "r2": 0.2056836244304454
+              },
+              {
+                "window": 4,
+                "mae": 7.139548703106088,
+                "rmse": 11.00922670728154,
+                "r2": 0.15510821093288474
+              }
+            ]
+          },
+          "test": {
+            "mae": 4.975859892061682,
+            "rmse": 6.342976807127008,
+            "r2": -0.15000038633800794
+          },
+          "test_gap_vs_headline": 0.22340816480182024,
+          "test_gap_low_vs_headline": -0.0041447323770201095,
+          "test_gap_high_vs_headline": 0.41498106360499776,
+          "test_gap_verdict": "level",
+          "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+        },
+        {
+          "candidate": "boost_slow",
+          "run_id": "c97d8a3087b344ba92ea6f15fd489722",
+          "rung": 3,
+          "type": "boosting",
+          "label": "Boosting",
+          "description": "Gradient boosting with learning rate 0.05.",
+          "short_label": "Boosting",
+          "params": {
+            "family": "boost",
+            "learning_rate": "0.05",
+            "max_iter": "300",
+            "min_samples_leaf": "40",
+            "random_state": "42",
+            "numeric_imputer": "median",
+            "categorical_encoder": "ordinal"
+          },
+          "train": {
+            "mae": 4.722175800879663,
+            "rmse": 7.599394595842852,
+            "r2": 0.3977156661019643
+          },
+          "validation": {
+            "mean": {
+              "mae": 5.81612017598771,
+              "rmse": 9.444045993682426,
+              "r2": 0.15705282604324025
+            },
+            "se": {
+              "mae": 0.5535589689989744,
+              "rmse": 0.843163876604974,
+              "r2": 0.03254049456115217
+            },
+            "windows": [
+              {
+                "window": 0,
+                "mae": 4.003318033444752,
+                "rmse": 6.60255085941593,
+                "r2": 0.2384603878474021
+              },
+              {
+                "window": 1,
+                "mae": 6.697417906536094,
+                "rmse": 11.1533550710119,
+                "r2": 0.04650133662632305
+              },
+              {
+                "window": 2,
+                "mae": 5.358125691268044,
+                "rmse": 8.902717084911345,
+                "r2": 0.19590180548835967
+              },
+              {
+                "window": 3,
+                "mae": 5.8435987628172965,
+                "rmse": 9.40635760095764,
+                "r2": 0.17185374225596461
+              },
+              {
+                "window": 4,
+                "mae": 7.178140485872366,
+                "rmse": 11.15524935211531,
+                "r2": 0.1325468579981518
+              }
+            ]
+          },
+          "test": {
+            "mae": 4.681706568124517,
+            "rmse": 6.197821906107392,
+            "r2": -0.09796861145229041
+          },
+          "test_gap_vs_headline": 0.517561488738985,
+          "test_gap_low_vs_headline": 0.3100191815351146,
+          "test_gap_high_vs_headline": 0.6931317790530689,
+          "test_gap_verdict": "better",
+          "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+        }
+      ]
+    },
+    "run_counts": {
+      "linear": 1,
+      "ridge": 8,
+      "shallow_tree": 1,
+      "tree": 1,
+      "forest": 1,
+      "boosting": 2
+    },
+    "tracked_runs": 14,
+    "comparison_rows": [
+      {
+        "split": "train",
+        "metric": "mae",
+        "label": "Train MAE (days)"
+      },
+      {
+        "split": "validation",
+        "metric": "mae",
+        "label": "Validation MAE (days)"
+      },
+      {
+        "split": "test",
+        "metric": "mae",
+        "label": "Test MAE (days)"
+      },
+      {
+        "split": "test",
+        "metric": "r2",
+        "label": "Test R²"
+      }
+    ],
+    "has_slack_rule": false,
+    "test_months": [
+      "2018-05",
+      "2018-06",
+      "2018-07",
+      "2018-08"
+    ],
+    "late_rate": null,
+    "champion_line": {
+      "registered_model": "checkout_eta",
+      "champion_version": 1,
+      "total_versions": 1,
+      "candidate_count": 14,
+      "final_run_started_at": "2026-11-01T19:14:30.159000Z"
+    },
+    "benchmark": {
+      "name": "route_typical_days",
+      "label": "Route's average so far",
+      "short_label": "Route's average so far",
+      "short": "Operations rule: the route's average delivery time.",
+      "hover": "Average purchase-to-delivery days on this route (seller's state → customer's state), from all earlier delivered orders.",
+      "definition": "route_typical_days: average purchase-to-delivery days on this seller-state → customer-state route, from all orders delivered before this purchase, shrunk toward the overall average (20 pseudo-orders); the fitting rows' route median fills missing values",
+      "validation": {
+        "mean": {
+          "mae": 6.153824488078483,
+          "rmse": 9.646301398629863,
+          "r2": 0.12004339212075195
+        },
+        "windows": [
+          {
+            "window": 0,
+            "mae": 4.303059265349597,
+            "rmse": 6.725403366241032,
+            "r2": 0.20985706400145887
+          },
+          {
+            "window": 1,
+            "mae": 6.998053645226435,
+            "rmse": 11.346719463656589,
+            "r2": 0.013153359723545588
+          },
+          {
+            "window": 2,
+            "mae": 5.758431168072279,
+            "rmse": 9.254826481761604,
+            "r2": 0.13103856338948905
+          },
+          {
+            "window": 3,
+            "mae": 6.147219801139234,
+            "rmse": 9.618227244664132,
+            "r2": 0.13412711355986517
+          },
+          {
+            "window": 4,
+            "mae": 7.562358560604874,
+            "rmse": 11.286330436825946,
+            "r2": 0.11204085992940105
+          }
+        ]
+      },
+      "test": {
+        "mae": 5.199268056863502,
+        "rmse": 6.478870243856018,
+        "r2": -0.19980399517060943,
+        "mean_signed_error": 3.6484606512380644
+      }
+    },
+    "references": [
+      {
+        "key": "route_typical_days",
+        "label": "Route's average so far",
+        "short": "Operations rule: the route's average delivery time.",
+        "hover": "Average purchase-to-delivery days on this route (seller's state → customer's state), from all earlier delivered orders.",
+        "role": "headline",
+        "definition": "route_typical_days: average purchase-to-delivery days on this seller-state → customer-state route, from all orders delivered before this purchase, shrunk toward the overall average (20 pseudo-orders); the fitting rows' route median fills missing values",
+        "validation": {
+          "mean": {
+            "mae": 6.153824488078483,
+            "rmse": 9.646301398629863,
+            "r2": 0.12004339212075195
+          },
+          "windows": [
+            {
+              "window": 0,
+              "mae": 4.303059265349597,
+              "rmse": 6.725403366241032,
+              "r2": 0.20985706400145887
+            },
+            {
+              "window": 1,
+              "mae": 6.998053645226435,
+              "rmse": 11.346719463656589,
+              "r2": 0.013153359723545588
+            },
+            {
+              "window": 2,
+              "mae": 5.758431168072279,
+              "rmse": 9.254826481761604,
+              "r2": 0.13103856338948905
+            },
+            {
+              "window": 3,
+              "mae": 6.147219801139234,
+              "rmse": 9.618227244664132,
+              "r2": 0.13412711355986517
+            },
+            {
+              "window": 4,
+              "mae": 7.562358560604874,
+              "rmse": 11.286330436825946,
+              "r2": 0.11204085992940105
+            }
+          ]
+        },
+        "test": {
+          "mae": 5.199268056863502,
+          "rmse": 6.478870243856018,
+          "r2": -0.19980399517060943,
+          "mean_signed_error": 3.6484606512380644
+        },
+        "test_gap_vs_headline": null,
+        "test_gap_low_vs_headline": null,
+        "test_gap_high_vs_headline": null,
+        "test_gap_verdict": null,
+        "test_gap_method": null
+      },
+      {
+        "key": "mean_baseline",
+        "label": "Predict the average for everyone",
+        "short": "Predict the average for everyone",
+        "hover": "Predict the training-average delivery time for every order and ignore the route and order details.",
+        "role": "floor",
+        "definition": "predict the training mean of delivery_days for every order",
+        "validation": {
+          "mean": {
+            "mae": 7.214693687035944,
+            "rmse": 10.670604354536737,
+            "r2": -0.07818983160614508
+          },
+          "windows": [
+            {
+              "window": 0,
+              "mae": 5.15632607331636,
+              "rmse": 7.567500758878718,
+              "r2": -0.0004005787580894
+            },
+            {
+              "window": 1,
+              "mae": 7.863710362129131,
+              "rmse": 12.150413421565398,
+              "r2": -0.1315953190357124
+            },
+            {
+              "window": 2,
+              "mae": 6.755657247875382,
+              "rmse": 10.207809300984357,
+              "r2": -0.0571315596082468
+            },
+            {
+              "window": 3,
+              "mae": 7.349523980908353,
+              "rmse": 10.744638128220492,
+              "r2": -0.0805569470860867
+            },
+            {
+              "window": 4,
+              "mae": 8.948250770950498,
+              "rmse": 12.682660163034718,
+              "r2": -0.1212647535425901
+            }
+          ]
+        },
+        "test": {
+          "mae": 6.2672889519978074,
+          "rmse": 7.435996165397096,
+          "r2": -0.5804838183189276,
+          "mean_signed_error": 4.5064980675785975
+        },
+        "test_gap_vs_headline": null,
+        "test_gap_low_vs_headline": null,
+        "test_gap_high_vs_headline": null,
+        "test_gap_verdict": null,
+        "test_gap_method": null
+      }
+    ],
+    "links": {
+      "experiment_id": "1",
+      "run_id": "788a2022afa6403eac54101217330489",
+      "experiment_path": "snapshot/mlflow/run-checkout_eta.html",
+      "run_path": "snapshot/mlflow/run-checkout_eta.html",
+      "compare_path": "snapshot/mlflow/compare-checkout_eta.html"
+    }
+  },
+  {
+    "name": "handover_eta",
+    "title": "Delivery time at carrier handover",
+    "purpose": "Estimated days from purchase to customer delivery, updated once the parcel reaches the carrier.",
+    "kind": "regression",
+    "version": 1,
+    "candidate": "ridge_1000",
+    "param_summary": "ridge, alpha 1000",
+    "params": {
+      "family": "ridge",
+      "alpha": "1000.0",
+      "numeric_imputer": "median",
+      "numeric_scaler": "standard",
+      "categorical_encoder": "one_hot",
+      "purchase_hour": "sin_cos",
+      "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+      "random_state": "42"
+    },
+    "train_cutoff": "2018-05-26",
+    "review_share_percent": null,
+    "primary_metric": "mae",
+    "primary_label": "MAE (days)",
+    "lower_is_better": true,
+    "metrics": {
+      "train": {
+        "mae": 4.594129183597787,
+        "rmse": 7.727741887122072,
+        "r2": 0.3771997314243539,
+        "mean_signed_error": 5.2571772930610435e-15
+      },
+      "validation": {
+        "mean": {
+          "mae": 5.0547768758757075,
+          "rmse": 8.317600117495374,
+          "r2": 0.35094207915679454
+        },
+        "windows": [
+          {
+            "window": 0,
+            "mae": 3.3335761670927426,
+            "rmse": 5.426749013574175,
+            "r2": 0.4855437355641349
+          },
+          {
+            "window": 1,
+            "mae": 5.691321915843313,
+            "rmse": 9.783162255099175,
+            "r2": 0.2663861113226532
+          },
+          {
+            "window": 2,
+            "mae": 4.601374351928947,
+            "rmse": 7.649166928434878,
+            "r2": 0.40640228624414
+          },
+          {
+            "window": 3,
+            "mae": 5.095857819337775,
+            "rmse": 8.360170508402716,
+            "r2": 0.34582439704811574
+          },
+          {
+            "window": 4,
+            "mae": 6.551754125175761,
+            "rmse": 10.368751881965924,
+            "r2": 0.25055386560492876
+          }
+        ]
+      },
+      "test": {
+        "overall": {
+          "mae": 4.199441288329846,
+          "rmse": 5.656753668614396,
+          "r2": 0.08536824868392057,
+          "mean_signed_error": 3.120053851252587
+        },
+        "months": [
+          {
+            "month": "2018-05",
+            "metrics": {
+              "mae": 4.237641112620275,
+              "rmse": 5.506973586233116,
+              "r2": 0.3661877713014624,
+              "mean_signed_error": 2.616802907070134
+            }
+          },
+          {
+            "month": "2018-06",
+            "metrics": {
+              "mae": 5.048601419637695,
+              "rmse": 6.673878405781988,
+              "r2": -0.018995630917188366,
+              "mean_signed_error": 3.9786467110366845
+            }
+          },
+          {
+            "month": "2018-07",
+            "metrics": {
+              "mae": 4.340477624180272,
+              "rmse": 5.84804006913547,
+              "r2": 0.11367638879302977,
+              "mean_signed_error": 3.1479252945359093
+            }
+          },
+          {
+            "month": "2018-08",
+            "metrics": {
+              "mae": 3.243326318329767,
+              "rmse": 4.246288647593564,
+              "r2": 0.043407951593379956,
+              "mean_signed_error": 2.3295245616416316
+            }
+          }
+        ]
+      }
+    },
+    "grid": [
+      {
+        "name": "linear_baseline",
+        "validation_mean": 5.146201978046019,
+        "validation_se": 0.5520162194760493,
+        "gap_to_best": 0.09142510217031141,
+        "gap_signed": 0.09142510217031141,
+        "se_of_gap": 0.015133910457896894,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "linear",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+        }
+      },
+      {
+        "name": "ridge_0.01",
+        "validation_mean": 5.146095248977409,
+        "validation_se": 0.5521089161385682,
+        "gap_to_best": 0.09131837310170177,
+        "gap_signed": 0.09131837310170177,
+        "se_of_gap": 0.015214932495048038,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": true,
+        "tuning_value": 0.01,
+        "params": {
+          "family": "ridge",
+          "alpha": "0.01",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "ridge_0.1",
+        "validation_mean": 5.146020505472675,
+        "validation_se": 0.552071719168492,
+        "gap_to_best": 0.09124362959696786,
+        "gap_signed": 0.09124362959696786,
+        "se_of_gap": 0.015203040338753165,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": 0.1,
+        "params": {
+          "family": "ridge",
+          "alpha": "0.1",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "ridge_1",
+        "validation_mean": 5.14478467483074,
+        "validation_se": 0.5523023942057496,
+        "gap_to_best": 0.09000779895503275,
+        "gap_signed": 0.09000779895503275,
+        "se_of_gap": 0.01539757184396516,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": 1,
+        "params": {
+          "family": "ridge",
+          "alpha": "1.0",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "ridge_10",
+        "validation_mean": 5.136014879330657,
+        "validation_se": 0.5541697210635476,
+        "gap_to_best": 0.08123800345494914,
+        "gap_signed": 0.08123800345494914,
+        "se_of_gap": 0.017244834671728163,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": 10,
+        "params": {
+          "family": "ridge",
+          "alpha": "10.0",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "ridge_100",
+        "validation_mean": 5.098561044315561,
+        "validation_se": 0.5538485764185729,
+        "gap_to_best": 0.043784168439853666,
+        "gap_signed": 0.043784168439853666,
+        "se_of_gap": 0.016111432544569593,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": 100,
+        "params": {
+          "family": "ridge",
+          "alpha": "100.0",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "ridge_1000",
+        "validation_mean": 5.0547768758757075,
+        "validation_se": 0.5392552199738693,
+        "gap_to_best": 0,
+        "gap_signed": 0,
+        "se_of_gap": 0,
+        "within_one_se": true,
+        "selected": true,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": 1000,
+        "params": {
+          "family": "ridge",
+          "alpha": "1000.0",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "ridge_10000",
+        "validation_mean": 5.142170719785558,
+        "validation_se": 0.532572736307657,
+        "gap_to_best": 0.08739384390985094,
+        "gap_signed": 0.08739384390985094,
+        "se_of_gap": 0.023636055364508402,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": 10000,
+        "params": {
+          "family": "ridge",
+          "alpha": "10000.0",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "ridge_100000",
+        "validation_mean": 5.821948892100635,
+        "validation_se": 0.528486041017464,
+        "gap_to_best": 0.7671720162249276,
+        "gap_signed": 0.7671720162249276,
+        "se_of_gap": 0.06485014517996517,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": true,
+        "tuning_value": 100000,
+        "params": {
+          "family": "ridge",
+          "alpha": "100000.0",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "tree_depth6",
+        "validation_mean": 5.313429607237534,
+        "validation_se": 0.541356455161546,
+        "gap_to_best": 0.25865273136182676,
+        "gap_signed": 0.25865273136182676,
+        "se_of_gap": 0.021730304859464835,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "tree",
+          "max_depth": "6",
+          "min_samples_leaf": "50",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "tree_baseline",
+        "validation_mean": 6.887719392174219,
+        "validation_se": 0.5194985350425992,
+        "gap_to_best": 1.8329425162985116,
+        "gap_signed": 1.8329425162985116,
+        "se_of_gap": 0.08625889836273505,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "tree",
+          "max_depth": "None",
+          "min_samples_leaf": "1",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "forest_leaf20",
+        "validation_mean": 5.345795352844421,
+        "validation_se": 0.5568611556872902,
+        "gap_to_best": 0.29101847696871364,
+        "gap_signed": 0.29101847696871364,
+        "se_of_gap": 0.05236604438869892,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "forest",
+          "max_depth": "None",
+          "min_samples_leaf": "20",
+          "random_state": "42",
+          "n_estimators": "200",
+          "max_features": "sqrt",
+          "n_jobs": "1"
+        }
+      },
+      {
+        "name": "boost_baseline",
+        "validation_mean": 5.214455231887596,
+        "validation_se": 0.5616173160771692,
+        "gap_to_best": 0.15967835601188884,
+        "gap_signed": 0.15967835601188884,
+        "se_of_gap": 0.03954995463946323,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "boost",
+          "random_state": "42",
+          "numeric_imputer": "median",
+          "categorical_encoder": "ordinal"
+        }
+      },
+      {
+        "name": "boost_slow",
+        "validation_mean": 5.215336436637951,
+        "validation_se": 0.5617848044842395,
+        "gap_to_best": 0.16055956076224387,
+        "gap_signed": 0.16055956076224387,
+        "se_of_gap": 0.06051481756408987,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "boost",
+          "learning_rate": "0.05",
+          "max_iter": "300",
+          "min_samples_leaf": "40",
+          "random_state": "42",
+          "numeric_imputer": "median",
+          "categorical_encoder": "ordinal"
+        }
+      }
+    ],
+    "best_candidate": "ridge_1000",
+    "ladders": {
+      "Linear": [
+        {
+          "candidate": "linear_baseline",
+          "run_id": "6def45c7e6a54d48a5c52d50db0b1dea",
+          "rung": 0,
+          "type": "linear",
+          "label": "Linear",
+          "description": "Linear regression on every available input.",
+          "short_label": "Linear",
+          "params": {
+            "family": "linear",
+            "numeric_imputer": "median",
+            "numeric_scaler": "standard",
+            "categorical_encoder": "one_hot",
+            "purchase_hour": "sin_cos",
+            "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          "train": {
+            "mae": 4.571587786708701,
+            "rmse": 7.684026858739757,
+            "r2": 0.3842260336106722
+          },
+          "validation": {
+            "mean": {
+              "mae": 5.146201978046019,
+              "rmse": 8.471826029544701,
+              "r2": 0.327119419650973
+            },
+            "se": {
+              "mae": 0.5520162194760493,
+              "rmse": 0.894696616254856,
+              "r2": 0.04687554857865816
+            },
+            "windows": [
+              {
+                "window": 0,
+                "mae": 3.3690141686361477,
+                "rmse": 5.44402460577617,
+                "r2": 0.4822630668009563
+              },
+              {
+                "window": 1,
+                "mae": 5.7951690543912315,
+                "rmse": 9.880757622703227,
+                "r2": 0.25167625834309415
+              },
+              {
+                "window": 2,
+                "mae": 4.6872430300183465,
+                "rmse": 7.857365436810678,
+                "r2": 0.3736488970398556
+              },
+              {
+                "window": 3,
+                "mae": 5.217064218044563,
+                "rmse": 8.592116111849577,
+                "r2": 0.3090217967826726
+              },
+              {
+                "window": 4,
+                "mae": 6.662519419139805,
+                "rmse": 10.584866370583853,
+                "r2": 0.21898707928828642
+              }
+            ]
+          },
+          "test": {
+            "mae": 3.8879918996934353,
+            "rmse": 5.368982652829696,
+            "r2": 0.1760597082524823
+          },
+          "test_gap_vs_headline": -0.12626125909983932,
+          "test_gap_low_vs_headline": -0.21290807573532106,
+          "test_gap_high_vs_headline": -0.020362176244037748,
+          "test_gap_verdict": "worse",
+          "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+        },
+        {
+          "candidate": "ridge_1000",
+          "run_id": "002ac16cfb034328b0c004e97d995564",
+          "rung": 1,
+          "type": "ridge",
+          "label": "Ridge",
+          "description": "Linear regression with an L2 penalty (alpha 1000).",
+          "short_label": "Ridge",
+          "params": {
+            "family": "ridge",
+            "alpha": "1000.0",
+            "numeric_imputer": "median",
+            "numeric_scaler": "standard",
+            "categorical_encoder": "one_hot",
+            "purchase_hour": "sin_cos",
+            "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+            "random_state": "42"
+          },
+          "train": {
+            "mae": 4.594129183597787,
+            "rmse": 7.727741887122072,
+            "r2": 0.3771997314243539
+          },
+          "validation": {
+            "mean": {
+              "mae": 5.054776875875708,
+              "rmse": 8.317600117495374,
+              "r2": 0.3509420791567945
+            },
+            "se": {
+              "mae": 0.5392552199738693,
+              "rmse": 0.8706529507079867,
+              "r2": 0.04384468968098633
+            },
+            "windows": [
+              {
+                "window": 0,
+                "mae": 3.3335761670927426,
+                "rmse": 5.426749013574175,
+                "r2": 0.4855437355641349
+              },
+              {
+                "window": 1,
+                "mae": 5.691321915843313,
+                "rmse": 9.783162255099175,
+                "r2": 0.2663861113226532
+              },
+              {
+                "window": 2,
+                "mae": 4.601374351928947,
+                "rmse": 7.649166928434878,
+                "r2": 0.40640228624414
+              },
+              {
+                "window": 3,
+                "mae": 5.095857819337775,
+                "rmse": 8.360170508402716,
+                "r2": 0.34582439704811574
+              },
+              {
+                "window": 4,
+                "mae": 6.551754125175761,
+                "rmse": 10.368751881965924,
+                "r2": 0.25055386560492876
+              }
+            ]
+          },
+          "test": {
+            "mae": 4.199441288329846,
+            "rmse": 5.656753668614396,
+            "r2": 0.08536824868392057
+          },
+          "test_gap_vs_headline": -0.43771064773625046,
+          "test_gap_low_vs_headline": -0.5405221631253263,
+          "test_gap_high_vs_headline": -0.31305381875120925,
+          "test_gap_verdict": "worse",
+          "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+        }
+      ],
+      "Tree": [
+        {
+          "candidate": "tree_baseline",
+          "run_id": "565e1015bf1148568cc91a58a496ef10",
+          "rung": 0,
+          "type": "tree",
+          "label": "Full-depth tree",
+          "description": "One unconstrained decision tree.",
+          "short_label": "Full-depth tree",
+          "params": {
+            "family": "tree",
+            "max_depth": "None",
+            "min_samples_leaf": "1",
+            "random_state": "42"
+          },
+          "train": {
+            "mae": 0.00001292799966239777,
+            "rmse": 0.0025041471940719993,
+            "r2": 0.9999999346021785
+          },
+          "validation": {
+            "mean": {
+              "mae": 6.887719392174219,
+              "rmse": 11.950547245304481,
+              "r2": -0.4234176174156442
+            },
+            "se": {
+              "mae": 0.5194985350425992,
+              "rmse": 0.4213102818770756,
+              "r2": 0.17757714544361125
+            },
+            "windows": [
+              {
+                "window": 0,
+                "mae": 5.30244347130848,
+                "rmse": 11.048189383297059,
+                "r2": -1.1323142447772985
+              },
+              {
+                "window": 1,
+                "mae": 7.349669705679565,
+                "rmse": 12.670849523419625,
+                "r2": -0.23061016643875587
+              },
+              {
+                "window": 2,
+                "mae": 6.244615189826387,
+                "rmse": 11.237333786573732,
+                "r2": -0.2811220448699421
+              },
+              {
+                "window": 3,
+                "mae": 7.180444428608322,
+                "rmse": 11.589622794657826,
+                "r2": -0.25719508863314844
+              },
+              {
+                "window": 4,
+                "mae": 8.361424165448344,
+                "rmse": 13.20674073857416,
+                "r2": -0.2158465423590763
+              }
+            ]
+          },
+          "test": {
+            "mae": 5.568069644267252,
+            "rmse": 9.128536576052865,
+            "r2": -1.3818480897535803
+          },
+          "test_gap_vs_headline": -1.8063390036736564,
+          "test_gap_low_vs_headline": -2.304662619563855,
+          "test_gap_high_vs_headline": -1.2220416379673804,
+          "test_gap_verdict": "worse",
+          "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+        },
+        {
+          "candidate": "tree_depth6",
+          "run_id": "9ff0a70e01e4436dad2c406eec65c785",
+          "rung": 1,
+          "type": "shallow_tree",
+          "label": "Shallow tree",
+          "description": "Decision tree limited to depth 6 with at least 50 rows per leaf.",
+          "short_label": "Shallow tree",
+          "params": {
+            "family": "tree",
+            "max_depth": "6",
+            "min_samples_leaf": "50",
+            "random_state": "42"
+          },
+          "train": {
+            "mae": 4.6643899422709065,
+            "rmse": 7.797284957015525,
+            "r2": 0.36593995432021176
+          },
+          "validation": {
+            "mean": {
+              "mae": 5.313429607237533,
+              "rmse": 8.633475802423495,
+              "r2": 0.29877454984933854
+            },
+            "se": {
+              "mae": 0.541356455161546,
+              "rmse": 0.84347151017099,
+              "r2": 0.03699720784453796
+            },
+            "windows": [
+              {
+                "window": 0,
+                "mae": 3.5602422480806615,
+                "rmse": 5.803098357739503,
+                "r2": 0.41171354231767454
+              },
+              {
+                "window": 1,
+                "mae": 6.01960154097458,
+                "rmse": 10.152305581733959,
+                "r2": 0.20997943822380993
+              },
+              {
+                "window": 2,
+                "mae": 4.891600025255055,
+                "rmse": 8.093054008962476,
+                "r2": 0.3355094338815223
+              },
+              {
+                "window": 3,
+                "mae": 5.329416835330897,
+                "rmse": 8.583742273727587,
+                "r2": 0.3103679890294532
+              },
+              {
+                "window": 4,
+                "mae": 6.766287386546476,
+                "rmse": 10.535178789953957,
+                "r2": 0.22630234579423292
+              }
+            ]
+          },
+          "test": {
+            "mae": 4.689085719927469,
+            "rmse": 6.1953964590824135,
+            "r2": -0.09710942457584282
+          },
+          "test_gap_vs_headline": -0.9273550793338732,
+          "test_gap_low_vs_headline": -1.3284492004350383,
+          "test_gap_high_vs_headline": -0.47059929337095524,
+          "test_gap_verdict": "worse",
+          "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+        },
+        {
+          "candidate": "forest_leaf20",
+          "run_id": "631cedebfdf14faca0f32180a9219ddc",
+          "rung": 2,
+          "type": "forest",
+          "label": "Forest",
+          "description": "Random forest of 200 trees with at least 20 rows per leaf.",
+          "short_label": "Forest",
+          "params": {
+            "family": "forest",
+            "max_depth": "None",
+            "min_samples_leaf": "20",
+            "random_state": "42",
+            "n_estimators": "200",
+            "max_features": "sqrt",
+            "n_jobs": "1"
+          },
+          "train": {
+            "mae": 4.379098223294595,
+            "rmse": 7.395943767108935,
+            "r2": 0.42953267200763334
+          },
+          "validation": {
+            "mean": {
+              "mae": 5.345795352844421,
+              "rmse": 8.807796979225937,
+              "r2": 0.2698872145118695
+            },
+            "se": {
+              "mae": 0.5568611556872902,
+              "rmse": 0.8616469623028763,
+              "r2": 0.04022981857577673
+            },
+            "windows": [
+              {
+                "window": 0,
+                "mae": 3.530145870615098,
+                "rmse": 5.929186195440717,
+                "r2": 0.38587162261349417
+              },
+              {
+                "window": 1,
+                "mae": 6.169829416822239,
+                "rmse": 10.50801857618984,
+                "r2": 0.15364864150711854
+              },
+              {
+                "window": 2,
+                "mae": 4.933742779681328,
+                "rmse": 8.265633047174397,
+                "r2": 0.3068676257617726
+              },
+              {
+                "window": 3,
+                "mae": 5.315733688214467,
+                "rmse": 8.694045052693063,
+                "r2": 0.2925302974197508
+              },
+              {
+                "window": 4,
+                "mae": 6.779525008888974,
+                "rmse": 10.642102024631665,
+                "r2": 0.21051788525721116
+              }
+            ]
+          },
+          "test": {
+            "mae": 4.452208550298925,
+            "rmse": 5.81164934757792,
+            "r2": 0.0345927744468596
+          },
+          "test_gap_vs_headline": -0.6904779097053293,
+          "test_gap_low_vs_headline": -0.8949815025581322,
+          "test_gap_high_vs_headline": -0.45278809464041825,
+          "test_gap_verdict": "worse",
+          "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+        },
+        {
+          "candidate": "boost_baseline",
+          "run_id": "acd54a63db684eb4a14cc98a31122495",
+          "rung": 3,
+          "type": "boosting",
+          "label": "Boosting",
+          "description": "Gradient boosting.",
+          "short_label": "Boosting",
+          "params": {
+            "family": "boost",
+            "random_state": "42",
+            "numeric_imputer": "median",
+            "categorical_encoder": "ordinal"
+          },
+          "train": {
+            "mae": 4.175218486126993,
+            "rmse": 6.985292587443114,
+            "r2": 0.49112305066648543
+          },
+          "validation": {
+            "mean": {
+              "mae": 5.214455231887597,
+              "rmse": 8.650533313650445,
+              "r2": 0.2966196788849924
+            },
+            "se": {
+              "mae": 0.5616173160771692,
+              "rmse": 0.8774658492639072,
+              "r2": 0.043968906370091314
+            },
+            "windows": [
+              {
+                "window": 0,
+                "mae": 3.420142123982222,
+                "rmse": 5.7564705485922385,
+                "r2": 0.42112930787033975
+              },
+              {
+                "window": 1,
+                "mae": 5.839838788409365,
+                "rmse": 10.021311857451323,
+                "r2": 0.23023495382240844
+              },
+              {
+                "window": 2,
+                "mae": 4.6735301333732275,
+                "rmse": 7.819786685432073,
+                "r2": 0.3796257622332263
+              },
+              {
+                "window": 3,
+                "mae": 5.382645835707612,
+                "rmse": 8.910100470688818,
+                "r2": 0.25693077394607944
+              },
+              {
+                "window": 4,
+                "mae": 6.756119277965562,
+                "rmse": 10.744997006087775,
+                "r2": 0.195177596552908
+              }
+            ]
+          },
+          "test": {
+            "mae": 3.706301441776982,
+            "rmse": 5.249380311447915,
+            "r2": 0.21235990573232966
+          },
+          "test_gap_vs_headline": 0.05542919881661401,
+          "test_gap_low_vs_headline": -0.17413889759238366,
+          "test_gap_high_vs_headline": 0.32862973328186357,
+          "test_gap_verdict": "level",
+          "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+        }
+      ]
+    },
+    "run_counts": {
+      "linear": 1,
+      "ridge": 8,
+      "shallow_tree": 1,
+      "tree": 1,
+      "forest": 1,
+      "boosting": 2
+    },
+    "tracked_runs": 14,
+    "comparison_rows": [
+      {
+        "split": "train",
+        "metric": "mae",
+        "label": "Train MAE (days)"
+      },
+      {
+        "split": "validation",
+        "metric": "mae",
+        "label": "Validation MAE (days)"
+      },
+      {
+        "split": "test",
+        "metric": "mae",
+        "label": "Test MAE (days)"
+      },
+      {
+        "split": "test",
+        "metric": "r2",
+        "label": "Test R²"
+      }
+    ],
+    "has_slack_rule": false,
+    "test_months": [
+      "2018-05",
+      "2018-06",
+      "2018-07",
+      "2018-08"
+    ],
+    "late_rate": null,
+    "champion_line": {
+      "registered_model": "handover_eta",
+      "champion_version": 1,
+      "total_versions": 1,
+      "candidate_count": 14,
+      "final_run_started_at": "2026-11-01T19:20:28.851000Z"
+    },
+    "benchmark": {
+      "name": "elapsed_plus_route_baseline",
+      "label": "Days so far + route time",
+      "short_label": "Days so far + route time",
+      "short": "Operations rule: days so far + the route's average carrier time.",
+      "hover": "Days to reach the carrier, plus the route's average carrier-to-customer days over the last 90 days.",
+      "definition": "handover_days + route_transit_90d_at_handover (median route transit from the fitting rows fills missing values)",
+      "validation": {
+        "mean": {
+          "mae": 5.303855463832328,
+          "rmse": 8.39601559171469,
+          "r2": 0.3369891462968684
+        },
+        "windows": [
+          {
+            "window": 0,
+            "mae": 3.4690186574636823,
+            "rmse": 5.576592993111654,
+            "r2": 0.4567410556333678
+          },
+          {
+            "window": 1,
+            "mae": 5.98788583991875,
+            "rmse": 10.002942416862943,
+            "r2": 0.233054383806826
+          },
+          {
+            "window": 2,
+            "mae": 4.952711881101631,
+            "rmse": 7.862271022563281,
+            "r2": 0.3728665538397019
+          },
+          {
+            "window": 3,
+            "mae": 5.374144494312369,
+            "rmse": 8.447616287161697,
+            "r2": 0.3320677228036797
+          },
+          {
+            "window": 4,
+            "mae": 6.735516446365205,
+            "rmse": 10.090655238873875,
+            "r2": 0.2902160154007666
+          }
+        ]
+      },
+      "test": {
+        "mae": 3.761730640593596,
+        "rmse": 5.240864469977945,
+        "r2": 0.21491334145391483,
+        "mean_signed_error": 2.446611704773747
+      }
+    },
+    "references": [
+      {
+        "key": "elapsed_plus_route_baseline",
+        "label": "Days so far + route time",
+        "short": "Operations rule: days so far + the route's average carrier time.",
+        "hover": "Days to reach the carrier, plus the route's average carrier-to-customer days over the last 90 days.",
+        "role": "headline",
+        "definition": "handover_days + route_transit_90d_at_handover (median route transit from the fitting rows fills missing values)",
+        "validation": {
+          "mean": {
+            "mae": 5.303855463832328,
+            "rmse": 8.39601559171469,
+            "r2": 0.3369891462968684
+          },
+          "windows": [
+            {
+              "window": 0,
+              "mae": 3.4690186574636823,
+              "rmse": 5.576592993111654,
+              "r2": 0.4567410556333678
+            },
+            {
+              "window": 1,
+              "mae": 5.98788583991875,
+              "rmse": 10.002942416862943,
+              "r2": 0.233054383806826
+            },
+            {
+              "window": 2,
+              "mae": 4.952711881101631,
+              "rmse": 7.862271022563281,
+              "r2": 0.3728665538397019
+            },
+            {
+              "window": 3,
+              "mae": 5.374144494312369,
+              "rmse": 8.447616287161697,
+              "r2": 0.3320677228036797
+            },
+            {
+              "window": 4,
+              "mae": 6.735516446365205,
+              "rmse": 10.090655238873875,
+              "r2": 0.2902160154007666
+            }
+          ]
+        },
+        "test": {
+          "mae": 3.761730640593596,
+          "rmse": 5.240864469977945,
+          "r2": 0.21491334145391483,
+          "mean_signed_error": 2.446611704773747
+        },
+        "test_gap_vs_headline": null,
+        "test_gap_low_vs_headline": null,
+        "test_gap_high_vs_headline": null,
+        "test_gap_verdict": null,
+        "test_gap_method": null
+      },
+      {
+        "key": "mean_baseline",
+        "label": "Predict the average for everyone",
+        "short": "Predict the average for everyone",
+        "hover": "Predict the training-average delivery time for every order and ignore the route and order details.",
+        "role": "floor",
+        "definition": "predict the training mean of delivery_days for every order",
+        "validation": {
+          "mean": {
+            "mae": 7.214693687035944,
+            "rmse": 10.670604354536737,
+            "r2": -0.07818983160614508
+          },
+          "windows": [
+            {
+              "window": 0,
+              "mae": 5.15632607331636,
+              "rmse": 7.567500758878718,
+              "r2": -0.0004005787580894
+            },
+            {
+              "window": 1,
+              "mae": 7.863710362129131,
+              "rmse": 12.150413421565398,
+              "r2": -0.1315953190357124
+            },
+            {
+              "window": 2,
+              "mae": 6.755657247875382,
+              "rmse": 10.207809300984357,
+              "r2": -0.0571315596082468
+            },
+            {
+              "window": 3,
+              "mae": 7.349523980908353,
+              "rmse": 10.744638128220492,
+              "r2": -0.0805569470860867
+            },
+            {
+              "window": 4,
+              "mae": 8.948250770950498,
+              "rmse": 12.682660163034718,
+              "r2": -0.1212647535425901
+            }
+          ]
+        },
+        "test": {
+          "mae": 6.2672889519978074,
+          "rmse": 7.435996165397096,
+          "r2": -0.5804838183189276,
+          "mean_signed_error": 4.5064980675785975
+        },
+        "test_gap_vs_headline": null,
+        "test_gap_low_vs_headline": null,
+        "test_gap_high_vs_headline": null,
+        "test_gap_verdict": null,
+        "test_gap_method": null
+      }
+    ],
+    "links": {
+      "experiment_id": "2",
+      "run_id": "55eca5c41a354af29dd0430401325412",
+      "experiment_path": "snapshot/mlflow/run-handover_eta.html",
+      "run_path": "snapshot/mlflow/run-handover_eta.html",
+      "compare_path": "snapshot/mlflow/compare-handover_eta.html"
+    }
+  },
+  {
+    "name": "late_risk",
+    "title": "Late-delivery risk at handover",
+    "purpose": "Ranks handed-over orders by how likely they are to miss the promised delivery date.",
+    "kind": "classification",
+    "version": 1,
+    "candidate": "logistic_c0.01",
+    "param_summary": "logistic, C 0.01",
+    "params": {
+      "family": "linear",
+      "C": "0.01",
+      "class_weight": "None",
+      "solver": "lbfgs",
+      "max_iter": "3000",
+      "numeric_imputer": "median",
+      "numeric_scaler": "standard",
+      "categorical_encoder": "one_hot",
+      "purchase_hour": "sin_cos",
+      "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+      "random_state": "42"
+    },
+    "train_cutoff": "2018-05-26",
+    "review_share_percent": 10,
+    "primary_metric": "pr_auc",
+    "primary_label": "PR-AUC",
+    "lower_is_better": false,
+    "metrics": {
+      "train": {
+        "pr_auc": 0.3744031261205505,
+        "mcc": 0.26006135964286414,
+        "roc_auc": 0.8128915896956066,
+        "precision": 0.27139624650605615,
+        "recall": 0.38233639602475156
+      },
+      "validation": {
+        "mean": {
+          "pr_auc": 0.392335129258411,
+          "roc_auc": 0.7802542873152625,
+          "mcc": 0.27765329662059884,
+          "precision": 0.36132270558129886,
+          "recall": 0.3726577469071412
+        },
+        "windows": [
+          {
+            "window": 0,
+            "pr_auc": 0.3778817014386117,
+            "roc_auc": 0.8150244194309694,
+            "mcc": 0.2820062772443937,
+            "precision": 0.21578947368421053,
+            "recall": 0.5307443365695793
+          },
+          {
+            "window": 1,
+            "pr_auc": 0.4296686008082964,
+            "roc_auc": 0.777771079524408,
+            "mcc": 0.2943038724333236,
+            "precision": 0.4480946123521682,
+            "recall": 0.32445290199809707
+          },
+          {
+            "window": 2,
+            "pr_auc": 0.28234760114068197,
+            "roc_auc": 0.755586333834971,
+            "mcc": 0.1842773869860419,
+            "precision": 0.16557161629434955,
+            "recall": 0.34710743801652894
+          },
+          {
+            "window": 3,
+            "pr_auc": 0.3699286812437029,
+            "roc_auc": 0.7845953948349662,
+            "mcc": 0.29986832855948725,
+            "precision": 0.3600525624178712,
+            "recall": 0.363395225464191
+          },
+          {
+            "window": 4,
+            "pr_auc": 0.501849061660762,
+            "roc_auc": 0.7682942089509979,
+            "mcc": 0.32781061787974786,
+            "precision": 0.6171052631578947,
+            "recall": 0.29758883248730966
+          }
+        ]
+      },
+      "test": {
+        "model": {
+          "pr_auc": 0.4886741903468081,
+          "mcc": 0.29232139415852676,
+          "roc_auc": 0.8634053180761474,
+          "precision": 0.19594594594594594,
+          "recall": 0.5610119047619048
+        },
+        "slack_rule": {
+          "pr_auc": 0.5193804905926744,
+          "mcc": 0.3121388305869604,
+          "roc_auc": 0.8757721127841156,
+          "precision": 0.20686070686070687,
+          "recall": 0.5922619047619048
+        }
+      }
+    },
+    "grid": [
+      {
+        "name": "logistic_unregularized",
+        "validation_mean": 0.3713989993353928,
+        "validation_se": 0.03766892995672715,
+        "gap_to_best": 0.020936129923018243,
+        "gap_signed": -0.020936129923018243,
+        "se_of_gap": 0.006991150016186621,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "linear",
+          "C": "inf",
+          "class_weight": "None",
+          "solver": "lbfgs",
+          "max_iter": "3000",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "logistic_c1",
+        "validation_mean": 0.3769285645939749,
+        "validation_se": 0.03697660876939729,
+        "gap_to_best": 0.015406564664436129,
+        "gap_signed": -0.015406564664436129,
+        "se_of_gap": 0.005382934737342608,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": 1,
+        "params": {
+          "family": "linear",
+          "C": "1.0",
+          "class_weight": "None",
+          "solver": "lbfgs",
+          "max_iter": "3000",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "logistic_c1_bal",
+        "validation_mean": 0.36914322310990055,
+        "validation_se": 0.03683032269826795,
+        "gap_to_best": 0.023191906148510466,
+        "gap_signed": -0.023191906148510466,
+        "se_of_gap": 0.0059712446266451695,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": 1,
+        "params": {
+          "family": "linear",
+          "C": "1.0",
+          "class_weight": "balanced",
+          "solver": "lbfgs",
+          "max_iter": "3000",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "logistic_c0.01",
+        "validation_mean": 0.392335129258411,
+        "validation_se": 0.036190673051228965,
+        "gap_to_best": 0,
+        "gap_signed": 0,
+        "se_of_gap": 0,
+        "within_one_se": true,
+        "selected": true,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": 0.01,
+        "params": {
+          "family": "linear",
+          "C": "0.01",
+          "class_weight": "None",
+          "solver": "lbfgs",
+          "max_iter": "3000",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "logistic_c0.01_bal",
+        "validation_mean": 0.3853617540322117,
+        "validation_se": 0.03576021663439524,
+        "gap_to_best": 0.006973375226199341,
+        "gap_signed": -0.006973375226199341,
+        "se_of_gap": 0.0015614011075807271,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": 0.01,
+        "params": {
+          "family": "linear",
+          "C": "0.01",
+          "class_weight": "balanced",
+          "solver": "lbfgs",
+          "max_iter": "3000",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "logistic_c0.1",
+        "validation_mean": 0.38574397963814466,
+        "validation_se": 0.03634556783287679,
+        "gap_to_best": 0.006591149620266357,
+        "gap_signed": -0.006591149620266357,
+        "se_of_gap": 0.002871426616528025,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": 0.1,
+        "params": {
+          "family": "linear",
+          "C": "0.1",
+          "class_weight": "None",
+          "solver": "lbfgs",
+          "max_iter": "3000",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "logistic_c0.1_bal",
+        "validation_mean": 0.37479469438676394,
+        "validation_se": 0.0359863332324489,
+        "gap_to_best": 0.01754043487164708,
+        "gap_signed": -0.01754043487164708,
+        "se_of_gap": 0.004457105573509826,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": 0.1,
+        "params": {
+          "family": "linear",
+          "C": "0.1",
+          "class_weight": "balanced",
+          "solver": "lbfgs",
+          "max_iter": "3000",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "logistic_c10",
+        "validation_mean": 0.37301839033927153,
+        "validation_se": 0.03726618523864351,
+        "gap_to_best": 0.019316738919139487,
+        "gap_signed": -0.019316738919139487,
+        "se_of_gap": 0.006504801977664861,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": 10,
+        "params": {
+          "family": "linear",
+          "C": "10.0",
+          "class_weight": "None",
+          "solver": "lbfgs",
+          "max_iter": "3000",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "logistic_c10_bal",
+        "validation_mean": 0.3666170981012731,
+        "validation_se": 0.03724188223336427,
+        "gap_to_best": 0.025718031157137944,
+        "gap_signed": -0.025718031157137944,
+        "se_of_gap": 0.006808658996559948,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": true,
+        "tuning_value": 10,
+        "params": {
+          "family": "linear",
+          "C": "10.0",
+          "class_weight": "balanced",
+          "solver": "lbfgs",
+          "max_iter": "3000",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "logistic_c0.001",
+        "validation_mean": 0.3877272798592597,
+        "validation_se": 0.0342551831090278,
+        "gap_to_best": 0.00460784939915132,
+        "gap_signed": -0.00460784939915132,
+        "se_of_gap": 0.0025065554912393844,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": 0.001,
+        "params": {
+          "family": "linear",
+          "C": "0.001",
+          "class_weight": "None",
+          "solver": "lbfgs",
+          "max_iter": "3000",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "logistic_c0.001_bal",
+        "validation_mean": 0.3883124301084472,
+        "validation_se": 0.0359426596390335,
+        "gap_to_best": 0.004022699149963838,
+        "gap_signed": -0.004022699149963838,
+        "se_of_gap": 0.0012238178232101121,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": 0.001,
+        "params": {
+          "family": "linear",
+          "C": "0.001",
+          "class_weight": "balanced",
+          "solver": "lbfgs",
+          "max_iter": "3000",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "logistic_c0.0001",
+        "validation_mean": 0.3749374925185699,
+        "validation_se": 0.030125009912236676,
+        "gap_to_best": 0.017397636739841127,
+        "gap_signed": -0.017397636739841127,
+        "se_of_gap": 0.007715054750817554,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": true,
+        "tuning_value": 0.0001,
+        "params": {
+          "family": "linear",
+          "C": "0.0001",
+          "class_weight": "None",
+          "solver": "lbfgs",
+          "max_iter": "3000",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "logistic_c0.0001_bal",
+        "validation_mean": 0.3818424729775437,
+        "validation_se": 0.03378736419379859,
+        "gap_to_best": 0.010492656280867318,
+        "gap_signed": -0.010492656280867318,
+        "se_of_gap": 0.002923362354258358,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": 0.0001,
+        "params": {
+          "family": "linear",
+          "C": "0.0001",
+          "class_weight": "balanced",
+          "solver": "lbfgs",
+          "max_iter": "3000",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "logistic_c0.0003",
+        "validation_mean": 0.3811548001562293,
+        "validation_se": 0.03217642184877677,
+        "gap_to_best": 0.011180329102181696,
+        "gap_signed": -0.011180329102181696,
+        "se_of_gap": 0.005046992451857631,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": 0.0003,
+        "params": {
+          "family": "linear",
+          "C": "0.0003",
+          "class_weight": "None",
+          "solver": "lbfgs",
+          "max_iter": "3000",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "logistic_c0.0003_bal",
+        "validation_mean": 0.38569845045340456,
+        "validation_se": 0.03511844386840011,
+        "gap_to_best": 0.006636678805006457,
+        "gap_signed": -0.006636678805006457,
+        "se_of_gap": 0.001681152275521181,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": 0.0003,
+        "params": {
+          "family": "linear",
+          "C": "0.0003",
+          "class_weight": "balanced",
+          "solver": "lbfgs",
+          "max_iter": "3000",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "logistic_c0.003",
+        "validation_mean": 0.39125667972052536,
+        "validation_se": 0.035522289937171304,
+        "gap_to_best": 0.0010784495378856618,
+        "gap_signed": -0.0010784495378856618,
+        "se_of_gap": 0.0010517554841803787,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": 0.003,
+        "params": {
+          "family": "linear",
+          "C": "0.003",
+          "class_weight": "None",
+          "solver": "lbfgs",
+          "max_iter": "3000",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "logistic_c0.003_bal",
+        "validation_mean": 0.3884232945871237,
+        "validation_se": 0.0360118545108709,
+        "gap_to_best": 0.0039118346712873064,
+        "gap_signed": -0.0039118346712873064,
+        "se_of_gap": 0.0008687383996783391,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": 0.003,
+        "params": {
+          "family": "linear",
+          "C": "0.003",
+          "class_weight": "balanced",
+          "solver": "lbfgs",
+          "max_iter": "3000",
+          "numeric_imputer": "median",
+          "numeric_scaler": "standard",
+          "categorical_encoder": "one_hot",
+          "purchase_hour": "sin_cos",
+          "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "tree_plain",
+        "validation_mean": 0.14044874815036001,
+        "validation_se": 0.03205914943980606,
+        "gap_to_best": 0.251886381108051,
+        "gap_signed": -0.251886381108051,
+        "se_of_gap": 0.01175166320388264,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "tree",
+          "max_depth": "None",
+          "min_samples_leaf": "1",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "tree_d4_l20",
+        "validation_mean": 0.27188780224193376,
+        "validation_se": 0.018614682266597935,
+        "gap_to_best": 0.12044732701647726,
+        "gap_signed": -0.12044732701647726,
+        "se_of_gap": 0.017629461574028556,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "tree",
+          "max_depth": "4",
+          "min_samples_leaf": "20",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "tree_d4_l100",
+        "validation_mean": 0.2686588443191158,
+        "validation_se": 0.018334761083585546,
+        "gap_to_best": 0.12367628493929522,
+        "gap_signed": -0.12367628493929522,
+        "se_of_gap": 0.01789455227782131,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "tree",
+          "max_depth": "4",
+          "min_samples_leaf": "100",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "tree_d6_l20",
+        "validation_mean": 0.29611350765220573,
+        "validation_se": 0.022170180702719037,
+        "gap_to_best": 0.09622162160620529,
+        "gap_signed": -0.09622162160620529,
+        "se_of_gap": 0.015075060815835322,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "tree",
+          "max_depth": "6",
+          "min_samples_leaf": "20",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "tree_d6_l100",
+        "validation_mean": 0.30540388142568997,
+        "validation_se": 0.026479986808902598,
+        "gap_to_best": 0.08693124783272105,
+        "gap_signed": -0.08693124783272105,
+        "se_of_gap": 0.016255605290053824,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "tree",
+          "max_depth": "6",
+          "min_samples_leaf": "100",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "tree_d8_l20",
+        "validation_mean": 0.30140339018592127,
+        "validation_se": 0.02427221095758199,
+        "gap_to_best": 0.09093173907248975,
+        "gap_signed": -0.09093173907248975,
+        "se_of_gap": 0.012245789619868141,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "tree",
+          "max_depth": "8",
+          "min_samples_leaf": "20",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "tree_d8_l100",
+        "validation_mean": 0.31997141869420676,
+        "validation_se": 0.029791035103004328,
+        "gap_to_best": 0.07236371056420426,
+        "gap_signed": -0.07236371056420426,
+        "se_of_gap": 0.009148523158673299,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "tree",
+          "max_depth": "8",
+          "min_samples_leaf": "100",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "tree_d12_l20",
+        "validation_mean": 0.2985257011393239,
+        "validation_se": 0.025771298254861064,
+        "gap_to_best": 0.0938094281190871,
+        "gap_signed": -0.0938094281190871,
+        "se_of_gap": 0.011279741175200529,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "tree",
+          "max_depth": "12",
+          "min_samples_leaf": "20",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "tree_d12_l100",
+        "validation_mean": 0.31357537992329415,
+        "validation_se": 0.027854246446283912,
+        "gap_to_best": 0.07875974933511687,
+        "gap_signed": -0.07875974933511687,
+        "se_of_gap": 0.01097834263328347,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "tree",
+          "max_depth": "12",
+          "min_samples_leaf": "100",
+          "random_state": "42"
+        }
+      },
+      {
+        "name": "forest_l5_sqrt",
+        "validation_mean": 0.3685806049762504,
+        "validation_se": 0.03263636924647997,
+        "gap_to_best": 0.023754524282160627,
+        "gap_signed": -0.023754524282160627,
+        "se_of_gap": 0.005535710139682546,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "forest",
+          "max_depth": "None",
+          "min_samples_leaf": "5",
+          "max_features": "sqrt",
+          "random_state": "42",
+          "n_estimators": "200",
+          "n_jobs": "1"
+        }
+      },
+      {
+        "name": "forest_l5_half",
+        "validation_mean": 0.354389543925925,
+        "validation_se": 0.033312964090128176,
+        "gap_to_best": 0.03794558533248604,
+        "gap_signed": -0.03794558533248604,
+        "se_of_gap": 0.003480592102140264,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "forest",
+          "max_depth": "None",
+          "min_samples_leaf": "5",
+          "max_features": "0.5",
+          "random_state": "42",
+          "n_estimators": "200",
+          "n_jobs": "1"
+        }
+      },
+      {
+        "name": "forest_l20_sqrt",
+        "validation_mean": 0.3727919039400662,
+        "validation_se": 0.031475800476433065,
+        "gap_to_best": 0.019543225318344792,
+        "gap_signed": -0.019543225318344792,
+        "se_of_gap": 0.005478865791802131,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "forest",
+          "max_depth": "None",
+          "min_samples_leaf": "20",
+          "max_features": "sqrt",
+          "random_state": "42",
+          "n_estimators": "200",
+          "n_jobs": "1"
+        }
+      },
+      {
+        "name": "forest_l20_half",
+        "validation_mean": 0.36439056555954685,
+        "validation_se": 0.03165318144353131,
+        "gap_to_best": 0.027944563698864167,
+        "gap_signed": -0.027944563698864167,
+        "se_of_gap": 0.005591290795850783,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "forest",
+          "max_depth": "None",
+          "min_samples_leaf": "20",
+          "max_features": "0.5",
+          "random_state": "42",
+          "n_estimators": "200",
+          "n_jobs": "1"
+        }
+      },
+      {
+        "name": "forest_l50_sqrt",
+        "validation_mean": 0.37226803257166274,
+        "validation_se": 0.03061246435763764,
+        "gap_to_best": 0.020067096686748276,
+        "gap_signed": -0.020067096686748276,
+        "se_of_gap": 0.00644840984333603,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "forest",
+          "max_depth": "None",
+          "min_samples_leaf": "50",
+          "max_features": "sqrt",
+          "random_state": "42",
+          "n_estimators": "200",
+          "n_jobs": "1"
+        }
+      },
+      {
+        "name": "forest_l50_half",
+        "validation_mean": 0.36888613589717273,
+        "validation_se": 0.03091276572427714,
+        "gap_to_best": 0.02344899336123829,
+        "gap_signed": -0.02344899336123829,
+        "se_of_gap": 0.006435270950318892,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "forest",
+          "max_depth": "None",
+          "min_samples_leaf": "50",
+          "max_features": "0.5",
+          "random_state": "42",
+          "n_estimators": "200",
+          "n_jobs": "1"
+        }
+      },
+      {
+        "name": "boost_lr0.03_n200_l20",
+        "validation_mean": 0.3632796069956687,
+        "validation_se": 0.032080669915985835,
+        "gap_to_best": 0.029055522262742328,
+        "gap_signed": -0.029055522262742328,
+        "se_of_gap": 0.006913156644078894,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": true,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "boost",
+          "learning_rate": "0.03",
+          "max_iter": "200",
+          "min_samples_leaf": "20",
+          "random_state": "42",
+          "early_stopping": "False",
+          "numeric_imputer": "median",
+          "categorical_encoder": "ordinal"
+        }
+      },
+      {
+        "name": "boost_lr0.03_n200_l100",
+        "validation_mean": 0.3531403837384986,
+        "validation_se": 0.031593022023203195,
+        "gap_to_best": 0.03919474551991242,
+        "gap_signed": -0.03919474551991242,
+        "se_of_gap": 0.01054467555573556,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "boost",
+          "learning_rate": "0.03",
+          "max_iter": "200",
+          "min_samples_leaf": "100",
+          "random_state": "42",
+          "early_stopping": "False",
+          "numeric_imputer": "median",
+          "categorical_encoder": "ordinal"
+        }
+      },
+      {
+        "name": "boost_lr0.03_n500_l20",
+        "validation_mean": 0.35792418768709017,
+        "validation_se": 0.03254971179168609,
+        "gap_to_best": 0.03441094157132085,
+        "gap_signed": -0.03441094157132085,
+        "se_of_gap": 0.009414646737000544,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "boost",
+          "learning_rate": "0.03",
+          "max_iter": "500",
+          "min_samples_leaf": "20",
+          "random_state": "42",
+          "early_stopping": "False",
+          "numeric_imputer": "median",
+          "categorical_encoder": "ordinal"
+        }
+      },
+      {
+        "name": "boost_lr0.03_n500_l100",
+        "validation_mean": 0.3431186964887326,
+        "validation_se": 0.03204798148570903,
+        "gap_to_best": 0.04921643276967841,
+        "gap_signed": -0.04921643276967841,
+        "se_of_gap": 0.013170345468019722,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "boost",
+          "learning_rate": "0.03",
+          "max_iter": "500",
+          "min_samples_leaf": "100",
+          "random_state": "42",
+          "early_stopping": "False",
+          "numeric_imputer": "median",
+          "categorical_encoder": "ordinal"
+        }
+      },
+      {
+        "name": "boost_lr0.1_n200_l20",
+        "validation_mean": 0.3454924814189534,
+        "validation_se": 0.03142789972085294,
+        "gap_to_best": 0.04684264783945763,
+        "gap_signed": -0.04684264783945763,
+        "se_of_gap": 0.007422562167691187,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "boost",
+          "learning_rate": "0.1",
+          "max_iter": "200",
+          "min_samples_leaf": "20",
+          "random_state": "42",
+          "early_stopping": "False",
+          "numeric_imputer": "median",
+          "categorical_encoder": "ordinal"
+        }
+      },
+      {
+        "name": "boost_lr0.1_n200_l100",
+        "validation_mean": 0.3376147386122338,
+        "validation_se": 0.03351732646818917,
+        "gap_to_best": 0.05472039064617723,
+        "gap_signed": -0.05472039064617723,
+        "se_of_gap": 0.012974133455286967,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "boost",
+          "learning_rate": "0.1",
+          "max_iter": "200",
+          "min_samples_leaf": "100",
+          "random_state": "42",
+          "early_stopping": "False",
+          "numeric_imputer": "median",
+          "categorical_encoder": "ordinal"
+        }
+      },
+      {
+        "name": "boost_lr0.1_n500_l20",
+        "validation_mean": 0.33628947845378016,
+        "validation_se": 0.029400970768001067,
+        "gap_to_best": 0.056045650804630864,
+        "gap_signed": -0.056045650804630864,
+        "se_of_gap": 0.011503956914292146,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "boost",
+          "learning_rate": "0.1",
+          "max_iter": "500",
+          "min_samples_leaf": "20",
+          "random_state": "42",
+          "early_stopping": "False",
+          "numeric_imputer": "median",
+          "categorical_encoder": "ordinal"
+        }
+      },
+      {
+        "name": "boost_lr0.1_n500_l100",
+        "validation_mean": 0.32909411323332655,
+        "validation_se": 0.031108751146003102,
+        "gap_to_best": 0.06324101602508447,
+        "gap_signed": -0.06324101602508447,
+        "se_of_gap": 0.013102408072106893,
+        "within_one_se": false,
+        "selected": false,
+        "selection_pool": false,
+        "grid_edge": false,
+        "tuning_value": null,
+        "params": {
+          "family": "boost",
+          "learning_rate": "0.1",
+          "max_iter": "500",
+          "min_samples_leaf": "100",
+          "random_state": "42",
+          "early_stopping": "False",
+          "numeric_imputer": "median",
+          "categorical_encoder": "ordinal"
+        }
+      }
+    ],
+    "best_candidate": "logistic_c0.01",
+    "ladders": {
+      "Linear": [
+        {
+          "candidate": "logistic_unregularized",
+          "run_id": "346dc455fc41405b9e14cc2cfbc07101",
+          "rung": 0,
+          "type": "logistic",
+          "label": "Logistic",
+          "description": "Logistic regression without a penalty.",
+          "short_label": "Logistic",
+          "params": {
+            "family": "linear",
+            "C": "inf",
+            "class_weight": "None",
+            "solver": "lbfgs",
+            "max_iter": "3000",
+            "numeric_imputer": "median",
+            "numeric_scaler": "standard",
+            "categorical_encoder": "one_hot",
+            "purchase_hour": "sin_cos",
+            "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+            "random_state": "42"
+          },
+          "train": {
+            "pr_auc": 0.3862190950217433,
+            "roc_auc": 0.8188415076949396,
+            "mcc": 0.2628260337240368,
+            "precision": 0.27352588846000264,
+            "recall": 0.38533658353647104,
+            "f1": 0.31994395142456794
+          },
+          "validation": {
+            "mean": {
+              "pr_auc": 0.3713989993353928,
+              "roc_auc": 0.7474101729196632,
+              "mcc": 0.26417413827699904,
+              "precision": 0.3529068400304309,
+              "recall": 0.35705217249875276
+            },
+            "se": {
+              "pr_auc": 0.03766892995672715,
+              "roc_auc": 0.018509635422741248,
+              "mcc": 0.024007472997793777,
+              "precision": 0.08353514383500366,
+              "recall": 0.030704271338850956
+            },
+            "windows": [
+              {
+                "window": 0,
+                "pr_auc": 0.34379898026926325,
+                "roc_auc": 0.793963742149629,
+                "mcc": 0.25093349018281197,
+                "precision": 0.19078947368421054,
+                "recall": 0.4692556634304207
+              },
+              {
+                "window": 1,
+                "pr_auc": 0.3902017616531429,
+                "roc_auc": 0.723089169892723,
+                "mcc": 0.2727176192451339,
+                "precision": 0.42575558475689884,
+                "recall": 0.3082778306374881
+              },
+              {
+                "window": 2,
+                "pr_auc": 0.26279210320256596,
+                "roc_auc": 0.6899372534153613,
+                "mcc": 0.1842773869860419,
+                "precision": 0.1616294349540079,
+                "recall": 0.33884297520661155
+              },
+              {
+                "window": 3,
+                "pr_auc": 0.36461697345343075,
+                "roc_auc": 0.7742311198267242,
+                "mcc": 0.28080679365344846,
+                "precision": 0.36662286465177396,
+                "recall": 0.37002652519893897
+              },
+              {
+                "window": 4,
+                "pr_auc": 0.495585178098561,
+                "roc_auc": 0.7558295793138782,
+                "mcc": 0.3321354013175589,
+                "precision": 0.6197368421052631,
+                "recall": 0.29885786802030456
+              }
+            ]
+          },
+          "test": {
+            "pr_auc": 0.49642352532802436,
+            "roc_auc": 0.8725834289152669,
+            "mcc": 0.3064767058931222,
+            "precision": 0.20374220374220375,
+            "recall": 0.5833333333333334,
+            "f1": 0.3020030816640986
+          },
+          "test_gap_vs_headline": -0.022956965264650075,
+          "test_gap_low_vs_headline": -0.04138813379639948,
+          "test_gap_high_vs_headline": -0.001854276781695023,
+          "test_gap_verdict": "worse",
+          "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+        },
+        {
+          "candidate": "logistic_c0.01",
+          "run_id": "9db105ab014b46e8a0f839bd9420bf99",
+          "rung": 1,
+          "type": "regularised_logistic",
+          "label": "Regularised logistic",
+          "description": "Logistic regression with regularisation strength C 0.01.",
+          "short_label": "Regularised logistic",
+          "params": {
+            "family": "linear",
+            "C": "0.01",
+            "class_weight": "None",
+            "solver": "lbfgs",
+            "max_iter": "3000",
+            "numeric_imputer": "median",
+            "numeric_scaler": "standard",
+            "categorical_encoder": "one_hot",
+            "purchase_hour": "sin_cos",
+            "log_features": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3",
+            "random_state": "42"
+          },
+          "train": {
+            "pr_auc": 0.37440312612055054,
+            "roc_auc": 0.8128915896956066,
+            "mcc": 0.26006135964286414,
+            "precision": 0.27139624650605615,
+            "recall": 0.38233639602475156,
+            "f1": 0.3174529036275884
+          },
+          "validation": {
+            "mean": {
+              "pr_auc": 0.392335129258411,
+              "roc_auc": 0.7802542873152625,
+              "mcc": 0.27765329662059884,
+              "precision": 0.3613227055812988,
+              "recall": 0.37265774690714115
+            },
+            "se": {
+              "pr_auc": 0.036190673051228965,
+              "roc_auc": 0.00996374685085655,
+              "mcc": 0.024519905317136406,
+              "precision": 0.0813800050295438,
+              "recall": 0.04104207073471311
+            },
+            "windows": [
+              {
+                "window": 0,
+                "pr_auc": 0.3778817014386117,
+                "roc_auc": 0.8150244194309694,
+                "mcc": 0.2820062772443937,
+                "precision": 0.21578947368421053,
+                "recall": 0.5307443365695793
+              },
+              {
+                "window": 1,
+                "pr_auc": 0.4296686008082964,
+                "roc_auc": 0.777771079524408,
+                "mcc": 0.2943038724333236,
+                "precision": 0.4480946123521682,
+                "recall": 0.32445290199809707
+              },
+              {
+                "window": 2,
+                "pr_auc": 0.28234760114068197,
+                "roc_auc": 0.755586333834971,
+                "mcc": 0.1842773869860419,
+                "precision": 0.16557161629434955,
+                "recall": 0.34710743801652894
+              },
+              {
+                "window": 3,
+                "pr_auc": 0.3699286812437029,
+                "roc_auc": 0.7845953948349662,
+                "mcc": 0.29986832855948725,
+                "precision": 0.3600525624178712,
+                "recall": 0.363395225464191
+              },
+              {
+                "window": 4,
+                "pr_auc": 0.501849061660762,
+                "roc_auc": 0.7682942089509979,
+                "mcc": 0.32781061787974786,
+                "precision": 0.6171052631578947,
+                "recall": 0.29758883248730966
+              }
+            ]
+          },
+          "test": {
+            "pr_auc": 0.4886741903468081,
+            "roc_auc": 0.8634053180761474,
+            "mcc": 0.29232139415852676,
+            "precision": 0.19594594594594594,
+            "recall": 0.5610119047619048,
+            "f1": 0.29044684129429893
+          },
+          "test_gap_vs_headline": -0.030706300245866347,
+          "test_gap_low_vs_headline": -0.048508965048855976,
+          "test_gap_high_vs_headline": -0.005364737911406352,
+          "test_gap_verdict": "worse",
+          "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+        }
+      ],
+      "Tree": [
+        {
+          "candidate": "tree_plain",
+          "run_id": "981874c3707f4284a964e8d6b539e870",
+          "rung": 0,
+          "type": "tree",
+          "label": "Full-depth tree",
+          "description": "One unconstrained decision tree.",
+          "short_label": "Full-depth tree",
+          "params": {
+            "family": "tree",
+            "max_depth": "None",
+            "min_samples_leaf": "1",
+            "random_state": "42"
+          },
+          "train": {
+            "pr_auc": 1,
+            "roc_auc": 1,
+            "mcc": 0.6462517703566618,
+            "precision": 0.5688806069479568,
+            "recall": 0.8014250890680668,
+            "f1": 0.6654211427681769
+          },
+          "validation": {
+            "mean": {
+              "pr_auc": 0.14044874815036001,
+              "roc_auc": 0.5672736757340269,
+              "mcc": 0.12215016655901487,
+              "precision": 0.21800712359084304,
+              "recall": 0.22190339109505497
+            },
+            "se": {
+              "pr_auc": 0.03205914943980606,
+              "roc_auc": 0.009481151198689,
+              "mcc": 0.011816262743033525,
+              "precision": 0.05225013055762002,
+              "recall": 0.022103921610122042
+            },
+            "windows": [
+              {
+                "window": 0,
+                "pr_auc": 0.08803439033561189,
+                "roc_auc": 0.6046948425575885,
+                "mcc": 0.1399592506771628,
+                "precision": 0.125,
+                "recall": 0.3074433656957929
+              },
+              {
+                "window": 1,
+                "pr_auc": 0.17563539075621154,
+                "roc_auc": 0.5555890791031441,
+                "mcc": 0.11780450812988977,
+                "precision": 0.2588699080157687,
+                "recall": 0.1874405328258801
+              },
+              {
+                "window": 2,
+                "pr_auc": 0.062452657160859924,
+                "roc_auc": 0.5558458305073392,
+                "mcc": 0.08150942223263613,
+                "precision": 0.09986859395532194,
+                "recall": 0.209366391184573
+              },
+              {
+                "window": 3,
+                "pr_auc": 0.13350224360245644,
+                "roc_auc": 0.5638613437548788,
+                "mcc": 0.12098315482589246,
+                "precision": 0.21419185282522996,
+                "recall": 0.21618037135278514
+              },
+              {
+                "window": 4,
+                "pr_auc": 0.24261905889666024,
+                "roc_auc": 0.5563772827471838,
+                "mcc": 0.15049449692949315,
+                "precision": 0.39210526315789473,
+                "recall": 0.18908629441624367
+              }
+            ]
+          },
+          "test": {
+            "pr_auc": 0.07664895899100269,
+            "roc_auc": 0.6587361726941019,
+            "mcc": 0.11868290354748905,
+            "precision": 0.10031185031185032,
+            "recall": 0.28720238095238093,
+            "f1": 0.14869029275808937
+          },
+          "test_gap_vs_headline": -0.4427315316016718,
+          "test_gap_low_vs_headline": -0.4912300229254747,
+          "test_gap_high_vs_headline": -0.2966478819694464,
+          "test_gap_verdict": "worse",
+          "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+        },
+        {
+          "candidate": "tree_d8_l100",
+          "run_id": "312870e1c1a043af97dee3b402a76ed7",
+          "rung": 1,
+          "type": "shallow_tree",
+          "label": "Shallow tree",
+          "description": "Decision tree limited to depth 8 with at least 100 rows per leaf.",
+          "short_label": "Shallow tree",
+          "params": {
+            "family": "tree",
+            "max_depth": "8",
+            "min_samples_leaf": "100",
+            "random_state": "42"
+          },
+          "train": {
+            "pr_auc": 0.4172807123546246,
+            "roc_auc": 0.8386370394347964,
+            "mcc": 0.2740575221788005,
+            "precision": 0.2821775588979103,
+            "recall": 0.39752484530283144,
+            "f1": 0.3300638330997976
+          },
+          "validation": {
+            "mean": {
+              "pr_auc": 0.31997141869420676,
+              "roc_auc": 0.7051580430428392,
+              "mcc": 0.21663258926064238,
+              "precision": 0.3108167923092883,
+              "recall": 0.31400656054992393
+            },
+            "se": {
+              "pr_auc": 0.029791035103004328,
+              "roc_auc": 0.019175637752153498,
+              "mcc": 0.031892122477830236,
+              "precision": 0.07388418107137525,
+              "recall": 0.04167029822161155
+            },
+            "windows": [
+              {
+                "window": 0,
+                "pr_auc": 0.3002510305187216,
+                "roc_auc": 0.7399704561060562,
+                "mcc": 0.23761658144213407,
+                "precision": 0.18421052631578946,
+                "recall": 0.45307443365695793
+              },
+              {
+                "window": 1,
+                "pr_auc": 0.37149018361669517,
+                "roc_auc": 0.6919891633558733,
+                "mcc": 0.2828758560395761,
+                "precision": 0.47174770039421815,
+                "recall": 0.34157944814462415
+              },
+              {
+                "window": 2,
+                "pr_auc": 0.22690106621503148,
+                "roc_auc": 0.6395772769519913,
+                "mcc": 0.09589693729811294,
+                "precision": 0.10906701708278581,
+                "recall": 0.22865013774104684
+              },
+              {
+                "window": 3,
+                "pr_auc": 0.30495754026487826,
+                "roc_auc": 0.7458710062568787,
+                "mcc": 0.2470825395889183,
+                "precision": 0.31537450722733246,
+                "recall": 0.3183023872679045
+              },
+              {
+                "window": 4,
+                "pr_auc": 0.3962572728557071,
+                "roc_auc": 0.7083823125433967,
+                "mcc": 0.2196910319344706,
+                "precision": 0.47368421052631576,
+                "recall": 0.22842639593908629
+              }
+            ]
+          },
+          "test": {
+            "pr_auc": 0.37881253277555127,
+            "roc_auc": 0.8309325990203172,
+            "mcc": 0.2677855204852279,
+            "precision": 0.18243243243243243,
+            "recall": 0.5223214285714286,
+            "f1": 0.27041602465331277
+          },
+          "test_gap_vs_headline": -0.14056795781712317,
+          "test_gap_low_vs_headline": -0.19221994252550856,
+          "test_gap_high_vs_headline": -0.05869743211503708,
+          "test_gap_verdict": "worse",
+          "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+        },
+        {
+          "candidate": "forest_l20_sqrt",
+          "run_id": "3b196fd7b66e44d5a02d7561b4617788",
+          "rung": 2,
+          "type": "forest",
+          "label": "Forest",
+          "description": "Random forest of 200 trees with at least 20 rows per leaf.",
+          "short_label": "Forest",
+          "params": {
+            "family": "forest",
+            "max_depth": "None",
+            "min_samples_leaf": "20",
+            "max_features": "sqrt",
+            "random_state": "42",
+            "n_estimators": "200",
+            "n_jobs": "1"
+          },
+          "train": {
+            "pr_auc": 0.5633525976641264,
+            "roc_auc": 0.931897226232365,
+            "mcc": 0.3893098729376832,
+            "precision": 0.3709570078530547,
+            "recall": 0.5225951621976374,
+            "f1": 0.4339093881363848
+          },
+          "validation": {
+            "mean": {
+              "pr_auc": 0.3727919039400662,
+              "roc_auc": 0.7442311790574612,
+              "mcc": 0.249530983706948,
+              "precision": 0.3400093367452798,
+              "recall": 0.35204284339227465
+            },
+            "se": {
+              "pr_auc": 0.031475800476433065,
+              "roc_auc": 0.017103100996278563,
+              "mcc": 0.020649636123507106,
+              "precision": 0.07224837479364224,
+              "recall": 0.0335295472135992
+            },
+            "windows": [
+              {
+                "window": 0,
+                "pr_auc": 0.3604972215964009,
+                "roc_auc": 0.7857055668668069,
+                "mcc": 0.23539709665202108,
+                "precision": 0.1881578947368421,
+                "recall": 0.4627831715210356
+              },
+              {
+                "window": 1,
+                "pr_auc": 0.40239702865484756,
+                "roc_auc": 0.7394429151444281,
+                "mcc": 0.2587500436527758,
+                "precision": 0.42575558475689884,
+                "recall": 0.3082778306374881
+              },
+              {
+                "window": 2,
+                "pr_auc": 0.27232916339713764,
+                "roc_auc": 0.6848767257594407,
+                "mcc": 0.17811130910083756,
+                "precision": 0.16688567674113008,
+                "recall": 0.349862258953168
+              },
+              {
+                "window": 3,
+                "pr_auc": 0.36319685455304107,
+                "roc_auc": 0.7683597029270693,
+                "mcc": 0.2984020566436381,
+                "precision": 0.3718791064388962,
+                "recall": 0.3753315649867374
+              },
+              {
+                "window": 4,
+                "pr_auc": 0.46553925149890396,
+                "roc_auc": 0.7427709845895605,
+                "mcc": 0.2769944124854675,
+                "precision": 0.5473684210526316,
+                "recall": 0.2639593908629442
+              }
+            ]
+          },
+          "test": {
+            "pr_auc": 0.5277462012788455,
+            "roc_auc": 0.8626914204630014,
+            "mcc": 0.3130825180359334,
+            "precision": 0.20738045738045738,
+            "recall": 0.59375,
+            "f1": 0.30739599383667177
+          },
+          "test_gap_vs_headline": 0.00836571068617109,
+          "test_gap_low_vs_headline": -0.00805054346238257,
+          "test_gap_high_vs_headline": 0.028327642207043847,
+          "test_gap_verdict": "level",
+          "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+        },
+        {
+          "candidate": "boost_lr0.03_n200_l20",
+          "run_id": "1e2f478393db4fa3b615c942503f8e77",
+          "rung": 3,
+          "type": "boosting",
+          "label": "Boosting",
+          "description": "Gradient boosting with learning rate 0.03.",
+          "short_label": "Boosting",
+          "params": {
+            "family": "boost",
+            "learning_rate": "0.03",
+            "max_iter": "200",
+            "min_samples_leaf": "20",
+            "random_state": "42",
+            "early_stopping": "False",
+            "numeric_imputer": "median",
+            "categorical_encoder": "ordinal"
+          },
+          "train": {
+            "pr_auc": 0.5552172030532958,
+            "roc_auc": 0.9082481425065825,
+            "mcc": 0.3694387779792552,
+            "precision": 0.3556502063090643,
+            "recall": 0.5010313144571535,
+            "f1": 0.41600498209559394
+          },
+          "validation": {
+            "mean": {
+              "pr_auc": 0.3632796069956687,
+              "roc_auc": 0.7407764201346544,
+              "mcc": 0.24357018720357448,
+              "precision": 0.3358036517048205,
+              "recall": 0.34279918157059985
+            },
+            "se": {
+              "pr_auc": 0.032080669915985835,
+              "roc_auc": 0.011167611431308695,
+              "mcc": 0.020998405863901285,
+              "precision": 0.07501385465172622,
+              "recall": 0.02970297175868082
+            },
+            "windows": [
+              {
+                "window": 0,
+                "pr_auc": 0.3394736564359077,
+                "roc_auc": 0.7637331834832943,
+                "mcc": 0.23539709665202108,
+                "precision": 0.18157894736842106,
+                "recall": 0.44660194174757284
+              },
+              {
+                "window": 1,
+                "pr_auc": 0.41481965612664196,
+                "roc_auc": 0.7517605188806009,
+                "mcc": 0.2714478396458286,
+                "precision": 0.4375821287779238,
+                "recall": 0.3168411037107517
+              },
+              {
+                "window": 2,
+                "pr_auc": 0.2697521987256825,
+                "roc_auc": 0.6994598069417833,
+                "mcc": 0.16577915333042886,
+                "precision": 0.15768725361366623,
+                "recall": 0.3305785123966942
+              },
+              {
+                "window": 3,
+                "pr_auc": 0.339393642143109,
+                "roc_auc": 0.7519604318567368,
+                "mcc": 0.26174525874740967,
+                "precision": 0.3508541392904074,
+                "recall": 0.3541114058355438
+              },
+              {
+                "window": 4,
+                "pr_auc": 0.45295888154700226,
+                "roc_auc": 0.7369681595108567,
+                "mcc": 0.2834815876421842,
+                "precision": 0.5513157894736842,
+                "recall": 0.26586294416243655
+              }
+            ]
+          },
+          "test": {
+            "pr_auc": 0.4776666045488199,
+            "roc_auc": 0.857550844456761,
+            "mcc": 0.29232139415852676,
+            "precision": 0.19594594594594594,
+            "recall": 0.5610119047619048,
+            "f1": 0.29044684129429893
+          },
+          "test_gap_vs_headline": -0.041713886043854564,
+          "test_gap_low_vs_headline": -0.062416899786975635,
+          "test_gap_high_vs_headline": 0.0036116042176785167,
+          "test_gap_verdict": "level",
+          "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+        }
+      ]
+    },
+    "run_counts": {
+      "logistic": 1,
+      "regularised_logistic": 16,
+      "tree": 1,
+      "shallow_tree": 8,
+      "forest": 6,
+      "boosting": 8
+    },
+    "tracked_runs": 40,
+    "comparison_rows": [
+      {
+        "split": "train",
+        "metric": "pr_auc",
+        "label": "Train PR-AUC"
+      },
+      {
+        "split": "validation",
+        "metric": "pr_auc",
+        "label": "Validation PR-AUC"
+      },
+      {
+        "split": "test",
+        "metric": "pr_auc",
+        "label": "Test PR-AUC"
+      },
+      {
+        "split": "test",
+        "metric": "mcc",
+        "label": "Test MCC"
+      }
+    ],
+    "has_slack_rule": true,
+    "test_months": [
+      "2018-05",
+      "2018-06",
+      "2018-07",
+      "2018-08"
+    ],
+    "late_rate": 0.03494539781591264,
+    "champion_line": {
+      "registered_model": "late_risk",
+      "champion_version": 1,
+      "total_versions": 7,
+      "candidate_count": 40,
+      "final_run_started_at": "2026-11-01T19:54:14.873000Z"
+    },
+    "benchmark": {
+      "name": "slack_rule",
+      "label": "Remaining slack",
+      "short_label": "Remaining slack",
+      "short": "Operations rule: parcels with the least remaining slack go first.",
+      "hover": "Remaining slack at handover = days left before the promised date at handover, minus the route's usual carrier time (last 90 days).",
+      "definition": "rank by promised_days - handover_days - route_transit_90d_at_handover (median route transit from the fitting rows fills missing values); review the top 10% per purchase month",
+      "validation": {
+        "mean": {
+          "pr_auc": 0.3278710565985977,
+          "mcc": 0.20084041248237025,
+          "roc_auc": 0.6971096682275455,
+          "precision": 0.28488830486202366,
+          "recall": 0.29939641628345814
+        },
+        "windows": [
+          {
+            "window": 0,
+            "pr_auc": 0.35388895243940505,
+            "mcc": 0.22651915749156915,
+            "roc_auc": 0.7946648326016159,
+            "precision": 0.1747700394218134,
+            "recall": 0.43042071197411
+          },
+          {
+            "window": 1,
+            "pr_auc": 0.3429694167194313,
+            "mcc": 0.214307757677091,
+            "roc_auc": 0.6707437482296033,
+            "precision": 0.3600525624178712,
+            "recall": 0.26070409134157946
+          },
+          {
+            "window": 2,
+            "pr_auc": 0.255599962648913,
+            "mcc": 0.1452255603797477,
+            "roc_auc": 0.6668255693664522,
+            "precision": 0.14060446780551905,
+            "recall": 0.29476584022038566
+          },
+          {
+            "window": 3,
+            "pr_auc": 0.3013814776007442,
+            "mcc": 0.20602692594514244,
+            "roc_auc": 0.7011658574550452,
+            "precision": 0.28383705650459923,
+            "recall": 0.2864721485411141
+          },
+          {
+            "window": 4,
+            "pr_auc": 0.3855154735844952,
+            "mcc": 0.21212266091830118,
+            "roc_auc": 0.6521483334850109,
+            "precision": 0.4651773981603154,
+            "recall": 0.22461928934010153
+          }
+        ]
+      },
+      "test": {
+        "pr_auc": 0.5193804905926744
+      }
+    },
+    "references": [
+      {
+        "key": "deadline_rule",
+        "label": "Closest to deadline",
+        "short": "Operations rule: parcels with the fewest days left go first.",
+        "hover": "Promised days minus days already elapsed; fewest first.",
+        "role": "context",
+        "definition": "rank by promised_days - handover_days (fewest days left before the promise first); review the top 10% per purchase month",
+        "validation": {
+          "mean": {
+            "pr_auc": 0.22467536090871007,
+            "mcc": 0.07326469134764876,
+            "roc_auc": 0.5805943939699805,
+            "precision": 0.15795006570302234,
+            "recall": 0.19243612913125635
+          },
+          "windows": [
+            {
+              "window": 0,
+              "pr_auc": 0.27716597086661726,
+              "mcc": 0.16437358336840563,
+              "roc_auc": 0.6983733103586947,
+              "precision": 0.13797634691195795,
+              "recall": 0.33980582524271846
+            },
+            {
+              "window": 1,
+              "pr_auc": 0.2533568234816943,
+              "mcc": 0.09367869574308946,
+              "roc_auc": 0.5631528678612154,
+              "precision": 0.2352168199737188,
+              "recall": 0.170313986679353
+            },
+            {
+              "window": 2,
+              "pr_auc": 0.19442288921676798,
+              "mcc": 0.10617373377345352,
+              "roc_auc": 0.580490402276933,
+              "precision": 0.11563731931668857,
+              "recall": 0.24242424242424243
+            },
+            {
+              "window": 3,
+              "pr_auc": 0.1695788674399861,
+              "mcc": 0.02567548029569851,
+              "roc_auc": 0.5667894979272226,
+              "precision": 0.12220762155059132,
+              "recall": 0.123342175066313
+            },
+            {
+              "window": 4,
+              "pr_auc": 0.22885225353848476,
+              "mcc": -0.023578036442403253,
+              "roc_auc": 0.49416589142583645,
+              "precision": 0.17871222076215507,
+              "recall": 0.08629441624365482
+            }
+          ]
+        },
+        "test": {
+          "pr_auc": 0.48693453580031665
+        },
+        "test_gap_vs_headline": -0.03244595479235779,
+        "test_gap_low_vs_headline": -0.08138279595321908,
+        "test_gap_high_vs_headline": -0.006850081728553789,
+        "test_gap_verdict": "worse",
+        "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+      },
+      {
+        "key": "slack_rule",
+        "label": "Remaining slack",
+        "short": "Operations rule: parcels with the least remaining slack go first.",
+        "hover": "Remaining slack at handover = days left before the promised date at handover, minus the route's usual carrier time (last 90 days).",
+        "role": "headline",
+        "definition": "rank by promised_days - handover_days - route_transit_90d_at_handover (median route transit from the fitting rows fills missing values); review the top 10% per purchase month",
+        "validation": {
+          "mean": {
+            "pr_auc": 0.3278710565985977,
+            "mcc": 0.20084041248237025,
+            "roc_auc": 0.6971096682275455,
+            "precision": 0.28488830486202366,
+            "recall": 0.29939641628345814
+          },
+          "windows": [
+            {
+              "window": 0,
+              "pr_auc": 0.35388895243940505,
+              "mcc": 0.22651915749156915,
+              "roc_auc": 0.7946648326016159,
+              "precision": 0.1747700394218134,
+              "recall": 0.43042071197411
+            },
+            {
+              "window": 1,
+              "pr_auc": 0.3429694167194313,
+              "mcc": 0.214307757677091,
+              "roc_auc": 0.6707437482296033,
+              "precision": 0.3600525624178712,
+              "recall": 0.26070409134157946
+            },
+            {
+              "window": 2,
+              "pr_auc": 0.255599962648913,
+              "mcc": 0.1452255603797477,
+              "roc_auc": 0.6668255693664522,
+              "precision": 0.14060446780551905,
+              "recall": 0.29476584022038566
+            },
+            {
+              "window": 3,
+              "pr_auc": 0.3013814776007442,
+              "mcc": 0.20602692594514244,
+              "roc_auc": 0.7011658574550452,
+              "precision": 0.28383705650459923,
+              "recall": 0.2864721485411141
+            },
+            {
+              "window": 4,
+              "pr_auc": 0.3855154735844952,
+              "mcc": 0.21212266091830118,
+              "roc_auc": 0.6521483334850109,
+              "precision": 0.4651773981603154,
+              "recall": 0.22461928934010153
+            }
+          ]
+        },
+        "test": {
+          "pr_auc": 0.5193804905926744,
+          "mcc": 0.3121388305869604,
+          "roc_auc": 0.8757721127841156,
+          "precision": 0.20686070686070687,
+          "recall": 0.5922619047619048
+        },
+        "test_gap_vs_headline": null,
+        "test_gap_low_vs_headline": null,
+        "test_gap_high_vs_headline": null,
+        "test_gap_verdict": null,
+        "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+      },
+      {
+        "key": "blend_rule",
+        "label": "Blend, monthly refits",
+        "short": "50/50 blend of the model and remaining slack, refitted monthly (what the Actions list uses).",
+        "hover": "Half the model's risk percentile plus half the remaining-slack percentile; this is the order the Actions list uses.",
+        "role": "context",
+        "definition": "50/50 mean of the model's risk percentile and the remaining-slack percentile, both scored against the fitting orders' distributions (Winnie's Task 4 method)",
+        "validation": {
+          "mean": {
+            "pr_auc": 0.38305639391981583,
+            "mcc": 0.26735496682051435,
+            "roc_auc": 0.7595591305411371,
+            "precision": 0.34770039421813403,
+            "recall": 0.36014310360677443
+          },
+          "windows": [
+            {
+              "window": 0,
+              "pr_auc": 0.39008720850411016,
+              "mcc": 0.2753478228740548,
+              "roc_auc": 0.8263863458917076,
+              "precision": 0.20367936925098554,
+              "recall": 0.5016181229773463
+            },
+            {
+              "window": 1,
+              "pr_auc": 0.41078750205732534,
+              "mcc": 0.2828758560395761,
+              "roc_auc": 0.7394004256215454,
+              "precision": 0.43101182654402104,
+              "recall": 0.3120837297811608
+            },
+            {
+              "window": 2,
+              "pr_auc": 0.2790779797766562,
+              "mcc": 0.18838810557617813,
+              "roc_auc": 0.7276946282133552,
+              "precision": 0.16819973718791065,
+              "recall": 0.3526170798898072
+            },
+            {
+              "window": 3,
+              "pr_auc": 0.35559710906522757,
+              "mcc": 0.27640797790590105,
+              "roc_auc": 0.7621146398411046,
+              "precision": 0.3469119579500657,
+              "recall": 0.35013262599469497
+            },
+            {
+              "window": 4,
+              "pr_auc": 0.47973217019575964,
+              "mcc": 0.3137550717068618,
+              "roc_auc": 0.7421996131379726,
+              "precision": 0.5886990801576872,
+              "recall": 0.28426395939086296
+            }
+          ]
+        },
+        "test": {
+          "pr_auc": 0.5219604493187078
+        },
+        "test_gap_vs_headline": 0.002579958726033338,
+        "test_gap_low_vs_headline": -0.01127716536239094,
+        "test_gap_high_vs_headline": 0.023028902002465282,
+        "test_gap_verdict": "level",
+        "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+      },
+      {
+        "key": "random_rule",
+        "label": "Random order",
+        "short": "Random order",
+        "hover": "Shuffle the parcels; a random order scores PR-AUC equal to the late rate.",
+        "role": "floor",
+        "definition": "a random order; PR-AUC equals the late rate",
+        "validation": {
+          "mean": {
+            "pr_auc": 0.10665038879925773
+          },
+          "windows": [
+            {
+              "window": 0,
+              "pr_auc": 0.04065789473684211
+            },
+            {
+              "window": 1,
+              "pr_auc": 0.1382712800947244
+            },
+            {
+              "window": 2,
+              "pr_auc": 0.04775687409551375
+            },
+            {
+              "window": 3,
+              "pr_auc": 0.09919747401657676
+            },
+            {
+              "window": 4,
+              "pr_auc": 0.2073684210526316
+            }
+          ]
+        },
+        "test": {
+          "pr_auc": 0.03494539781591264
+        },
+        "test_gap_vs_headline": null,
+        "test_gap_low_vs_headline": null,
+        "test_gap_high_vs_headline": null,
+        "test_gap_verdict": null,
+        "test_gap_method": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+      }
+    ],
+    "links": {
+      "experiment_id": "3",
+      "run_id": "e410562a057447fd8559377c508a676d",
+      "experiment_path": "snapshot/mlflow/run-late_risk.html",
+      "run_path": "snapshot/mlflow/run-late_risk.html",
+      "compare_path": "snapshot/mlflow/compare-late_risk.html"
+    },
+    "warning_days": {
+      "blend": 6.734375,
+      "slack": 4.371666666666667
+    },
+    "live_model": {
+      "version": 5,
+      "refit_date": "2018-08-01",
+      "label": "Live model: retrained 1 Aug 2018"
+    }
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "date": "2018-08-22",
+  "month": "2018-08",
+  "run": "B",
+  "target": 0.035,
+  "model_label": "Checkout delivery-time model without Olist's promise as an input",
+  "regions": [
+    {
+      "region": "SP",
+      "buffer_days": 4.533808612375637,
+      "our_mean_promise_days": 13.653732446415374,
+      "olist_mean_promise_days": 11.559866962305987,
+      "n_orders": 2706
+    },
+    {
+      "region": "SE",
+      "buffer_days": 3.208330531679898,
+      "our_mean_promise_days": 18.480659025787965,
+      "olist_mean_promise_days": 18.517191977077363,
+      "n_orders": 1396
+    },
+    {
+      "region": "S",
+      "buffer_days": 2.2364953905220695,
+      "our_mean_promise_days": 17.359375,
+      "olist_mean_promise_days": 18.975260416666668,
+      "n_orders": 768
+    },
+    {
+      "region": "NE",
+      "buffer_days": 11.724681364595662,
+      "our_mean_promise_days": 32.732394366197184,
+      "olist_mean_promise_days": 27.931924882629108,
+      "n_orders": 426
+    },
+    {
+      "region": "CO",
+      "buffer_days": 1.8355660375151024,
+      "our_mean_promise_days": 18.272727272727273,
+      "olist_mean_promise_days": 19.448275862068964,
+      "n_orders": 319
+    },
+    {
+      "region": "N",
+      "buffer_days": 4.667853192879071,
+      "our_mean_promise_days": 27.397260273972602,
+      "olist_mean_promise_days": 29.068493150684933,
+      "n_orders": 73
+    }
+  ],
+  "performance": {
+    "start": "2018-06-19",
+    "end": "2018-07-17",
+    "orders": 4917,
+    "window_orders": 4965,
+    "not_yet_due": 48,
+    "enough": true,
+    "our_mean_promise_days": 23.26438885499288,
+    "our_late_rate": 0.015456579214968477,
+    "olist_mean_promise_days": 24.00284726459223,
+    "olist_late_rate": 0.02033760423022168
+  },
+  "elapsed_ms": 973,
+  "cached": true
+}

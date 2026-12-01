@@ -1,0 +1,183 @@
+{
+  "ok": true,
+  "available": true,
+  "as_of": "2018-08-22",
+  "pin": {
+    "id": "a8965772ed7ef558d48cd0934640d2c7",
+    "title": "Highest late-delivery rates by state",
+    "answer_id": "1b696447a46acfd32b4c6f0c40f35b63",
+    "kind": "rolling",
+    "label": "Year to date",
+    "period": "This year so far to 21 Aug 2018",
+    "window": "ytd",
+    "window_label": "Year to date",
+    "windows": [
+      "30d",
+      "90d",
+      "12mo",
+      "ytd"
+    ],
+    "window_labels": {
+      "30d": "30 d",
+      "90d": "90 d",
+      "12mo": "12 mo",
+      "ytd": "Year to date"
+    },
+    "chart": {
+      "type": "bar",
+      "x": "state",
+      "y": "late_pct",
+      "labels": {
+        "state": "State",
+        "late_pct": "Late deliveries (%)"
+      }
+    },
+    "evidence": "Data as of 22 Aug 2018. Counted deliveries completed before the cutoff. Dates use the delivery date."
+  },
+  "table": {
+    "columns": [
+      "state",
+      "late_pct",
+      "deliveries"
+    ],
+    "rows": [
+      {
+        "state": "MA",
+        "late_pct": 23.1,
+        "deliveries": 376
+      },
+      {
+        "state": "AL",
+        "late_pct": 22.6,
+        "deliveries": 199
+      },
+      {
+        "state": "CE",
+        "late_pct": 20.2,
+        "deliveries": 669
+      },
+      {
+        "state": "SE",
+        "late_pct": 19,
+        "deliveries": 153
+      },
+      {
+        "state": "PI",
+        "late_pct": 18,
+        "deliveries": 267
+      },
+      {
+        "state": "PA",
+        "late_pct": 17.5,
+        "deliveries": 487
+      },
+      {
+        "state": "RJ",
+        "late_pct": 17.1,
+        "deliveries": 6530
+      },
+      {
+        "state": "BA",
+        "late_pct": 15.5,
+        "deliveries": 1790
+      },
+      {
+        "state": "TO",
+        "late_pct": 14.9,
+        "deliveries": 148
+      },
+      {
+        "state": "ES",
+        "late_pct": 14.6,
+        "deliveries": 1060
+      },
+      {
+        "state": "MS",
+        "late_pct": 13.1,
+        "deliveries": 406
+      },
+      {
+        "state": "RR",
+        "late_pct": 13,
+        "deliveries": 23
+      },
+      {
+        "state": "RN",
+        "late_pct": 11.4,
+        "deliveries": 245
+      },
+      {
+        "state": "PE",
+        "late_pct": 10.9,
+        "deliveries": 873
+      },
+      {
+        "state": "SC",
+        "late_pct": 9.9,
+        "deliveries": 1897
+      },
+      {
+        "state": "PB",
+        "late_pct": 9.9,
+        "deliveries": 282
+      },
+      {
+        "state": "RS",
+        "late_pct": 8.9,
+        "deliveries": 2774
+      },
+      {
+        "state": "GO",
+        "late_pct": 8.9,
+        "deliveries": 1044
+      },
+      {
+        "state": "MT",
+        "late_pct": 7.4,
+        "deliveries": 487
+      },
+      {
+        "state": "DF",
+        "late_pct": 7.2,
+        "deliveries": 1177
+      },
+      {
+        "state": "MG",
+        "late_pct": 6.6,
+        "deliveries": 6041
+      },
+      {
+        "state": "PR",
+        "late_pct": 5.2,
+        "deliveries": 2684
+      },
+      {
+        "state": "SP",
+        "late_pct": 5.1,
+        "deliveries": 22570
+      },
+      {
+        "state": "AM",
+        "late_pct": 3.8,
+        "deliveries": 78
+      },
+      {
+        "state": "RO",
+        "late_pct": 3.5,
+        "deliveries": 113
+      },
+      {
+        "state": "AC",
+        "late_pct": 3.4,
+        "deliveries": 29
+      },
+      {
+        "state": "AP",
+        "late_pct": 0,
+        "deliveries": 41
+      }
+    ]
+  },
+  "partial": false,
+  "note": ""
+}

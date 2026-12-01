@@ -1,0 +1,126 @@
+{
+  "model": "checkout_eta",
+  "total": 18,
+  "inputs": [
+    {
+      "input": "Promise and usual route time",
+      "key": "promise-and-usual-route-time",
+      "members": "promised_days,promise_slack,route_typical_days",
+      "importance_mean": 0.4065143531126568,
+      "importance_std": 0.004422205500472813,
+      "direction": "mixed/overlapping"
+    },
+    {
+      "input": "Distance",
+      "key": "distance_km",
+      "members": "distance_km",
+      "importance_mean": 0.3641716289843885,
+      "importance_std": 0.0026593200513162314,
+      "direction": "higher → more days"
+    },
+    {
+      "input": "Customer state",
+      "key": "customer_state",
+      "members": "customer_state",
+      "importance_mean": 0.19836829687280283,
+      "importance_std": 0.0031027384045459565,
+      "direction": "mixed/overlapping"
+    },
+    {
+      "input": "Freight",
+      "key": "total_freight",
+      "members": "total_freight",
+      "importance_mean": 0.1623924693812569,
+      "importance_std": 0.002889822943908708,
+      "direction": "higher → more days"
+    },
+    {
+      "input": "Seller dispatch time",
+      "key": "seller_ship_days",
+      "members": "seller_ship_days",
+      "importance_mean": 0.08911727178094467,
+      "importance_std": 0.0027147670069967655,
+      "direction": "higher → more days"
+    },
+    {
+      "input": "Same state",
+      "key": "same_state",
+      "members": "same_state",
+      "importance_mean": 0.04981890479364655,
+      "importance_std": 0.001130236330967241,
+      "direction": "higher → fewer days"
+    },
+    {
+      "input": "Items",
+      "key": "n_items",
+      "members": "n_items",
+      "importance_mean": 0.03137163898702662,
+      "importance_std": 0.0020871921273131447,
+      "direction": "higher → fewer days"
+    },
+    {
+      "input": "Payment type",
+      "key": "payment_type",
+      "members": "payment_type",
+      "importance_mean": 0.030435432845548328,
+      "importance_std": 0.001288199670926882,
+      "direction": "mixed/overlapping"
+    },
+    {
+      "input": "Seller state",
+      "key": "seller_state",
+      "members": "seller_state",
+      "importance_mean": 0.029371313981966997,
+      "importance_std": 0.0016639715466383917,
+      "direction": "mixed/overlapping"
+    },
+    {
+      "input": "Purchase weekday",
+      "key": "purchase_dayofweek",
+      "members": "purchase_dayofweek",
+      "importance_mean": 0.025952435257830597,
+      "importance_std": 0.0012884434129222418,
+      "direction": "mixed/overlapping"
+    },
+    {
+      "input": "Sellers",
+      "key": "n_sellers",
+      "members": "n_sellers",
+      "importance_mean": 0.016558512757269207,
+      "importance_std": 0.0013889797600042469,
+      "direction": "higher → fewer days"
+    },
+    {
+      "input": "Product category",
+      "key": "product_category",
+      "members": "product_category",
+      "importance_mean": 0.0153244900461468,
+      "importance_std": 0.0010105294866610502,
+      "direction": "mixed/overlapping"
+    },
+    {
+      "input": "Weight",
+      "key": "total_weight_g",
+      "members": "total_weight_g",
+      "importance_mean": 0.0026582963416925233,
+      "importance_std": 0.0006040201732277129,
+      "direction": "higher → more days"
+    },
+    {
+      "input": "Purchase hour",
+      "key": "purchase_hour",
+      "members": "purchase_hour",
+      "importance_mean": 0.0019282028236455417,
+      "importance_std": 0.0006086211962073801,
+      "direction": "mixed/overlapping"
+    },
+    {
+      "input": "Volume",
+      "key": "total_volume_cm3",
+      "members": "total_volume_cm3",
+      "importance_mean": 0.0008441964380017097,
+      "importance_std": 0.0005670139010574027,
+      "direction": "higher → fewer days"
+    }
+  ]
+}

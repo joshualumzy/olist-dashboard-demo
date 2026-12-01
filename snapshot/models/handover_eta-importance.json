@@ -1,0 +1,126 @@
+{
+  "model": "handover_eta",
+  "total": 20,
+  "inputs": [
+    {
+      "input": "Days from purchase to handover",
+      "key": "handover_days",
+      "members": "handover_days",
+      "importance_mean": 1.299069854589057,
+      "importance_std": 0.016330998316353925,
+      "direction": "higher → more days"
+    },
+    {
+      "input": "Promise and route time",
+      "key": "promise-and-route-time",
+      "members": "promised_days,promise_slack,route_typical_days,route_transit_90d_at_handover",
+      "importance_mean": 0.744030821695368,
+      "importance_std": 0.005346482530016571,
+      "direction": "mixed/overlapping"
+    },
+    {
+      "input": "Distance",
+      "key": "distance_km",
+      "members": "distance_km",
+      "importance_mean": 0.4191944051464766,
+      "importance_std": 0.0038106371890698296,
+      "direction": "higher → more days"
+    },
+    {
+      "input": "Customer state",
+      "key": "customer_state",
+      "members": "customer_state",
+      "importance_mean": 0.1377059485907794,
+      "importance_std": 0.0026455154027620865,
+      "direction": "mixed/overlapping"
+    },
+    {
+      "input": "Freight",
+      "key": "total_freight",
+      "members": "total_freight",
+      "importance_mean": 0.10180475419755526,
+      "importance_std": 0.0014847353629379204,
+      "direction": "higher → more days"
+    },
+    {
+      "input": "Items",
+      "key": "n_items",
+      "members": "n_items",
+      "importance_mean": 0.02484756493234084,
+      "importance_std": 0.0018317824666882559,
+      "direction": "higher → fewer days"
+    },
+    {
+      "input": "Seller state",
+      "key": "seller_state",
+      "members": "seller_state",
+      "importance_mean": 0.01585618923189518,
+      "importance_std": 0.0014140879199179856,
+      "direction": "mixed/overlapping"
+    },
+    {
+      "input": "Product category",
+      "key": "product_category",
+      "members": "product_category",
+      "importance_mean": 0.012812974127600452,
+      "importance_std": 0.0012926516253589863,
+      "direction": "mixed/overlapping"
+    },
+    {
+      "input": "Same state",
+      "key": "same_state",
+      "members": "same_state",
+      "importance_mean": 0.010797771256247212,
+      "importance_std": 0.0004966043784783747,
+      "direction": "higher → fewer days"
+    },
+    {
+      "input": "Sellers",
+      "key": "n_sellers",
+      "members": "n_sellers",
+      "importance_mean": 0.008160617244364055,
+      "importance_std": 0.0009922897871807868,
+      "direction": "higher → fewer days"
+    },
+    {
+      "input": "Volume",
+      "key": "total_volume_cm3",
+      "members": "total_volume_cm3",
+      "importance_mean": 0.004350534173449105,
+      "importance_std": 0.0006427698328785406,
+      "direction": "higher → fewer days"
+    },
+    {
+      "input": "Purchase weekday",
+      "key": "purchase_dayofweek",
+      "members": "purchase_dayofweek",
+      "importance_mean": 0.002789731302636422,
+      "importance_std": 0.0006231803433554498,
+      "direction": "mixed/overlapping"
+    },
+    {
+      "input": "Weight",
+      "key": "total_weight_g",
+      "members": "total_weight_g",
+      "importance_mean": 0.0027380636553526296,
+      "importance_std": 0.00044439986639275566,
+      "direction": "higher → fewer days"
+    },
+    {
+      "input": "Approval days",
+      "key": "approval_days",
+      "members": "approval_days",
+      "importance_mean": 0.001452605106621352,
+      "importance_std": 0.00035549834447050376,
+      "direction": "higher → fewer days"
+    },
+    {
+      "input": "Seller dispatch time",
+      "key": "seller_ship_days",
+      "members": "seller_ship_days",
+      "importance_mean": 0.0005557535787588108,
+      "importance_std": 0.0002585569205706416,
+      "direction": "higher → fewer days"
+    }
+  ]
+}
