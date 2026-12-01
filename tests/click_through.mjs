@@ -77,9 +77,10 @@ function watchForProblems(watched) {
 }
 
 async function main() {
-  const server = await serveStatic(ROOT);
-  const base = "http://127.0.0.1:" + server.port + "/site/";
-  console.log("Serving " + ROOT + " at " + base + "\n");
+  // DEMO_URL=https://... runs the same checks against a published copy.
+  const server = process.env.DEMO_URL ? null : await serveStatic(ROOT);
+  const base = process.env.DEMO_URL || "http://127.0.0.1:" + server.port + "/site/";
+  console.log("Testing " + base + "\n");
 
   const browser = await chromium.launch({ channel: "chrome" });
   const context = await browser.newContext({
@@ -479,7 +480,7 @@ async function main() {
     console.error(error);
   } finally {
     await browser.close();
-    await server.close();
+    if (server) await server.close();
   }
 
   console.log("\n=== Click-through summary ===");
