@@ -1,0 +1,276 @@
+{
+  "data": {
+    "mlflowGetRun": {
+      "__typename": "MlflowGetRunResponse",
+      "apiError": null,
+      "run": {
+        "__typename": "MlflowRunExtension",
+        "data": {
+          "__typename": "MlflowRunData",
+          "metrics": [
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "validation_window_pr_auc",
+              "step": "4",
+              "timestamp": "1793561010814",
+              "value": 0.48993172511909455
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "validation_window_roc_auc",
+              "step": "4",
+              "timestamp": "1793561010814",
+              "value": 0.7524528577736432
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "validation_window_precision_top10pct",
+              "step": "4",
+              "timestamp": "1793561010814",
+              "value": 0.6157894736842106
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "validation_window_recall_top10pct",
+              "step": "4",
+              "timestamp": "1793561010814",
+              "value": 0.2969543147208122
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "fit_seconds",
+              "step": "4",
+              "timestamp": "1793561010866",
+              "value": 2.1683764999907
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "window_fit_orders",
+              "step": "4",
+              "timestamp": "1793561010866",
+              "value": 52166
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "window_validation_orders",
+              "step": "4",
+              "timestamp": "1793561010866",
+              "value": 7600
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "validation_window_mcc_top10pct",
+              "step": "4",
+              "timestamp": "1793561010923",
+              "value": 0.3288918137392006
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "fit_seconds_total",
+              "step": "0",
+              "timestamp": "1793561010959",
+              "value": 8.414601874974323
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "validation_mean_pr_auc",
+              "step": "0",
+              "timestamp": "1793561010994",
+              "value": 0.36914322310990055
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "validation_mean_roc_auc",
+              "step": "0",
+              "timestamp": "1793561010994",
+              "value": 0.7474130563406807
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "validation_mean_precision_top10pct",
+              "step": "0",
+              "timestamp": "1793561010994",
+              "value": 0.35027699010996616
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "validation_mean_recall_top10pct",
+              "step": "0",
+              "timestamp": "1793561010994",
+              "value": 0.3543505316388528
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "validation_mean_mcc_top10pct",
+              "step": "0",
+              "timestamp": "1793561010994",
+              "value": 0.25731358777694674
+            }
+          ],
+          "params": [
+            {
+              "__typename": "MlflowParam",
+              "key": "family",
+              "value": "linear"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "C",
+              "value": "1.0"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "class_weight",
+              "value": "balanced"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "solver",
+              "value": "lbfgs"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "max_iter",
+              "value": "3000"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "numeric_imputer",
+              "value": "median"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "numeric_scaler",
+              "value": "standard"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "categorical_encoder",
+              "value": "one_hot"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "purchase_hour",
+              "value": "sin_cos"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "log_features",
+              "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "random_state",
+              "value": "42"
+            }
+          ],
+          "tags": [
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.user",
+              "value": "joshualum"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.name",
+              "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.type",
+              "value": "LOCAL"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.git.commit",
+              "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.git.branch",
+              "value": "olist-dashboard"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.git.repoURL",
+              "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "run_kind",
+              "value": "candidate"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "candidate",
+              "value": "logistic_c1_bal"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "selected",
+              "value": "false"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.parentRunId",
+              "value": "60a9ecfa639c4497b9b4cdf5fd882d87"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.runName",
+              "value": "logistic_c1_bal"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.note.content",
+              "value": "Candidate: logistic regression, C = 1 (class weights = balanced), scored on 5 time-ordered validation windows."
+            }
+          ]
+        },
+        "experiment": {
+          "__typename": "MlflowExperiment",
+          "artifactLocation": "mlflow-artifacts:/3",
+          "experimentId": "3",
+          "lastUpdateTime": "1793560984448",
+          "lifecycleStage": "active",
+          "name": "late_risk",
+          "tags": [
+            {
+              "__typename": "MlflowExperimentTag",
+              "key": "mlflow.experimentKind",
+              "value": "custom_model_development"
+            },
+            {
+              "__typename": "MlflowExperimentTag",
+              "key": "mlflow.sharedViewState.ladder",
+              "value": "{\"orderByAsc\":false,\"orderByKey\":\"metrics.`validation_mean_pr_auc`\",\"searchFilter\":\"tags.run_kind = 'candidate'\",\"selectedColumns\":[\"metrics.`validation_mean_pr_auc`\",\"metrics.`test_pr_auc`\",\"metrics.`gap_to_best`\",\"metrics.`se_of_gap`\",\"metrics.`within_one_se`\"]}"
+            }
+          ]
+        },
+        "info": {
+          "__typename": "MlflowRunInfo",
+          "artifactUri": "mlflow-artifacts:/3/88ddce8cac794ab2b3d483e0fc58f61f/artifacts",
+          "endTime": "1793561011036",
+          "experimentId": "3",
+          "lifecycleStage": "active",
+          "runName": "logistic_c1_bal",
+          "runUuid": "88ddce8cac794ab2b3d483e0fc58f61f",
+          "startTime": "1793561000872",
+          "status": "FINISHED",
+          "userId": "joshualum"
+        },
+        "inputs": {
+          "__typename": "MlflowRunInputs",
+          "datasetInputs": [],
+          "modelInputs": []
+        },
+        "modelVersions": [],
+        "outputs": {
+          "__typename": "MlflowRunOutputs",
+          "modelOutputs": []
+        }
+      }
+    }
+  },
+  "errors": null
+}

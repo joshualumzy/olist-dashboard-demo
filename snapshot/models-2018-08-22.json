@@ -1106,9 +1106,9 @@
     "links": {
       "experiment_id": "1",
       "run_id": "788a2022afa6403eac54101217330489",
-      "experiment_path": "snapshot/mlflow/run-checkout_eta.html",
-      "run_path": "snapshot/mlflow/run-checkout_eta.html",
-      "compare_path": "snapshot/mlflow/compare-checkout_eta.html"
+      "experiment_path": "mlflow/index.html#/experiments/1/runs?workflowType=machine_learning",
+      "run_path": "mlflow/index.html#/experiments/1/runs/788a2022afa6403eac54101217330489?workflowType=machine_learning",
+      "compare_path": "mlflow/index.html#/experiments/1/runs?viewStateShareKey=ladder&workflowType=machine_learning"
     }
   },
   {
@@ -2215,9 +2215,9 @@
     "links": {
       "experiment_id": "2",
       "run_id": "55eca5c41a354af29dd0430401325412",
-      "experiment_path": "snapshot/mlflow/run-handover_eta.html",
-      "run_path": "snapshot/mlflow/run-handover_eta.html",
-      "compare_path": "snapshot/mlflow/compare-handover_eta.html"
+      "experiment_path": "mlflow/index.html#/experiments/2/runs?workflowType=machine_learning",
+      "run_path": "mlflow/index.html#/experiments/2/runs/55eca5c41a354af29dd0430401325412?workflowType=machine_learning",
+      "compare_path": "mlflow/index.html#/experiments/2/runs?viewStateShareKey=ladder&workflowType=machine_learning"
     }
   },
   {
@@ -4206,9 +4206,9 @@
     "links": {
       "experiment_id": "3",
       "run_id": "e410562a057447fd8559377c508a676d",
-      "experiment_path": "snapshot/mlflow/run-late_risk.html",
-      "run_path": "snapshot/mlflow/run-late_risk.html",
-      "compare_path": "snapshot/mlflow/compare-late_risk.html"
+      "experiment_path": "mlflow/index.html#/experiments/3/runs?workflowType=machine_learning",
+      "run_path": "mlflow/index.html#/experiments/3/runs/e410562a057447fd8559377c508a676d?workflowType=machine_learning",
+      "compare_path": "mlflow/index.html#/experiments/3/runs?viewStateShareKey=ladder&workflowType=machine_learning"
     },
     "warning_days": {
       "blend": 6.734375,

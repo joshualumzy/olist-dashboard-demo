@@ -1,0 +1,74 @@
+{
+  "providers": [
+    {
+      "name": "claude_code",
+      "display_name": "Claude Code",
+      "description": "AI-powered assistant using Claude Code CLI",
+      "available": true,
+      "selected": false,
+      "requires_api_key": false,
+      "has_api_key": false,
+      "allows_remote_access": false,
+      "client_tool_delivery": "structured",
+      "model_options": []
+    },
+    {
+      "name": "codex",
+      "display_name": "Codex",
+      "description": "AI-powered assistant using the Codex CLI",
+      "available": true,
+      "selected": false,
+      "requires_api_key": false,
+      "has_api_key": false,
+      "allows_remote_access": false,
+      "client_tool_delivery": "structured",
+      "model_options": []
+    },
+    {
+      "name": "mlflow_gateway",
+      "display_name": "MLflow AI Gateway",
+      "description": "AI-powered assistant backed by an MLflow AI Gateway endpoint configured on this server.",
+      "available": false,
+      "selected": false,
+      "requires_api_key": false,
+      "has_api_key": false,
+      "allows_remote_access": true,
+      "client_tool_delivery": "tool",
+      "model_options": []
+    },
+    {
+      "name": "ollama",
+      "display_name": "Ollama",
+      "description": "AI-powered assistant using a locally running Ollama server.",
+      "available": true,
+      "selected": false,
+      "requires_api_key": false,
+      "has_api_key": false,
+      "allows_remote_access": false,
+      "client_tool_delivery": "tool",
+      "model_options": []
+    }
+  ],
+  "resolved": {
+    "name": "claude_code",
+    "model": null,
+    "auto_selected": true,
+    "requires_api_key": false,
+    "has_api_key": false,
+    "client_tool_delivery": "structured",
+    "model_provider": null,
+    "model_options": [],
+    "provider_model": null
+  },
+  "gateway_vendor_options": {
+    "openai": [
+      "gpt-5.5"
+    ],
+    "anthropic": [
+      "claude-sonnet-5"
+    ],
+    "gemini": [
+      "gemini-3-pro"
+    ]
+  }
+}

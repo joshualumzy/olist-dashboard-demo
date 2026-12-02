@@ -1,0 +1,2928 @@
+{
+  "runs": [
+    {
+      "info": {
+        "run_uuid": "8171b9ced75645308d438de293e53c31",
+        "experiment_id": "1",
+        "run_name": "ridge_1000",
+        "user_id": "joshualum",
+        "status": "FINISHED",
+        "start_time": 1793560334572,
+        "end_time": 1793560335671,
+        "artifact_uri": "mlflow-artifacts:/1/8171b9ced75645308d438de293e53c31/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "8171b9ced75645308d438de293e53c31"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "validation_window_mae",
+            "value": 7.126793109026104,
+            "timestamp": 1793560335609,
+            "step": 4
+          },
+          {
+            "key": "validation_window_rmse",
+            "value": 11.043475067090696,
+            "timestamp": 1793560335609,
+            "step": 4
+          },
+          {
+            "key": "validation_window_r2",
+            "value": 0.14984332409038215,
+            "timestamp": 1793560335609,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds",
+            "value": 0.22024754199082963,
+            "timestamp": 1793560335616,
+            "step": 4
+          },
+          {
+            "key": "window_fit_orders",
+            "value": 52166,
+            "timestamp": 1793560335616,
+            "step": 4
+          },
+          {
+            "key": "window_validation_orders",
+            "value": 7600,
+            "timestamp": 1793560335616,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds_total",
+            "value": 0.8002982089819852,
+            "timestamp": 1793560335623,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_mae",
+            "value": 5.7568334534820425,
+            "timestamp": 1793560335628,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_rmse",
+            "value": 9.308559268275122,
+            "timestamp": 1793560335628,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_r2",
+            "value": 0.18139771692472992,
+            "timestamp": 1793560335628,
+            "step": 0
+          },
+          {
+            "key": "gap_to_best",
+            "value": 0,
+            "timestamp": 1793560335635,
+            "step": 0
+          },
+          {
+            "key": "se_of_gap",
+            "value": 0,
+            "timestamp": 1793560335635,
+            "step": 0
+          },
+          {
+            "key": "within_one_se",
+            "value": 1,
+            "timestamp": 1793560335635,
+            "step": 0
+          },
+          {
+            "key": "train_mae",
+            "value": 5.254272497709825,
+            "timestamp": 1793560335641,
+            "step": 0
+          },
+          {
+            "key": "train_rmse",
+            "value": 8.437824310042803,
+            "timestamp": 1793560335641,
+            "step": 0
+          },
+          {
+            "key": "train_r2",
+            "value": 0.25748619558814734,
+            "timestamp": 1793560335641,
+            "step": 0
+          },
+          {
+            "key": "test_mae",
+            "value": 5.114008700075504,
+            "timestamp": 1793560335648,
+            "step": 0
+          },
+          {
+            "key": "test_rmse",
+            "value": 6.54266726698552,
+            "timestamp": 1793560335648,
+            "step": 0
+          },
+          {
+            "key": "test_r2",
+            "value": -0.22354911797964183,
+            "timestamp": 1793560335648,
+            "step": 0
+          },
+          {
+            "key": "test_gap_vs_headline",
+            "value": 0.08525935678799801,
+            "timestamp": 1793560335655,
+            "step": 0
+          },
+          {
+            "key": "test_gap_low_vs_headline",
+            "value": -0.19482728413103334,
+            "timestamp": 1793560335655,
+            "step": 0
+          },
+          {
+            "key": "test_gap_high_vs_headline",
+            "value": 0.32364195009746854,
+            "timestamp": 1793560335655,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "family",
+            "value": "ridge"
+          },
+          {
+            "key": "alpha",
+            "value": "1000.0"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          },
+          {
+            "key": "test_gap_method",
+            "value": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "run_kind",
+            "value": "candidate"
+          },
+          {
+            "key": "candidate",
+            "value": "ridge_1000"
+          },
+          {
+            "key": "selected",
+            "value": "true"
+          },
+          {
+            "key": "ladder_family",
+            "value": "Linear"
+          },
+          {
+            "key": "ladder_rung",
+            "value": "1"
+          },
+          {
+            "key": "mlflow.parentRunId",
+            "value": "b0ca349991574ddf9ee6be64ff7b0893"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "ridge_1000"
+          },
+          {
+            "key": "mlflow.note.content",
+            "value": "Candidate: ridge regression, alpha = 1000, scored on 5 time-ordered validation windows."
+          },
+          {
+            "key": "test_gap_verdict",
+            "value": "level"
+          }
+        ]
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "info": {
+        "run_uuid": "4252d68e618c46e9ad65fdbe8e56afe2",
+        "experiment_id": "1",
+        "run_name": "forest_leaf20",
+        "user_id": "joshualum",
+        "status": "FINISHED",
+        "start_time": 1793560377738,
+        "end_time": 1793560421196,
+        "artifact_uri": "mlflow-artifacts:/1/4252d68e618c46e9ad65fdbe8e56afe2/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "4252d68e618c46e9ad65fdbe8e56afe2"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "validation_window_mae",
+            "value": 7.139548703106088,
+            "timestamp": 1793560421129,
+            "step": 4
+          },
+          {
+            "key": "validation_window_rmse",
+            "value": 11.00922670728154,
+            "timestamp": 1793560421129,
+            "step": 4
+          },
+          {
+            "key": "validation_window_r2",
+            "value": 0.15510821093288474,
+            "timestamp": 1793560421129,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds",
+            "value": 11.45297920901794,
+            "timestamp": 1793560421136,
+            "step": 4
+          },
+          {
+            "key": "window_fit_orders",
+            "value": 52166,
+            "timestamp": 1793560421136,
+            "step": 4
+          },
+          {
+            "key": "window_validation_orders",
+            "value": 7600,
+            "timestamp": 1793560421136,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds_total",
+            "value": 41.918794499040814,
+            "timestamp": 1793560421143,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_mae",
+            "value": 5.782851401162271,
+            "timestamp": 1793560421149,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_rmse",
+            "value": 9.339781357139959,
+            "timestamp": 1793560421149,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_r2",
+            "value": 0.17570393134017206,
+            "timestamp": 1793560421149,
+            "step": 0
+          },
+          {
+            "key": "gap_to_best",
+            "value": 0.026017947680229626,
+            "timestamp": 1793560421157,
+            "step": 0
+          },
+          {
+            "key": "se_of_gap",
+            "value": 0.018691465826384278,
+            "timestamp": 1793560421157,
+            "step": 0
+          },
+          {
+            "key": "within_one_se",
+            "value": 0,
+            "timestamp": 1793560421157,
+            "step": 0
+          },
+          {
+            "key": "train_mae",
+            "value": 4.889137618279897,
+            "timestamp": 1793560421164,
+            "step": 0
+          },
+          {
+            "key": "train_rmse",
+            "value": 7.9389959692985546,
+            "timestamp": 1793560421164,
+            "step": 0
+          },
+          {
+            "key": "train_r2",
+            "value": 0.3426831908551691,
+            "timestamp": 1793560421164,
+            "step": 0
+          },
+          {
+            "key": "test_mae",
+            "value": 4.975859892061682,
+            "timestamp": 1793560421171,
+            "step": 0
+          },
+          {
+            "key": "test_rmse",
+            "value": 6.342976807127008,
+            "timestamp": 1793560421171,
+            "step": 0
+          },
+          {
+            "key": "test_r2",
+            "value": -0.15000038633800794,
+            "timestamp": 1793560421171,
+            "step": 0
+          },
+          {
+            "key": "test_gap_vs_headline",
+            "value": 0.22340816480182024,
+            "timestamp": 1793560421178,
+            "step": 0
+          },
+          {
+            "key": "test_gap_low_vs_headline",
+            "value": -0.0041447323770201095,
+            "timestamp": 1793560421178,
+            "step": 0
+          },
+          {
+            "key": "test_gap_high_vs_headline",
+            "value": 0.41498106360499776,
+            "timestamp": 1793560421178,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "family",
+            "value": "forest"
+          },
+          {
+            "key": "max_depth",
+            "value": "None"
+          },
+          {
+            "key": "min_samples_leaf",
+            "value": "20"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          },
+          {
+            "key": "n_estimators",
+            "value": "200"
+          },
+          {
+            "key": "max_features",
+            "value": "sqrt"
+          },
+          {
+            "key": "n_jobs",
+            "value": "1"
+          },
+          {
+            "key": "test_gap_method",
+            "value": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "run_kind",
+            "value": "candidate"
+          },
+          {
+            "key": "candidate",
+            "value": "forest_leaf20"
+          },
+          {
+            "key": "selected",
+            "value": "false"
+          },
+          {
+            "key": "ladder_family",
+            "value": "Tree"
+          },
+          {
+            "key": "ladder_rung",
+            "value": "2"
+          },
+          {
+            "key": "test_use",
+            "value": "reference_only_selection_on_validation"
+          },
+          {
+            "key": "mlflow.parentRunId",
+            "value": "b0ca349991574ddf9ee6be64ff7b0893"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "forest_leaf20"
+          },
+          {
+            "key": "mlflow.note.content",
+            "value": "Candidate: random forest, 200 trees, max features = sqrt, min samples per leaf = 20, scored on 5 time-ordered validation windows."
+          },
+          {
+            "key": "test_gap_verdict",
+            "value": "level"
+          }
+        ]
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "info": {
+        "run_uuid": "d8fed9a2338a40239d08014d55f94f91",
+        "experiment_id": "1",
+        "run_name": "ridge_10000",
+        "user_id": "joshualum",
+        "status": "FINISHED",
+        "start_time": 1793560335688,
+        "end_time": 1793560336692,
+        "artifact_uri": "mlflow-artifacts:/1/d8fed9a2338a40239d08014d55f94f91/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "d8fed9a2338a40239d08014d55f94f91"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "validation_window_mae",
+            "value": 7.1552223206034,
+            "timestamp": 1793560336659,
+            "step": 4
+          },
+          {
+            "key": "validation_window_rmse",
+            "value": 11.049619902638726,
+            "timestamp": 1793560336659,
+            "step": 4
+          },
+          {
+            "key": "validation_window_r2",
+            "value": 0.14889696864935198,
+            "timestamp": 1793560336659,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds",
+            "value": 0.19867612500092946,
+            "timestamp": 1793560336666,
+            "step": 4
+          },
+          {
+            "key": "window_fit_orders",
+            "value": 52166,
+            "timestamp": 1793560336666,
+            "step": 4
+          },
+          {
+            "key": "window_validation_orders",
+            "value": 7600,
+            "timestamp": 1793560336666,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds_total",
+            "value": 0.7302707929920871,
+            "timestamp": 1793560336673,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_mae",
+            "value": 5.800858677578754,
+            "timestamp": 1793560336679,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_rmse",
+            "value": 9.337807971035492,
+            "timestamp": 1793560336679,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_r2",
+            "value": 0.17561122799467394,
+            "timestamp": 1793560336679,
+            "step": 0
+          },
+          {
+            "key": "gap_to_best",
+            "value": 0.04402522409671157,
+            "timestamp": 1793560336686,
+            "step": 0
+          },
+          {
+            "key": "se_of_gap",
+            "value": 0.011129844449873787,
+            "timestamp": 1793560336686,
+            "step": 0
+          },
+          {
+            "key": "within_one_se",
+            "value": 0,
+            "timestamp": 1793560336686,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "family",
+            "value": "ridge"
+          },
+          {
+            "key": "alpha",
+            "value": "10000.0"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "run_kind",
+            "value": "candidate"
+          },
+          {
+            "key": "candidate",
+            "value": "ridge_10000"
+          },
+          {
+            "key": "selected",
+            "value": "false"
+          },
+          {
+            "key": "mlflow.parentRunId",
+            "value": "b0ca349991574ddf9ee6be64ff7b0893"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "ridge_10000"
+          },
+          {
+            "key": "mlflow.note.content",
+            "value": "Candidate: ridge regression, alpha = 10000, scored on 5 time-ordered validation windows."
+          }
+        ]
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "info": {
+        "run_uuid": "a89f0286553b4aa3a3fb8ae136358bd9",
+        "experiment_id": "1",
+        "run_name": "ridge_100",
+        "user_id": "joshualum",
+        "status": "FINISHED",
+        "start_time": 1793560333341,
+        "end_time": 1793560334555,
+        "artifact_uri": "mlflow-artifacts:/1/a89f0286553b4aa3a3fb8ae136358bd9/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "a89f0286553b4aa3a3fb8ae136358bd9"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "validation_window_mae",
+            "value": 7.24154194569268,
+            "timestamp": 1793560334522,
+            "step": 4
+          },
+          {
+            "key": "validation_window_rmse",
+            "value": 11.240134352160997,
+            "timestamp": 1793560334522,
+            "step": 4
+          },
+          {
+            "key": "validation_window_r2",
+            "value": 0.119294995517503,
+            "timestamp": 1793560334522,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds",
+            "value": 0.2596196669910569,
+            "timestamp": 1793560334528,
+            "step": 4
+          },
+          {
+            "key": "window_fit_orders",
+            "value": 52166,
+            "timestamp": 1793560334528,
+            "step": 4
+          },
+          {
+            "key": "window_validation_orders",
+            "value": 7600,
+            "timestamp": 1793560334528,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds_total",
+            "value": 0.9408252089924645,
+            "timestamp": 1793560334535,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_mae",
+            "value": 5.808535091853213,
+            "timestamp": 1793560334541,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_rmse",
+            "value": 9.3983374550821,
+            "timestamp": 1793560334541,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_r2",
+            "value": 0.16675707125020492,
+            "timestamp": 1793560334541,
+            "step": 0
+          },
+          {
+            "key": "gap_to_best",
+            "value": 0.0517016383711705,
+            "timestamp": 1793560334548,
+            "step": 0
+          },
+          {
+            "key": "se_of_gap",
+            "value": 0.025005425713252163,
+            "timestamp": 1793560334548,
+            "step": 0
+          },
+          {
+            "key": "within_one_se",
+            "value": 0,
+            "timestamp": 1793560334548,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "family",
+            "value": "ridge"
+          },
+          {
+            "key": "alpha",
+            "value": "100.0"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "run_kind",
+            "value": "candidate"
+          },
+          {
+            "key": "candidate",
+            "value": "ridge_100"
+          },
+          {
+            "key": "selected",
+            "value": "false"
+          },
+          {
+            "key": "mlflow.parentRunId",
+            "value": "b0ca349991574ddf9ee6be64ff7b0893"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "ridge_100"
+          },
+          {
+            "key": "mlflow.note.content",
+            "value": "Candidate: ridge regression, alpha = 100, scored on 5 time-ordered validation windows."
+          }
+        ]
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "info": {
+        "run_uuid": "c97d8a3087b344ba92ea6f15fd489722",
+        "experiment_id": "1",
+        "run_name": "boost_slow",
+        "user_id": "joshualum",
+        "status": "FINISHED",
+        "start_time": 1793560429936,
+        "end_time": 1793560445400,
+        "artifact_uri": "mlflow-artifacts:/1/c97d8a3087b344ba92ea6f15fd489722/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "c97d8a3087b344ba92ea6f15fd489722"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "validation_window_mae",
+            "value": 7.178140485872366,
+            "timestamp": 1793560445292,
+            "step": 4
+          },
+          {
+            "key": "validation_window_rmse",
+            "value": 11.15524935211531,
+            "timestamp": 1793560445292,
+            "step": 4
+          },
+          {
+            "key": "validation_window_r2",
+            "value": 0.1325468579981518,
+            "timestamp": 1793560445292,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds",
+            "value": 4.370218333991943,
+            "timestamp": 1793560445304,
+            "step": 4
+          },
+          {
+            "key": "window_fit_orders",
+            "value": 52166,
+            "timestamp": 1793560445304,
+            "step": 4
+          },
+          {
+            "key": "window_validation_orders",
+            "value": 7600,
+            "timestamp": 1793560445304,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds_total",
+            "value": 14.785785333981039,
+            "timestamp": 1793560445317,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_mae",
+            "value": 5.81612017598771,
+            "timestamp": 1793560445328,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_rmse",
+            "value": 9.444045993682426,
+            "timestamp": 1793560445328,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_r2",
+            "value": 0.15705282604324025,
+            "timestamp": 1793560445328,
+            "step": 0
+          },
+          {
+            "key": "gap_to_best",
+            "value": 0.059286722505668264,
+            "timestamp": 1793560445339,
+            "step": 0
+          },
+          {
+            "key": "se_of_gap",
+            "value": 0.016452355879935127,
+            "timestamp": 1793560445339,
+            "step": 0
+          },
+          {
+            "key": "within_one_se",
+            "value": 0,
+            "timestamp": 1793560445339,
+            "step": 0
+          },
+          {
+            "key": "train_mae",
+            "value": 4.722175800879663,
+            "timestamp": 1793560445351,
+            "step": 0
+          },
+          {
+            "key": "train_rmse",
+            "value": 7.599394595842852,
+            "timestamp": 1793560445351,
+            "step": 0
+          },
+          {
+            "key": "train_r2",
+            "value": 0.3977156661019643,
+            "timestamp": 1793560445351,
+            "step": 0
+          },
+          {
+            "key": "test_mae",
+            "value": 4.681706568124517,
+            "timestamp": 1793560445362,
+            "step": 0
+          },
+          {
+            "key": "test_rmse",
+            "value": 6.197821906107392,
+            "timestamp": 1793560445362,
+            "step": 0
+          },
+          {
+            "key": "test_r2",
+            "value": -0.09796861145229041,
+            "timestamp": 1793560445362,
+            "step": 0
+          },
+          {
+            "key": "test_gap_vs_headline",
+            "value": 0.517561488738985,
+            "timestamp": 1793560445372,
+            "step": 0
+          },
+          {
+            "key": "test_gap_low_vs_headline",
+            "value": 0.3100191815351146,
+            "timestamp": 1793560445372,
+            "step": 0
+          },
+          {
+            "key": "test_gap_high_vs_headline",
+            "value": 0.6931317790530689,
+            "timestamp": 1793560445372,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "family",
+            "value": "boost"
+          },
+          {
+            "key": "learning_rate",
+            "value": "0.05"
+          },
+          {
+            "key": "max_iter",
+            "value": "300"
+          },
+          {
+            "key": "min_samples_leaf",
+            "value": "40"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "ordinal"
+          },
+          {
+            "key": "test_gap_method",
+            "value": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "run_kind",
+            "value": "candidate"
+          },
+          {
+            "key": "candidate",
+            "value": "boost_slow"
+          },
+          {
+            "key": "selected",
+            "value": "false"
+          },
+          {
+            "key": "ladder_family",
+            "value": "Tree"
+          },
+          {
+            "key": "ladder_rung",
+            "value": "3"
+          },
+          {
+            "key": "test_use",
+            "value": "reference_only_selection_on_validation"
+          },
+          {
+            "key": "mlflow.parentRunId",
+            "value": "b0ca349991574ddf9ee6be64ff7b0893"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "boost_slow"
+          },
+          {
+            "key": "mlflow.note.content",
+            "value": "Candidate: gradient boosting, learning rate = 0.05, 300 boosting rounds, min samples per leaf = 40, scored on 5 time-ordered validation windows."
+          },
+          {
+            "key": "test_gap_verdict",
+            "value": "better"
+          }
+        ]
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "info": {
+        "run_uuid": "c4bfa472792644d9a1a1999944fb2608",
+        "experiment_id": "1",
+        "run_name": "boost_baseline",
+        "user_id": "joshualum",
+        "status": "FINISHED",
+        "start_time": 1793560421219,
+        "end_time": 1793560429910,
+        "artifact_uri": "mlflow-artifacts:/1/c4bfa472792644d9a1a1999944fb2608/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "c4bfa472792644d9a1a1999944fb2608"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "validation_window_mae",
+            "value": 7.186800396320643,
+            "timestamp": 1793560429851,
+            "step": 4
+          },
+          {
+            "key": "validation_window_rmse",
+            "value": 11.13671653962399,
+            "timestamp": 1793560429851,
+            "step": 4
+          },
+          {
+            "key": "validation_window_r2",
+            "value": 0.13542675636197,
+            "timestamp": 1793560429851,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds",
+            "value": 1.8431421249988489,
+            "timestamp": 1793560429863,
+            "step": 4
+          },
+          {
+            "key": "window_fit_orders",
+            "value": 52166,
+            "timestamp": 1793560429863,
+            "step": 4
+          },
+          {
+            "key": "window_validation_orders",
+            "value": 7600,
+            "timestamp": 1793560429863,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds_total",
+            "value": 8.168312206980772,
+            "timestamp": 1793560429875,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_mae",
+            "value": 5.830217609859458,
+            "timestamp": 1793560429886,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_rmse",
+            "value": 9.452244690341901,
+            "timestamp": 1793560429886,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_r2",
+            "value": 0.15548295088362935,
+            "timestamp": 1793560429886,
+            "step": 0
+          },
+          {
+            "key": "gap_to_best",
+            "value": 0.07338415637741598,
+            "timestamp": 1793560429897,
+            "step": 0
+          },
+          {
+            "key": "se_of_gap",
+            "value": 0.015654785202469396,
+            "timestamp": 1793560429897,
+            "step": 0
+          },
+          {
+            "key": "within_one_se",
+            "value": 0,
+            "timestamp": 1793560429897,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "family",
+            "value": "boost"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "ordinal"
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "run_kind",
+            "value": "candidate"
+          },
+          {
+            "key": "candidate",
+            "value": "boost_baseline"
+          },
+          {
+            "key": "selected",
+            "value": "false"
+          },
+          {
+            "key": "mlflow.parentRunId",
+            "value": "b0ca349991574ddf9ee6be64ff7b0893"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "boost_baseline"
+          },
+          {
+            "key": "mlflow.note.content",
+            "value": "Candidate: gradient boosting, scored on 5 time-ordered validation windows."
+          }
+        ]
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "info": {
+        "run_uuid": "b6fc2f3961224397abb3cf02811438be",
+        "experiment_id": "1",
+        "run_name": "ridge_10",
+        "user_id": "joshualum",
+        "status": "FINISHED",
+        "start_time": 1793560331779,
+        "end_time": 1793560333324,
+        "artifact_uri": "mlflow-artifacts:/1/b6fc2f3961224397abb3cf02811438be/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "b6fc2f3961224397abb3cf02811438be"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "validation_window_mae",
+            "value": 7.290229451975401,
+            "timestamp": 1793560333283,
+            "step": 4
+          },
+          {
+            "key": "validation_window_rmse",
+            "value": 11.319608209095236,
+            "timestamp": 1793560333283,
+            "step": 4
+          },
+          {
+            "key": "validation_window_r2",
+            "value": 0.10679684101515685,
+            "timestamp": 1793560333283,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds",
+            "value": 0.3630494159879163,
+            "timestamp": 1793560333291,
+            "step": 4
+          },
+          {
+            "key": "window_fit_orders",
+            "value": 52166,
+            "timestamp": 1793560333291,
+            "step": 4
+          },
+          {
+            "key": "window_validation_orders",
+            "value": 7600,
+            "timestamp": 1793560333291,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds_total",
+            "value": 1.262724164960673,
+            "timestamp": 1793560333299,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_mae",
+            "value": 5.848423956765368,
+            "timestamp": 1793560333306,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_rmse",
+            "value": 9.450638365242337,
+            "timestamp": 1793560333306,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_r2",
+            "value": 0.1577692873207323,
+            "timestamp": 1793560333306,
+            "step": 0
+          },
+          {
+            "key": "gap_to_best",
+            "value": 0.09159050328332521,
+            "timestamp": 1793560333315,
+            "step": 0
+          },
+          {
+            "key": "se_of_gap",
+            "value": 0.03222281952743036,
+            "timestamp": 1793560333315,
+            "step": 0
+          },
+          {
+            "key": "within_one_se",
+            "value": 0,
+            "timestamp": 1793560333315,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "family",
+            "value": "ridge"
+          },
+          {
+            "key": "alpha",
+            "value": "10.0"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "run_kind",
+            "value": "candidate"
+          },
+          {
+            "key": "candidate",
+            "value": "ridge_10"
+          },
+          {
+            "key": "selected",
+            "value": "false"
+          },
+          {
+            "key": "mlflow.parentRunId",
+            "value": "b0ca349991574ddf9ee6be64ff7b0893"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "ridge_10"
+          },
+          {
+            "key": "mlflow.note.content",
+            "value": "Candidate: ridge regression, alpha = 10, scored on 5 time-ordered validation windows."
+          }
+        ]
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "info": {
+        "run_uuid": "fef0040cb4ea4b6aace17c81987c1b1c",
+        "experiment_id": "1",
+        "run_name": "ridge_1",
+        "user_id": "joshualum",
+        "status": "FINISHED",
+        "start_time": 1793560329771,
+        "end_time": 1793560331762,
+        "artifact_uri": "mlflow-artifacts:/1/fef0040cb4ea4b6aace17c81987c1b1c/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "fef0040cb4ea4b6aace17c81987c1b1c"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "validation_window_mae",
+            "value": 7.295195795660074,
+            "timestamp": 1793560331729,
+            "step": 4
+          },
+          {
+            "key": "validation_window_rmse",
+            "value": 11.328106705739009,
+            "timestamp": 1793560331729,
+            "step": 4
+          },
+          {
+            "key": "validation_window_r2",
+            "value": 0.1054551455363879,
+            "timestamp": 1793560331729,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds",
+            "value": 0.46401537500787526,
+            "timestamp": 1793560331736,
+            "step": 4
+          },
+          {
+            "key": "window_fit_orders",
+            "value": 52166,
+            "timestamp": 1793560331736,
+            "step": 4
+          },
+          {
+            "key": "window_validation_orders",
+            "value": 7600,
+            "timestamp": 1793560331736,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds_total",
+            "value": 1.721633834997192,
+            "timestamp": 1793560331743,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_mae",
+            "value": 5.858245718303063,
+            "timestamp": 1793560331749,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_rmse",
+            "value": 9.461694583338623,
+            "timestamp": 1793560331749,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_r2",
+            "value": 0.15574641943298556,
+            "timestamp": 1793560331749,
+            "step": 0
+          },
+          {
+            "key": "gap_to_best",
+            "value": 0.10141226482102113,
+            "timestamp": 1793560331755,
+            "step": 0
+          },
+          {
+            "key": "se_of_gap",
+            "value": 0.03179257663362386,
+            "timestamp": 1793560331755,
+            "step": 0
+          },
+          {
+            "key": "within_one_se",
+            "value": 0,
+            "timestamp": 1793560331755,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "family",
+            "value": "ridge"
+          },
+          {
+            "key": "alpha",
+            "value": "1.0"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "run_kind",
+            "value": "candidate"
+          },
+          {
+            "key": "candidate",
+            "value": "ridge_1"
+          },
+          {
+            "key": "selected",
+            "value": "false"
+          },
+          {
+            "key": "mlflow.parentRunId",
+            "value": "b0ca349991574ddf9ee6be64ff7b0893"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "ridge_1"
+          },
+          {
+            "key": "mlflow.note.content",
+            "value": "Candidate: ridge regression, alpha = 1, scored on 5 time-ordered validation windows."
+          }
+        ]
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "info": {
+        "run_uuid": "4234db8339604d5cb263ea9ecdca4bc5",
+        "experiment_id": "1",
+        "run_name": "ridge_0.1",
+        "user_id": "joshualum",
+        "status": "FINISHED",
+        "start_time": 1793560327566,
+        "end_time": 1793560329755,
+        "artifact_uri": "mlflow-artifacts:/1/4234db8339604d5cb263ea9ecdca4bc5/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "4234db8339604d5cb263ea9ecdca4bc5"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "validation_window_mae",
+            "value": 7.296022382018607,
+            "timestamp": 1793560329723,
+            "step": 4
+          },
+          {
+            "key": "validation_window_rmse",
+            "value": 11.328890218903032,
+            "timestamp": 1793560329723,
+            "step": 4
+          },
+          {
+            "key": "validation_window_r2",
+            "value": 0.10533139813073888,
+            "timestamp": 1793560329723,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds",
+            "value": 0.5416255830205046,
+            "timestamp": 1793560329730,
+            "step": 4
+          },
+          {
+            "key": "window_fit_orders",
+            "value": 52166,
+            "timestamp": 1793560329730,
+            "step": 4
+          },
+          {
+            "key": "window_validation_orders",
+            "value": 7600,
+            "timestamp": 1793560329730,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds_total",
+            "value": 1.9216544590017293,
+            "timestamp": 1793560329736,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_mae",
+            "value": 5.860039079331844,
+            "timestamp": 1793560329742,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_rmse",
+            "value": 9.463437126730135,
+            "timestamp": 1793560329742,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_r2",
+            "value": 0.15542028500219957,
+            "timestamp": 1793560329742,
+            "step": 0
+          },
+          {
+            "key": "gap_to_best",
+            "value": 0.10320562584980256,
+            "timestamp": 1793560329749,
+            "step": 0
+          },
+          {
+            "key": "se_of_gap",
+            "value": 0.031687718101062926,
+            "timestamp": 1793560329749,
+            "step": 0
+          },
+          {
+            "key": "within_one_se",
+            "value": 0,
+            "timestamp": 1793560329749,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "family",
+            "value": "ridge"
+          },
+          {
+            "key": "alpha",
+            "value": "0.1"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "run_kind",
+            "value": "candidate"
+          },
+          {
+            "key": "candidate",
+            "value": "ridge_0.1"
+          },
+          {
+            "key": "selected",
+            "value": "false"
+          },
+          {
+            "key": "mlflow.parentRunId",
+            "value": "b0ca349991574ddf9ee6be64ff7b0893"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "ridge_0.1"
+          },
+          {
+            "key": "mlflow.note.content",
+            "value": "Candidate: ridge regression, alpha = 0.1, scored on 5 time-ordered validation windows."
+          }
+        ]
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "info": {
+        "run_uuid": "5c56735007d24c3685daf4dadb7b00c9",
+        "experiment_id": "1",
+        "run_name": "ridge_0.01",
+        "user_id": "joshualum",
+        "status": "FINISHED",
+        "start_time": 1793560324486,
+        "end_time": 1793560327549,
+        "artifact_uri": "mlflow-artifacts:/1/5c56735007d24c3685daf4dadb7b00c9/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "5c56735007d24c3685daf4dadb7b00c9"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "validation_window_mae",
+            "value": 7.295801074165329,
+            "timestamp": 1793560327518,
+            "step": 4
+          },
+          {
+            "key": "validation_window_rmse",
+            "value": 11.328657997442658,
+            "timestamp": 1793560327518,
+            "step": 4
+          },
+          {
+            "key": "validation_window_r2",
+            "value": 0.1053680758839699,
+            "timestamp": 1793560327518,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds",
+            "value": 0.5510560830007307,
+            "timestamp": 1793560327524,
+            "step": 4
+          },
+          {
+            "key": "window_fit_orders",
+            "value": 52166,
+            "timestamp": 1793560327524,
+            "step": 4
+          },
+          {
+            "key": "window_validation_orders",
+            "value": 7600,
+            "timestamp": 1793560327524,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds_total",
+            "value": 2.6974238750117365,
+            "timestamp": 1793560327531,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_mae",
+            "value": 5.8602582248552775,
+            "timestamp": 1793560327537,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_rmse",
+            "value": 9.46362716077584,
+            "timestamp": 1793560327537,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_r2",
+            "value": 0.15538161726642463,
+            "timestamp": 1793560327537,
+            "step": 0
+          },
+          {
+            "key": "gap_to_best",
+            "value": 0.10342477137323529,
+            "timestamp": 1793560327543,
+            "step": 0
+          },
+          {
+            "key": "se_of_gap",
+            "value": 0.03159697431713734,
+            "timestamp": 1793560327543,
+            "step": 0
+          },
+          {
+            "key": "within_one_se",
+            "value": 0,
+            "timestamp": 1793560327543,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "family",
+            "value": "ridge"
+          },
+          {
+            "key": "alpha",
+            "value": "0.01"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "run_kind",
+            "value": "candidate"
+          },
+          {
+            "key": "candidate",
+            "value": "ridge_0.01"
+          },
+          {
+            "key": "selected",
+            "value": "false"
+          },
+          {
+            "key": "mlflow.parentRunId",
+            "value": "b0ca349991574ddf9ee6be64ff7b0893"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "ridge_0.01"
+          },
+          {
+            "key": "mlflow.note.content",
+            "value": "Candidate: ridge regression, alpha = 0.01, scored on 5 time-ordered validation windows."
+          }
+        ]
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "info": {
+        "run_uuid": "611ec7d9abb34752908c95a502032639",
+        "experiment_id": "1",
+        "run_name": "linear_baseline",
+        "user_id": "joshualum",
+        "status": "FINISHED",
+        "start_time": 1793560318321,
+        "end_time": 1793560324430,
+        "artifact_uri": "mlflow-artifacts:/1/611ec7d9abb34752908c95a502032639/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "611ec7d9abb34752908c95a502032639"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "validation_window_mae",
+            "value": 7.295519485711646,
+            "timestamp": 1793560324253,
+            "step": 4
+          },
+          {
+            "key": "validation_window_rmse",
+            "value": 11.328460081804048,
+            "timestamp": 1793560324253,
+            "step": 4
+          },
+          {
+            "key": "validation_window_r2",
+            "value": 0.10539933467948814,
+            "timestamp": 1793560324253,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds",
+            "value": 1.4586930410005152,
+            "timestamp": 1793560324270,
+            "step": 4
+          },
+          {
+            "key": "window_fit_orders",
+            "value": 52166,
+            "timestamp": 1793560324270,
+            "step": 4
+          },
+          {
+            "key": "window_validation_orders",
+            "value": 7600,
+            "timestamp": 1793560324270,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds_total",
+            "value": 5.299827415961772,
+            "timestamp": 1793560324291,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_mae",
+            "value": 5.860312872410603,
+            "timestamp": 1793560324309,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_rmse",
+            "value": 9.46376099653901,
+            "timestamp": 1793560324309,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_r2",
+            "value": 0.15535359403901686,
+            "timestamp": 1793560324309,
+            "step": 0
+          },
+          {
+            "key": "gap_to_best",
+            "value": 0.10347941892856002,
+            "timestamp": 1793560324328,
+            "step": 0
+          },
+          {
+            "key": "se_of_gap",
+            "value": 0.03153160740855988,
+            "timestamp": 1793560324328,
+            "step": 0
+          },
+          {
+            "key": "within_one_se",
+            "value": 0,
+            "timestamp": 1793560324328,
+            "step": 0
+          },
+          {
+            "key": "train_mae",
+            "value": 5.230593300330626,
+            "timestamp": 1793560324347,
+            "step": 0
+          },
+          {
+            "key": "train_rmse",
+            "value": 8.399872655904538,
+            "timestamp": 1793560324347,
+            "step": 0
+          },
+          {
+            "key": "train_r2",
+            "value": 0.2641505329547824,
+            "timestamp": 1793560324347,
+            "step": 0
+          },
+          {
+            "key": "test_mae",
+            "value": 4.964258787801161,
+            "timestamp": 1793560324365,
+            "step": 0
+          },
+          {
+            "key": "test_rmse",
+            "value": 6.38627391436644,
+            "timestamp": 1793560324365,
+            "step": 0
+          },
+          {
+            "key": "test_r2",
+            "value": -0.16575375590064922,
+            "timestamp": 1793560324365,
+            "step": 0
+          },
+          {
+            "key": "test_gap_vs_headline",
+            "value": 0.2350092690623411,
+            "timestamp": 1793560324384,
+            "step": 0
+          },
+          {
+            "key": "test_gap_low_vs_headline",
+            "value": 0.003299705014888277,
+            "timestamp": 1793560324384,
+            "step": 0
+          },
+          {
+            "key": "test_gap_high_vs_headline",
+            "value": 0.43538325000158923,
+            "timestamp": 1793560324384,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "family",
+            "value": "linear"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "test_gap_method",
+            "value": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "run_kind",
+            "value": "candidate"
+          },
+          {
+            "key": "candidate",
+            "value": "linear_baseline"
+          },
+          {
+            "key": "selected",
+            "value": "false"
+          },
+          {
+            "key": "ladder_family",
+            "value": "Linear"
+          },
+          {
+            "key": "ladder_rung",
+            "value": "0"
+          },
+          {
+            "key": "test_use",
+            "value": "reference_only_selection_on_validation"
+          },
+          {
+            "key": "mlflow.parentRunId",
+            "value": "b0ca349991574ddf9ee6be64ff7b0893"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "linear_baseline"
+          },
+          {
+            "key": "mlflow.note.content",
+            "value": "Candidate: linear regression, scored on 5 time-ordered validation windows."
+          },
+          {
+            "key": "test_gap_verdict",
+            "value": "better"
+          }
+        ]
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "info": {
+        "run_uuid": "fc8ec8f5385945ce8008080abaf2b00d",
+        "experiment_id": "1",
+        "run_name": "tree_depth6",
+        "user_id": "joshualum",
+        "status": "FINISHED",
+        "start_time": 1793560337692,
+        "end_time": 1793560340090,
+        "artifact_uri": "mlflow-artifacts:/1/fc8ec8f5385945ce8008080abaf2b00d/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "fc8ec8f5385945ce8008080abaf2b00d"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "validation_window_mae",
+            "value": 7.250984682445935,
+            "timestamp": 1793560340025,
+            "step": 4
+          },
+          {
+            "key": "validation_window_rmse",
+            "value": 11.096835800009538,
+            "timestamp": 1793560340025,
+            "step": 4
+          },
+          {
+            "key": "validation_window_r2",
+            "value": 0.1416077674206877,
+            "timestamp": 1793560340025,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds",
+            "value": 0.5898914589779451,
+            "timestamp": 1793560340033,
+            "step": 4
+          },
+          {
+            "key": "window_fit_orders",
+            "value": 52166,
+            "timestamp": 1793560340033,
+            "step": 4
+          },
+          {
+            "key": "window_validation_orders",
+            "value": 7600,
+            "timestamp": 1793560340033,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds_total",
+            "value": 2.1036876250000205,
+            "timestamp": 1793560340040,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_mae",
+            "value": 5.932524868421388,
+            "timestamp": 1793560340046,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_rmse",
+            "value": 9.504853784102817,
+            "timestamp": 1793560340046,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_r2",
+            "value": 0.14430757805182068,
+            "timestamp": 1793560340046,
+            "step": 0
+          },
+          {
+            "key": "gap_to_best",
+            "value": 0.1756914149393456,
+            "timestamp": 1793560340052,
+            "step": 0
+          },
+          {
+            "key": "se_of_gap",
+            "value": 0.02916677819592106,
+            "timestamp": 1793560340052,
+            "step": 0
+          },
+          {
+            "key": "within_one_se",
+            "value": 0,
+            "timestamp": 1793560340052,
+            "step": 0
+          },
+          {
+            "key": "train_mae",
+            "value": 5.221234300851524,
+            "timestamp": 1793560340060,
+            "step": 0
+          },
+          {
+            "key": "train_rmse",
+            "value": 8.373504180176846,
+            "timestamp": 1793560340060,
+            "step": 0
+          },
+          {
+            "key": "train_r2",
+            "value": 0.26876316811340184,
+            "timestamp": 1793560340060,
+            "step": 0
+          },
+          {
+            "key": "test_mae",
+            "value": 5.177912692882208,
+            "timestamp": 1793560340066,
+            "step": 0
+          },
+          {
+            "key": "test_rmse",
+            "value": 6.798477853722291,
+            "timestamp": 1793560340066,
+            "step": 0
+          },
+          {
+            "key": "test_r2",
+            "value": -0.3210982392398747,
+            "timestamp": 1793560340066,
+            "step": 0
+          },
+          {
+            "key": "test_gap_vs_headline",
+            "value": 0.021355363981294673,
+            "timestamp": 1793560340073,
+            "step": 0
+          },
+          {
+            "key": "test_gap_low_vs_headline",
+            "value": -0.09623578973871252,
+            "timestamp": 1793560340073,
+            "step": 0
+          },
+          {
+            "key": "test_gap_high_vs_headline",
+            "value": 0.16313429340885385,
+            "timestamp": 1793560340073,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "family",
+            "value": "tree"
+          },
+          {
+            "key": "max_depth",
+            "value": "6"
+          },
+          {
+            "key": "min_samples_leaf",
+            "value": "50"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          },
+          {
+            "key": "test_gap_method",
+            "value": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "run_kind",
+            "value": "candidate"
+          },
+          {
+            "key": "candidate",
+            "value": "tree_depth6"
+          },
+          {
+            "key": "selected",
+            "value": "false"
+          },
+          {
+            "key": "ladder_family",
+            "value": "Tree"
+          },
+          {
+            "key": "ladder_rung",
+            "value": "1"
+          },
+          {
+            "key": "test_use",
+            "value": "reference_only_selection_on_validation"
+          },
+          {
+            "key": "mlflow.parentRunId",
+            "value": "b0ca349991574ddf9ee6be64ff7b0893"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "tree_depth6"
+          },
+          {
+            "key": "mlflow.note.content",
+            "value": "Candidate: decision tree, max depth = 6, min samples per leaf = 50, scored on 5 time-ordered validation windows."
+          },
+          {
+            "key": "test_gap_verdict",
+            "value": "level"
+          }
+        ]
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "info": {
+        "run_uuid": "9fa21942a15d45a8aad4d374730978c8",
+        "experiment_id": "1",
+        "run_name": "ridge_100000",
+        "user_id": "joshualum",
+        "status": "FINISHED",
+        "start_time": 1793560336708,
+        "end_time": 1793560337676,
+        "artifact_uri": "mlflow-artifacts:/1/9fa21942a15d45a8aad4d374730978c8/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "9fa21942a15d45a8aad4d374730978c8"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "validation_window_mae",
+            "value": 7.619817387139823,
+            "timestamp": 1793560337641,
+            "step": 4
+          },
+          {
+            "key": "validation_window_rmse",
+            "value": 11.514152154839863,
+            "timestamp": 1793560337641,
+            "step": 4
+          },
+          {
+            "key": "validation_window_r2",
+            "value": 0.07583101863227404,
+            "timestamp": 1793560337641,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds",
+            "value": 0.1903092920256313,
+            "timestamp": 1793560337648,
+            "step": 4
+          },
+          {
+            "key": "window_fit_orders",
+            "value": 52166,
+            "timestamp": 1793560337648,
+            "step": 4
+          },
+          {
+            "key": "window_validation_orders",
+            "value": 7600,
+            "timestamp": 1793560337648,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds_total",
+            "value": 0.6977960000513121,
+            "timestamp": 1793560337656,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_mae",
+            "value": 6.204697403106939,
+            "timestamp": 1793560337662,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_rmse",
+            "value": 9.732962580094371,
+            "timestamp": 1793560337662,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_r2",
+            "value": 0.10375239716255129,
+            "timestamp": 1793560337662,
+            "step": 0
+          },
+          {
+            "key": "gap_to_best",
+            "value": 0.44786394962489773,
+            "timestamp": 1793560337669,
+            "step": 0
+          },
+          {
+            "key": "se_of_gap",
+            "value": 0.012392099268754994,
+            "timestamp": 1793560337669,
+            "step": 0
+          },
+          {
+            "key": "within_one_se",
+            "value": 0,
+            "timestamp": 1793560337669,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "family",
+            "value": "ridge"
+          },
+          {
+            "key": "alpha",
+            "value": "100000.0"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "run_kind",
+            "value": "candidate"
+          },
+          {
+            "key": "candidate",
+            "value": "ridge_100000"
+          },
+          {
+            "key": "selected",
+            "value": "false"
+          },
+          {
+            "key": "mlflow.parentRunId",
+            "value": "b0ca349991574ddf9ee6be64ff7b0893"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "ridge_100000"
+          },
+          {
+            "key": "mlflow.note.content",
+            "value": "Candidate: ridge regression, alpha = 100000, scored on 5 time-ordered validation windows."
+          }
+        ]
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "info": {
+        "run_uuid": "6acb19e021484fa5b77f59c1c40ad429",
+        "experiment_id": "1",
+        "run_name": "tree_baseline",
+        "user_id": "joshualum",
+        "status": "FINISHED",
+        "start_time": 1793560340107,
+        "end_time": 1793560377700,
+        "artifact_uri": "mlflow-artifacts:/1/6acb19e021484fa5b77f59c1c40ad429/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "6acb19e021484fa5b77f59c1c40ad429"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "validation_window_mae",
+            "value": 9.259484798367446,
+            "timestamp": 1793560377600,
+            "step": 4
+          },
+          {
+            "key": "validation_window_rmse",
+            "value": 13.94648038038175,
+            "timestamp": 1793560377600,
+            "step": 4
+          },
+          {
+            "key": "validation_window_r2",
+            "value": -0.3558657798974303,
+            "timestamp": 1793560377600,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds",
+            "value": 12.549426999990828,
+            "timestamp": 1793560377610,
+            "step": 4
+          },
+          {
+            "key": "window_fit_orders",
+            "value": 52166,
+            "timestamp": 1793560377610,
+            "step": 4
+          },
+          {
+            "key": "window_validation_orders",
+            "value": 7600,
+            "timestamp": 1793560377610,
+            "step": 4
+          },
+          {
+            "key": "fit_seconds_total",
+            "value": 37.15913545896183,
+            "timestamp": 1793560377621,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_mae",
+            "value": 7.754225048639677,
+            "timestamp": 1793560377631,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_rmse",
+            "value": 12.220432971940955,
+            "timestamp": 1793560377631,
+            "step": 0
+          },
+          {
+            "key": "validation_mean_r2",
+            "value": -0.4549702207233143,
+            "timestamp": 1793560377631,
+            "step": 0
+          },
+          {
+            "key": "gap_to_best",
+            "value": 1.997391595157635,
+            "timestamp": 1793560377639,
+            "step": 0
+          },
+          {
+            "key": "se_of_gap",
+            "value": 0.04049576137496103,
+            "timestamp": 1793560377639,
+            "step": 0
+          },
+          {
+            "key": "within_one_se",
+            "value": 0,
+            "timestamp": 1793560377639,
+            "step": 0
+          },
+          {
+            "key": "train_mae",
+            "value": 0.0008488596732168408,
+            "timestamp": 1793560377649,
+            "step": 0
+          },
+          {
+            "key": "train_rmse",
+            "value": 0.07252276173716465,
+            "timestamp": 1793560377649,
+            "step": 0
+          },
+          {
+            "key": "train_r2",
+            "value": 0.9999451480282522,
+            "timestamp": 1793560377649,
+            "step": 0
+          },
+          {
+            "key": "test_mae",
+            "value": 6.3676125875127605,
+            "timestamp": 1793560377658,
+            "step": 0
+          },
+          {
+            "key": "test_rmse",
+            "value": 9.973300175055623,
+            "timestamp": 1793560377658,
+            "step": 0
+          },
+          {
+            "key": "test_r2",
+            "value": -1.8430828824581087,
+            "timestamp": 1793560377658,
+            "step": 0
+          },
+          {
+            "key": "test_gap_vs_headline",
+            "value": -1.1683445306492581,
+            "timestamp": 1793560377669,
+            "step": 0
+          },
+          {
+            "key": "test_gap_low_vs_headline",
+            "value": -1.4456426496786365,
+            "timestamp": 1793560377669,
+            "step": 0
+          },
+          {
+            "key": "test_gap_high_vs_headline",
+            "value": -0.8888681435202241,
+            "timestamp": 1793560377669,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "family",
+            "value": "tree"
+          },
+          {
+            "key": "max_depth",
+            "value": "None"
+          },
+          {
+            "key": "min_samples_leaf",
+            "value": "1"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          },
+          {
+            "key": "test_gap_method",
+            "value": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "run_kind",
+            "value": "candidate"
+          },
+          {
+            "key": "candidate",
+            "value": "tree_baseline"
+          },
+          {
+            "key": "selected",
+            "value": "false"
+          },
+          {
+            "key": "ladder_family",
+            "value": "Tree"
+          },
+          {
+            "key": "ladder_rung",
+            "value": "0"
+          },
+          {
+            "key": "test_use",
+            "value": "reference_only_selection_on_validation"
+          },
+          {
+            "key": "mlflow.parentRunId",
+            "value": "b0ca349991574ddf9ee6be64ff7b0893"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "tree_baseline"
+          },
+          {
+            "key": "mlflow.note.content",
+            "value": "Candidate: decision tree, min samples per leaf = 1, scored on 5 time-ordered validation windows."
+          },
+          {
+            "key": "test_gap_verdict",
+            "value": "worse"
+          }
+        ]
+      },
+      "inputs": {},
+      "outputs": {}
+    }
+  ]
+}
