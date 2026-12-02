@@ -1,0 +1,21 @@
+{
+  "experiment": {
+    "experiment_id": "1",
+    "name": "checkout_eta",
+    "artifact_location": "mlflow-artifacts:/1",
+    "lifecycle_stage": "active",
+    "last_update_time": 1793560317977,
+    "creation_time": 1793560317977,
+    "tags": [
+      {
+        "key": "mlflow.experimentKind",
+        "value": "custom_model_development"
+      },
+      {
+        "key": "mlflow.sharedViewState.ladder",
+        "value": "{\"orderByAsc\":true,\"orderByKey\":\"metrics.`validation_mean_mae`\",\"searchFilter\":\"tags.run_kind = 'candidate'\",\"selectedColumns\":[\"metrics.`validation_mean_mae`\",\"metrics.`test_mae`\",\"metrics.`gap_to_best`\",\"metrics.`se_of_gap`\",\"metrics.`within_one_se`\"]}"
+      }
+    ],
+    "workspace": "default"
+  }
+}

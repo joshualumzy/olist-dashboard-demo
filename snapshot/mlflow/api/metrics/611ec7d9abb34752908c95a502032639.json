@@ -1,0 +1,322 @@
+{
+  "validation_window_mae": [
+    {
+      "key": "validation_window_mae",
+      "value": 3.998681617481341,
+      "timestamp": 1793560323964,
+      "step": 0
+    },
+    {
+      "key": "validation_window_mae",
+      "value": 6.706104299833513,
+      "timestamp": 1793560324040,
+      "step": 1
+    },
+    {
+      "key": "validation_window_mae",
+      "value": 5.397364277146853,
+      "timestamp": 1793560324121,
+      "step": 2
+    },
+    {
+      "key": "validation_window_mae",
+      "value": 5.903894681879659,
+      "timestamp": 1793560324214,
+      "step": 3
+    },
+    {
+      "key": "validation_window_mae",
+      "value": 7.295519485711646,
+      "timestamp": 1793560324253,
+      "step": 4
+    }
+  ],
+  "validation_window_rmse": [
+    {
+      "key": "validation_window_rmse",
+      "value": 6.492449988910488,
+      "timestamp": 1793560323964,
+      "step": 0
+    },
+    {
+      "key": "validation_window_rmse",
+      "value": 11.110246970938338,
+      "timestamp": 1793560324040,
+      "step": 1
+    },
+    {
+      "key": "validation_window_rmse",
+      "value": 8.902137102629077,
+      "timestamp": 1793560324121,
+      "step": 2
+    },
+    {
+      "key": "validation_window_rmse",
+      "value": 9.485510838413102,
+      "timestamp": 1793560324214,
+      "step": 3
+    },
+    {
+      "key": "validation_window_rmse",
+      "value": 11.328460081804048,
+      "timestamp": 1793560324253,
+      "step": 4
+    }
+  ],
+  "validation_window_r2": [
+    {
+      "key": "validation_window_r2",
+      "value": 0.26364674001340516,
+      "timestamp": 1793560323964,
+      "step": 0
+    },
+    {
+      "key": "validation_window_r2",
+      "value": 0.053857702901764504,
+      "timestamp": 1793560324040,
+      "step": 1
+    },
+    {
+      "key": "validation_window_r2",
+      "value": 0.19600657069893213,
+      "timestamp": 1793560324121,
+      "step": 2
+    },
+    {
+      "key": "validation_window_r2",
+      "value": 0.15785762190149433,
+      "timestamp": 1793560324214,
+      "step": 3
+    },
+    {
+      "key": "validation_window_r2",
+      "value": 0.10539933467948814,
+      "timestamp": 1793560324253,
+      "step": 4
+    }
+  ],
+  "fit_seconds": [
+    {
+      "key": "fit_seconds",
+      "value": 0.5735339169914369,
+      "timestamp": 1793560324014,
+      "step": 0
+    },
+    {
+      "key": "fit_seconds",
+      "value": 0.8267198329849634,
+      "timestamp": 1793560324099,
+      "step": 1
+    },
+    {
+      "key": "fit_seconds",
+      "value": 1.1650969999900553,
+      "timestamp": 1793560324191,
+      "step": 2
+    },
+    {
+      "key": "fit_seconds",
+      "value": 1.2757836249948014,
+      "timestamp": 1793560324231,
+      "step": 3
+    },
+    {
+      "key": "fit_seconds",
+      "value": 1.4586930410005152,
+      "timestamp": 1793560324270,
+      "step": 4
+    }
+  ],
+  "window_fit_orders": [
+    {
+      "key": "window_fit_orders",
+      "value": 23664,
+      "timestamp": 1793560324014,
+      "step": 0
+    },
+    {
+      "key": "window_fit_orders",
+      "value": 30956,
+      "timestamp": 1793560324099,
+      "step": 1
+    },
+    {
+      "key": "window_fit_orders",
+      "value": 36165,
+      "timestamp": 1793560324191,
+      "step": 2
+    },
+    {
+      "key": "window_fit_orders",
+      "value": 44982,
+      "timestamp": 1793560324231,
+      "step": 3
+    },
+    {
+      "key": "window_fit_orders",
+      "value": 52166,
+      "timestamp": 1793560324270,
+      "step": 4
+    }
+  ],
+  "window_validation_orders": [
+    {
+      "key": "window_validation_orders",
+      "value": 7600,
+      "timestamp": 1793560324014,
+      "step": 0
+    },
+    {
+      "key": "window_validation_orders",
+      "value": 7601,
+      "timestamp": 1793560324099,
+      "step": 1
+    },
+    {
+      "key": "window_validation_orders",
+      "value": 7601,
+      "timestamp": 1793560324191,
+      "step": 2
+    },
+    {
+      "key": "window_validation_orders",
+      "value": 7601,
+      "timestamp": 1793560324231,
+      "step": 3
+    },
+    {
+      "key": "window_validation_orders",
+      "value": 7600,
+      "timestamp": 1793560324270,
+      "step": 4
+    }
+  ],
+  "fit_seconds_total": [
+    {
+      "key": "fit_seconds_total",
+      "value": 5.299827415961772,
+      "timestamp": 1793560324291,
+      "step": 0
+    }
+  ],
+  "validation_mean_mae": [
+    {
+      "key": "validation_mean_mae",
+      "value": 5.860312872410603,
+      "timestamp": 1793560324309,
+      "step": 0
+    }
+  ],
+  "validation_mean_rmse": [
+    {
+      "key": "validation_mean_rmse",
+      "value": 9.46376099653901,
+      "timestamp": 1793560324309,
+      "step": 0
+    }
+  ],
+  "validation_mean_r2": [
+    {
+      "key": "validation_mean_r2",
+      "value": 0.15535359403901686,
+      "timestamp": 1793560324309,
+      "step": 0
+    }
+  ],
+  "gap_to_best": [
+    {
+      "key": "gap_to_best",
+      "value": 0.10347941892856002,
+      "timestamp": 1793560324328,
+      "step": 0
+    }
+  ],
+  "se_of_gap": [
+    {
+      "key": "se_of_gap",
+      "value": 0.03153160740855988,
+      "timestamp": 1793560324328,
+      "step": 0
+    }
+  ],
+  "within_one_se": [
+    {
+      "key": "within_one_se",
+      "value": 0,
+      "timestamp": 1793560324328,
+      "step": 0
+    }
+  ],
+  "train_mae": [
+    {
+      "key": "train_mae",
+      "value": 5.230593300330626,
+      "timestamp": 1793560324347,
+      "step": 0
+    }
+  ],
+  "train_rmse": [
+    {
+      "key": "train_rmse",
+      "value": 8.399872655904538,
+      "timestamp": 1793560324347,
+      "step": 0
+    }
+  ],
+  "train_r2": [
+    {
+      "key": "train_r2",
+      "value": 0.2641505329547824,
+      "timestamp": 1793560324347,
+      "step": 0
+    }
+  ],
+  "test_mae": [
+    {
+      "key": "test_mae",
+      "value": 4.964258787801161,
+      "timestamp": 1793560324365,
+      "step": 0
+    }
+  ],
+  "test_rmse": [
+    {
+      "key": "test_rmse",
+      "value": 6.38627391436644,
+      "timestamp": 1793560324365,
+      "step": 0
+    }
+  ],
+  "test_r2": [
+    {
+      "key": "test_r2",
+      "value": -0.16575375590064922,
+      "timestamp": 1793560324365,
+      "step": 0
+    }
+  ],
+  "test_gap_vs_headline": [
+    {
+      "key": "test_gap_vs_headline",
+      "value": 0.2350092690623411,
+      "timestamp": 1793560324384,
+      "step": 0
+    }
+  ],
+  "test_gap_low_vs_headline": [
+    {
+      "key": "test_gap_low_vs_headline",
+      "value": 0.003299705014888277,
+      "timestamp": 1793560324384,
+      "step": 0
+    }
+  ],
+  "test_gap_high_vs_headline": [
+    {
+      "key": "test_gap_high_vs_headline",
+      "value": 0.43538325000158923,
+      "timestamp": 1793560324384,
+      "step": 0
+    }
+  ]
+}

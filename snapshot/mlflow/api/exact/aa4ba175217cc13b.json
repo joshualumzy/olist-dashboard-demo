@@ -1,0 +1,489 @@
+{
+  "models": [
+    {
+      "info": {
+        "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+        "experiment_id": "1",
+        "name": "model",
+        "creation_timestamp_ms": 1793560470346,
+        "last_updated_timestamp_ms": 1793560475811,
+        "artifact_uri": "mlflow-artifacts:/1/models/m-5e65d6f2225545bfb49e43aa83fd4e67/artifacts",
+        "status": "LOGGED_MODEL_READY",
+        "model_type": "",
+        "source_run_id": "788a2022afa6403eac54101217330489",
+        "tags": [
+          {
+            "key": "mlflow.modelVersions",
+            "value": "[{\"name\": \"checkout_eta\", \"version\": 1}, {\"name\": \"checkout_eta\", \"version\": \"1\"}]"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          }
+        ]
+      },
+      "data": {
+        "params": [
+          {
+            "key": "alpha",
+            "value": "1000.0"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "family",
+            "value": "ridge"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          },
+          {
+            "key": "reference_keys",
+            "value": "route_typical_days,mean_baseline"
+          },
+          {
+            "key": "reference_mean_baseline_definition",
+            "value": "predict the training mean of delivery_days for every order"
+          },
+          {
+            "key": "reference_mean_baseline_hover",
+            "value": "Predict the training-average delivery time for every order and ignore the route and order details."
+          },
+          {
+            "key": "reference_mean_baseline_label",
+            "value": "Predict the average for everyone"
+          },
+          {
+            "key": "reference_mean_baseline_role",
+            "value": "floor"
+          },
+          {
+            "key": "reference_mean_baseline_short",
+            "value": "Predict the average for everyone"
+          },
+          {
+            "key": "reference_route_typical_days_definition",
+            "value": "route_typical_days: average purchase-to-delivery days on this seller-state → customer-state route, from all orders delivered before this purchase, shrunk toward the overall average (20 pseudo-orders); the fitting rows' route median fills missing values"
+          },
+          {
+            "key": "reference_route_typical_days_hover",
+            "value": "Average purchase-to-delivery days on this route (seller's state → customer's state), from all earlier delivered orders."
+          },
+          {
+            "key": "reference_route_typical_days_label",
+            "value": "Route's average so far"
+          },
+          {
+            "key": "reference_route_typical_days_role",
+            "value": "headline"
+          },
+          {
+            "key": "reference_route_typical_days_short",
+            "value": "Operations rule: the route's average delivery time."
+          }
+        ],
+        "metrics": [
+          {
+            "key": "test_overall_mae",
+            "value": 5.114008700075504,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_overall_rmse",
+            "value": 6.54266726698552,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_overall_r2",
+            "value": -0.22354911797964183,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_overall_mean_signed_error",
+            "value": 3.7680896094337917,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-05_mae",
+            "value": 4.4798116834196495,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-05_rmse",
+            "value": 5.76851024404619,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-05_r2",
+            "value": 0.3045563215992235,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-05_mean_signed_error",
+            "value": 2.7160391290253068,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-06_mae",
+            "value": 5.74263511874263,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-06_rmse",
+            "value": 7.288014128945431,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-06_r2",
+            "value": -0.21516192765137165,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-06_mean_signed_error",
+            "value": 4.519956230151496,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-07_mae",
+            "value": 5.266357456564887,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-07_rmse",
+            "value": 6.74623707464125,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-07_r2",
+            "value": -0.17949155998761834,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-07_mean_signed_error",
+            "value": 3.6820722744553818,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-08_mae",
+            "value": 4.439001861141237,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-08_rmse",
+            "value": 5.606463150201919,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-08_r2",
+            "value": -0.6675761888414184,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-08_mean_signed_error",
+            "value": 3.2561716154755285,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_validation_window_mae",
+            "value": 4.303059265349597,
+            "timestamp": 1793560470204,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_validation_window_rmse",
+            "value": 6.725403366241032,
+            "timestamp": 1793560470204,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_validation_window_r2",
+            "value": 0.20985706400145887,
+            "timestamp": 1793560470204,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_validation_mean_mae",
+            "value": 6.153824488078483,
+            "timestamp": 1793560470242,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_validation_mean_rmse",
+            "value": 9.646301398629863,
+            "timestamp": 1793560470242,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_validation_mean_r2",
+            "value": 0.12004339212075195,
+            "timestamp": 1793560470242,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_test_mae",
+            "value": 5.199268056863502,
+            "timestamp": 1793560470249,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_test_rmse",
+            "value": 6.478870243856018,
+            "timestamp": 1793560470249,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_test_r2",
+            "value": -0.19980399517060943,
+            "timestamp": 1793560470249,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_test_mean_signed_error",
+            "value": 3.6484606512380644,
+            "timestamp": 1793560470249,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_validation_window_mae",
+            "value": 5.15632607331636,
+            "timestamp": 1793560470263,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_validation_window_rmse",
+            "value": 7.567500758878718,
+            "timestamp": 1793560470263,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_validation_window_r2",
+            "value": -0.0004005787580894,
+            "timestamp": 1793560470263,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_validation_mean_mae",
+            "value": 7.214693687035944,
+            "timestamp": 1793560470298,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_validation_mean_rmse",
+            "value": 10.670604354536737,
+            "timestamp": 1793560470298,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_validation_mean_r2",
+            "value": -0.07818983160614508,
+            "timestamp": 1793560470298,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_test_mae",
+            "value": 6.2672889519978074,
+            "timestamp": 1793560470305,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_test_rmse",
+            "value": 7.435996165397096,
+            "timestamp": 1793560470305,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_test_r2",
+            "value": -0.5804838183189276,
+            "timestamp": 1793560470305,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_test_mean_signed_error",
+            "value": 4.5064980675785975,
+            "timestamp": 1793560470305,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "train_apparent_orders",
+            "value": 75039,
+            "timestamp": 1793560470314,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "train_apparent_mae",
+            "value": 5.254272497709825,
+            "timestamp": 1793560470314,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "train_apparent_rmse",
+            "value": 8.437824310042803,
+            "timestamp": 1793560470314,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "train_apparent_r2",
+            "value": 0.2574861955881473,
+            "timestamp": 1793560470314,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "train_apparent_mean_signed_error",
+            "value": 1.1818801170942132e-14,
+            "timestamp": 1793560470314,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          }
+        ]
+      }
+    }
+  ]
+}

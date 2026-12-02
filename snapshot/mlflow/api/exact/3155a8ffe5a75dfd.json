@@ -1,0 +1,21 @@
+{
+  "providers": {
+    "claude_code": {
+      "model": "default",
+      "selected": true,
+      "base_url": null,
+      "permissions": {
+        "allow_edit_files": true,
+        "allow_read_docs": true,
+        "full_access": false
+      },
+      "skills": {
+        "type": "global",
+        "custom_path": null
+      }
+    }
+  },
+  "projects": {},
+  "remote_access_allowed": false,
+  "can_edit_server_settings": true
+}

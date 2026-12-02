@@ -1,0 +1,21 @@
+{
+  "experiment": {
+    "experiment_id": "3",
+    "name": "late_risk",
+    "artifact_location": "mlflow-artifacts:/3",
+    "lifecycle_stage": "active",
+    "last_update_time": 1793560984448,
+    "creation_time": 1793560984448,
+    "tags": [
+      {
+        "key": "mlflow.experimentKind",
+        "value": "custom_model_development"
+      },
+      {
+        "key": "mlflow.sharedViewState.ladder",
+        "value": "{\"orderByAsc\":false,\"orderByKey\":\"metrics.`validation_mean_pr_auc`\",\"searchFilter\":\"tags.run_kind = 'candidate'\",\"selectedColumns\":[\"metrics.`validation_mean_pr_auc`\",\"metrics.`test_pr_auc`\",\"metrics.`gap_to_best`\",\"metrics.`se_of_gap`\",\"metrics.`within_one_se`\"]}"
+      }
+    ],
+    "workspace": "default"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "data": {
+    "mlflowGetRun": {
+      "__typename": "MlflowGetRunResponse",
+      "apiError": null,
+      "run": {
+        "__typename": "MlflowRunExtension",
+        "data": {
+          "__typename": "MlflowRunData",
+          "metrics": [],
+          "params": [],
+          "tags": [
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.user",
+              "value": "joshualum"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.name",
+              "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.type",
+              "value": "LOCAL"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.git.commit",
+              "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.git.branch",
+              "value": "olist-dashboard"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.git.repoURL",
+              "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "run_kind",
+              "value": "selection"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "model",
+              "value": "handover_eta"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "stage",
+              "value": "handover"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "selection_file",
+              "value": "deployment/olist_dashboard/data/phase2/eta/selection.json"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "selection_sha256",
+              "value": "d0513e19b99ef57f9d1419e5c54cab88ed8ef8c1916032e041740220508724d6"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "selected_candidate",
+              "value": "ridge_1000"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.note.content",
+              "value": "Selection run: trains every candidate on the time-ordered validation windows and records the model the one-standard-error rule chose."
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.runName",
+              "value": "selection"
+            }
+          ]
+        },
+        "experiment": {
+          "__typename": "MlflowExperiment",
+          "artifactLocation": "mlflow-artifacts:/2",
+          "experimentId": "2",
+          "lastUpdateTime": "1793560563176",
+          "lifecycleStage": "active",
+          "name": "handover_eta",
+          "tags": [
+            {
+              "__typename": "MlflowExperimentTag",
+              "key": "mlflow.experimentKind",
+              "value": "custom_model_development"
+            },
+            {
+              "__typename": "MlflowExperimentTag",
+              "key": "mlflow.sharedViewState.ladder",
+              "value": "{\"orderByAsc\":true,\"orderByKey\":\"metrics.`validation_mean_mae`\",\"searchFilter\":\"tags.run_kind = 'candidate'\",\"selectedColumns\":[\"metrics.`validation_mean_mae`\",\"metrics.`test_mae`\",\"metrics.`gap_to_best`\",\"metrics.`se_of_gap`\",\"metrics.`within_one_se`\"]}"
+            }
+          ]
+        },
+        "info": {
+          "__typename": "MlflowRunInfo",
+          "artifactUri": "mlflow-artifacts:/2/2a8a39bdaea5439e92beead32aafbe21/artifacts",
+          "endTime": "1793560833857",
+          "experimentId": "2",
+          "lifecycleStage": "active",
+          "runName": "selection",
+          "runUuid": "2a8a39bdaea5439e92beead32aafbe21",
+          "startTime": "1793560563195",
+          "status": "FINISHED",
+          "userId": "joshualum"
+        },
+        "inputs": {
+          "__typename": "MlflowRunInputs",
+          "datasetInputs": [],
+          "modelInputs": []
+        },
+        "modelVersions": [],
+        "outputs": {
+          "__typename": "MlflowRunOutputs",
+          "modelOutputs": []
+        }
+      }
+    }
+  },
+  "errors": null
+}

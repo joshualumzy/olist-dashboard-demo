@@ -1,0 +1,1050 @@
+{
+  "test_precision_top10pct": [
+    {
+      "key": "test_precision_top10pct",
+      "value": 0.19594594594594594,
+      "timestamp": 1793562854958,
+      "step": 0
+    }
+  ],
+  "test_recall_top10pct": [
+    {
+      "key": "test_recall_top10pct",
+      "value": 0.5610119047619048,
+      "timestamp": 1793562854958,
+      "step": 0
+    }
+  ],
+  "test_f1_top10pct": [
+    {
+      "key": "test_f1_top10pct",
+      "value": 0.29044684129429893,
+      "timestamp": 1793562854958,
+      "step": 0
+    }
+  ],
+  "test_mcc_top10pct": [
+    {
+      "key": "test_mcc_top10pct",
+      "value": 0.29232139415852676,
+      "timestamp": 1793562854958,
+      "step": 0
+    }
+  ],
+  "test_roc_auc": [
+    {
+      "key": "test_roc_auc",
+      "value": 0.8634053180761474,
+      "timestamp": 1793562854958,
+      "step": 0
+    }
+  ],
+  "test_pr_auc": [
+    {
+      "key": "test_pr_auc",
+      "value": 0.4886741903468081,
+      "timestamp": 1793562854958,
+      "step": 0
+    }
+  ],
+  "test_blend_mean_warning_days": [
+    {
+      "key": "test_blend_mean_warning_days",
+      "value": 6.734375,
+      "timestamp": 1793562854958,
+      "step": 0
+    }
+  ],
+  "test_slack_mean_warning_days": [
+    {
+      "key": "test_slack_mean_warning_days",
+      "value": 4.371666666666667,
+      "timestamp": 1793562854958,
+      "step": 0
+    }
+  ],
+  "test_blend_caught": [
+    {
+      "key": "test_blend_caught",
+      "value": 256,
+      "timestamp": 1793562854958,
+      "step": 0
+    }
+  ],
+  "test_blend_caught_3plus": [
+    {
+      "key": "test_blend_caught_3plus",
+      "value": 152,
+      "timestamp": 1793562854958,
+      "step": 0
+    }
+  ],
+  "test_model_caught_top10pct": [
+    {
+      "key": "test_model_caught_top10pct",
+      "value": 377,
+      "timestamp": 1793562854958,
+      "step": 0
+    }
+  ],
+  "test_blend_caught_top10pct": [
+    {
+      "key": "test_blend_caught_top10pct",
+      "value": 411,
+      "timestamp": 1793562854958,
+      "step": 0
+    }
+  ],
+  "reference_deadline_rule_validation_window_precision": [
+    {
+      "key": "reference_deadline_rule_validation_window_precision",
+      "value": 0.13797634691195795,
+      "timestamp": 1793562855019,
+      "step": 0
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_precision",
+      "value": 0.2352168199737188,
+      "timestamp": 1793562855085,
+      "step": 1
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_precision",
+      "value": 0.11563731931668857,
+      "timestamp": 1793562855102,
+      "step": 2
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_precision",
+      "value": 0.12220762155059132,
+      "timestamp": 1793562855115,
+      "step": 3
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_precision",
+      "value": 0.17871222076215507,
+      "timestamp": 1793562855128,
+      "step": 4
+    }
+  ],
+  "reference_deadline_rule_validation_window_recall": [
+    {
+      "key": "reference_deadline_rule_validation_window_recall",
+      "value": 0.33980582524271846,
+      "timestamp": 1793562855019,
+      "step": 0
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_recall",
+      "value": 0.170313986679353,
+      "timestamp": 1793562855085,
+      "step": 1
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_recall",
+      "value": 0.24242424242424243,
+      "timestamp": 1793562855102,
+      "step": 2
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_recall",
+      "value": 0.123342175066313,
+      "timestamp": 1793562855115,
+      "step": 3
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_recall",
+      "value": 0.08629441624365482,
+      "timestamp": 1793562855128,
+      "step": 4
+    }
+  ],
+  "reference_deadline_rule_validation_window_f1": [
+    {
+      "key": "reference_deadline_rule_validation_window_f1",
+      "value": 0.19626168224299065,
+      "timestamp": 1793562855019,
+      "step": 0
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_f1",
+      "value": 0.19757174392935983,
+      "timestamp": 1793562855085,
+      "step": 1
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_f1",
+      "value": 0.15658362989323843,
+      "timestamp": 1793562855102,
+      "step": 2
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_f1",
+      "value": 0.12277227722772277,
+      "timestamp": 1793562855115,
+      "step": 3
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_f1",
+      "value": 0.11638853230637568,
+      "timestamp": 1793562855128,
+      "step": 4
+    }
+  ],
+  "reference_deadline_rule_validation_window_mcc": [
+    {
+      "key": "reference_deadline_rule_validation_window_mcc",
+      "value": 0.16437358336840563,
+      "timestamp": 1793562855019,
+      "step": 0
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_mcc",
+      "value": 0.09367869574308946,
+      "timestamp": 1793562855085,
+      "step": 1
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_mcc",
+      "value": 0.10617373377345352,
+      "timestamp": 1793562855102,
+      "step": 2
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_mcc",
+      "value": 0.02567548029569851,
+      "timestamp": 1793562855115,
+      "step": 3
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_mcc",
+      "value": -0.023578036442403253,
+      "timestamp": 1793562855128,
+      "step": 4
+    }
+  ],
+  "reference_deadline_rule_validation_window_roc_auc": [
+    {
+      "key": "reference_deadline_rule_validation_window_roc_auc",
+      "value": 0.6983733103586947,
+      "timestamp": 1793562855019,
+      "step": 0
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_roc_auc",
+      "value": 0.5631528678612154,
+      "timestamp": 1793562855085,
+      "step": 1
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_roc_auc",
+      "value": 0.580490402276933,
+      "timestamp": 1793562855102,
+      "step": 2
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_roc_auc",
+      "value": 0.5667894979272226,
+      "timestamp": 1793562855115,
+      "step": 3
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_roc_auc",
+      "value": 0.49416589142583645,
+      "timestamp": 1793562855128,
+      "step": 4
+    }
+  ],
+  "reference_deadline_rule_validation_window_pr_auc": [
+    {
+      "key": "reference_deadline_rule_validation_window_pr_auc",
+      "value": 0.27716597086661726,
+      "timestamp": 1793562855019,
+      "step": 0
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_pr_auc",
+      "value": 0.2533568234816943,
+      "timestamp": 1793562855085,
+      "step": 1
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_pr_auc",
+      "value": 0.19442288921676798,
+      "timestamp": 1793562855102,
+      "step": 2
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_pr_auc",
+      "value": 0.1695788674399861,
+      "timestamp": 1793562855115,
+      "step": 3
+    },
+    {
+      "key": "reference_deadline_rule_validation_window_pr_auc",
+      "value": 0.22885225353848476,
+      "timestamp": 1793562855128,
+      "step": 4
+    }
+  ],
+  "reference_deadline_rule_validation_mean_precision": [
+    {
+      "key": "reference_deadline_rule_validation_mean_precision",
+      "value": 0.15795006570302234,
+      "timestamp": 1793562855143,
+      "step": 0
+    }
+  ],
+  "reference_deadline_rule_validation_mean_recall": [
+    {
+      "key": "reference_deadline_rule_validation_mean_recall",
+      "value": 0.19243612913125635,
+      "timestamp": 1793562855143,
+      "step": 0
+    }
+  ],
+  "reference_deadline_rule_validation_mean_f1": [
+    {
+      "key": "reference_deadline_rule_validation_mean_f1",
+      "value": 0.15791557311993748,
+      "timestamp": 1793562855143,
+      "step": 0
+    }
+  ],
+  "reference_deadline_rule_validation_mean_mcc": [
+    {
+      "key": "reference_deadline_rule_validation_mean_mcc",
+      "value": 0.07326469134764876,
+      "timestamp": 1793562855143,
+      "step": 0
+    }
+  ],
+  "reference_deadline_rule_validation_mean_roc_auc": [
+    {
+      "key": "reference_deadline_rule_validation_mean_roc_auc",
+      "value": 0.5805943939699805,
+      "timestamp": 1793562855143,
+      "step": 0
+    }
+  ],
+  "reference_deadline_rule_validation_mean_pr_auc": [
+    {
+      "key": "reference_deadline_rule_validation_mean_pr_auc",
+      "value": 0.22467536090871007,
+      "timestamp": 1793562855143,
+      "step": 0
+    }
+  ],
+  "reference_deadline_rule_test_pr_auc": [
+    {
+      "key": "reference_deadline_rule_test_pr_auc",
+      "value": 0.48693453580031665,
+      "timestamp": 1793562855158,
+      "step": 0
+    }
+  ],
+  "reference_deadline_rule_test_gap_vs_headline": [
+    {
+      "key": "reference_deadline_rule_test_gap_vs_headline",
+      "value": -0.03244595479235779,
+      "timestamp": 1793562855170,
+      "step": 0
+    }
+  ],
+  "reference_deadline_rule_test_gap_low_vs_headline": [
+    {
+      "key": "reference_deadline_rule_test_gap_low_vs_headline",
+      "value": -0.08138279595321908,
+      "timestamp": 1793562855170,
+      "step": 0
+    }
+  ],
+  "reference_deadline_rule_test_gap_high_vs_headline": [
+    {
+      "key": "reference_deadline_rule_test_gap_high_vs_headline",
+      "value": -0.006850081728553789,
+      "timestamp": 1793562855170,
+      "step": 0
+    }
+  ],
+  "reference_slack_rule_validation_window_precision": [
+    {
+      "key": "reference_slack_rule_validation_window_precision",
+      "value": 0.1747700394218134,
+      "timestamp": 1793562855220,
+      "step": 0
+    },
+    {
+      "key": "reference_slack_rule_validation_window_precision",
+      "value": 0.3600525624178712,
+      "timestamp": 1793562855241,
+      "step": 1
+    },
+    {
+      "key": "reference_slack_rule_validation_window_precision",
+      "value": 0.14060446780551905,
+      "timestamp": 1793562855276,
+      "step": 2
+    },
+    {
+      "key": "reference_slack_rule_validation_window_precision",
+      "value": 0.28383705650459923,
+      "timestamp": 1793562855299,
+      "step": 3
+    },
+    {
+      "key": "reference_slack_rule_validation_window_precision",
+      "value": 0.4651773981603154,
+      "timestamp": 1793562855319,
+      "step": 4
+    }
+  ],
+  "reference_slack_rule_validation_window_recall": [
+    {
+      "key": "reference_slack_rule_validation_window_recall",
+      "value": 0.43042071197411,
+      "timestamp": 1793562855220,
+      "step": 0
+    },
+    {
+      "key": "reference_slack_rule_validation_window_recall",
+      "value": 0.26070409134157946,
+      "timestamp": 1793562855241,
+      "step": 1
+    },
+    {
+      "key": "reference_slack_rule_validation_window_recall",
+      "value": 0.29476584022038566,
+      "timestamp": 1793562855276,
+      "step": 2
+    },
+    {
+      "key": "reference_slack_rule_validation_window_recall",
+      "value": 0.2864721485411141,
+      "timestamp": 1793562855299,
+      "step": 3
+    },
+    {
+      "key": "reference_slack_rule_validation_window_recall",
+      "value": 0.22461928934010153,
+      "timestamp": 1793562855319,
+      "step": 4
+    }
+  ],
+  "reference_slack_rule_validation_window_f1": [
+    {
+      "key": "reference_slack_rule_validation_window_f1",
+      "value": 0.24859813084112153,
+      "timestamp": 1793562855220,
+      "step": 0
+    },
+    {
+      "key": "reference_slack_rule_validation_window_f1",
+      "value": 0.30242825607064017,
+      "timestamp": 1793562855241,
+      "step": 1
+    },
+    {
+      "key": "reference_slack_rule_validation_window_f1",
+      "value": 0.1903914590747331,
+      "timestamp": 1793562855276,
+      "step": 2
+    },
+    {
+      "key": "reference_slack_rule_validation_window_f1",
+      "value": 0.2851485148514852,
+      "timestamp": 1793562855299,
+      "step": 3
+    },
+    {
+      "key": "reference_slack_rule_validation_window_f1",
+      "value": 0.30295250320924266,
+      "timestamp": 1793562855319,
+      "step": 4
+    }
+  ],
+  "reference_slack_rule_validation_window_mcc": [
+    {
+      "key": "reference_slack_rule_validation_window_mcc",
+      "value": 0.22651915749156915,
+      "timestamp": 1793562855220,
+      "step": 0
+    },
+    {
+      "key": "reference_slack_rule_validation_window_mcc",
+      "value": 0.214307757677091,
+      "timestamp": 1793562855241,
+      "step": 1
+    },
+    {
+      "key": "reference_slack_rule_validation_window_mcc",
+      "value": 0.1452255603797477,
+      "timestamp": 1793562855276,
+      "step": 2
+    },
+    {
+      "key": "reference_slack_rule_validation_window_mcc",
+      "value": 0.20602692594514244,
+      "timestamp": 1793562855299,
+      "step": 3
+    },
+    {
+      "key": "reference_slack_rule_validation_window_mcc",
+      "value": 0.21212266091830118,
+      "timestamp": 1793562855319,
+      "step": 4
+    }
+  ],
+  "reference_slack_rule_validation_window_roc_auc": [
+    {
+      "key": "reference_slack_rule_validation_window_roc_auc",
+      "value": 0.7946648326016159,
+      "timestamp": 1793562855220,
+      "step": 0
+    },
+    {
+      "key": "reference_slack_rule_validation_window_roc_auc",
+      "value": 0.6707437482296033,
+      "timestamp": 1793562855241,
+      "step": 1
+    },
+    {
+      "key": "reference_slack_rule_validation_window_roc_auc",
+      "value": 0.6668255693664522,
+      "timestamp": 1793562855276,
+      "step": 2
+    },
+    {
+      "key": "reference_slack_rule_validation_window_roc_auc",
+      "value": 0.7011658574550452,
+      "timestamp": 1793562855299,
+      "step": 3
+    },
+    {
+      "key": "reference_slack_rule_validation_window_roc_auc",
+      "value": 0.6521483334850109,
+      "timestamp": 1793562855319,
+      "step": 4
+    }
+  ],
+  "reference_slack_rule_validation_window_pr_auc": [
+    {
+      "key": "reference_slack_rule_validation_window_pr_auc",
+      "value": 0.35388895243940505,
+      "timestamp": 1793562855220,
+      "step": 0
+    },
+    {
+      "key": "reference_slack_rule_validation_window_pr_auc",
+      "value": 0.3429694167194313,
+      "timestamp": 1793562855241,
+      "step": 1
+    },
+    {
+      "key": "reference_slack_rule_validation_window_pr_auc",
+      "value": 0.255599962648913,
+      "timestamp": 1793562855276,
+      "step": 2
+    },
+    {
+      "key": "reference_slack_rule_validation_window_pr_auc",
+      "value": 0.3013814776007442,
+      "timestamp": 1793562855299,
+      "step": 3
+    },
+    {
+      "key": "reference_slack_rule_validation_window_pr_auc",
+      "value": 0.3855154735844952,
+      "timestamp": 1793562855319,
+      "step": 4
+    }
+  ],
+  "reference_slack_rule_validation_mean_precision": [
+    {
+      "key": "reference_slack_rule_validation_mean_precision",
+      "value": 0.28488830486202366,
+      "timestamp": 1793562855336,
+      "step": 0
+    }
+  ],
+  "reference_slack_rule_validation_mean_recall": [
+    {
+      "key": "reference_slack_rule_validation_mean_recall",
+      "value": 0.29939641628345814,
+      "timestamp": 1793562855336,
+      "step": 0
+    }
+  ],
+  "reference_slack_rule_validation_mean_f1": [
+    {
+      "key": "reference_slack_rule_validation_mean_f1",
+      "value": 0.26590377280944455,
+      "timestamp": 1793562855336,
+      "step": 0
+    }
+  ],
+  "reference_slack_rule_validation_mean_mcc": [
+    {
+      "key": "reference_slack_rule_validation_mean_mcc",
+      "value": 0.20084041248237025,
+      "timestamp": 1793562855336,
+      "step": 0
+    }
+  ],
+  "reference_slack_rule_validation_mean_roc_auc": [
+    {
+      "key": "reference_slack_rule_validation_mean_roc_auc",
+      "value": 0.6971096682275455,
+      "timestamp": 1793562855336,
+      "step": 0
+    }
+  ],
+  "reference_slack_rule_validation_mean_pr_auc": [
+    {
+      "key": "reference_slack_rule_validation_mean_pr_auc",
+      "value": 0.3278710565985977,
+      "timestamp": 1793562855336,
+      "step": 0
+    }
+  ],
+  "reference_slack_rule_test_precision_top10pct": [
+    {
+      "key": "reference_slack_rule_test_precision_top10pct",
+      "value": 0.20686070686070687,
+      "timestamp": 1793562855353,
+      "step": 0
+    }
+  ],
+  "reference_slack_rule_test_recall_top10pct": [
+    {
+      "key": "reference_slack_rule_test_recall_top10pct",
+      "value": 0.5922619047619048,
+      "timestamp": 1793562855353,
+      "step": 0
+    }
+  ],
+  "reference_slack_rule_test_f1_top10pct": [
+    {
+      "key": "reference_slack_rule_test_f1_top10pct",
+      "value": 0.3066255778120185,
+      "timestamp": 1793562855353,
+      "step": 0
+    }
+  ],
+  "reference_slack_rule_test_mcc_top10pct": [
+    {
+      "key": "reference_slack_rule_test_mcc_top10pct",
+      "value": 0.3121388305869604,
+      "timestamp": 1793562855353,
+      "step": 0
+    }
+  ],
+  "reference_slack_rule_test_roc_auc": [
+    {
+      "key": "reference_slack_rule_test_roc_auc",
+      "value": 0.8757721127841156,
+      "timestamp": 1793562855353,
+      "step": 0
+    }
+  ],
+  "reference_slack_rule_test_pr_auc": [
+    {
+      "key": "reference_slack_rule_test_pr_auc",
+      "value": 0.5193804905926744,
+      "timestamp": 1793562855353,
+      "step": 0
+    }
+  ],
+  "reference_blend_rule_validation_window_precision": [
+    {
+      "key": "reference_blend_rule_validation_window_precision",
+      "value": 0.20367936925098554,
+      "timestamp": 1793562855388,
+      "step": 0
+    },
+    {
+      "key": "reference_blend_rule_validation_window_precision",
+      "value": 0.43101182654402104,
+      "timestamp": 1793562855409,
+      "step": 1
+    },
+    {
+      "key": "reference_blend_rule_validation_window_precision",
+      "value": 0.16819973718791065,
+      "timestamp": 1793562855424,
+      "step": 2
+    },
+    {
+      "key": "reference_blend_rule_validation_window_precision",
+      "value": 0.3469119579500657,
+      "timestamp": 1793562855439,
+      "step": 3
+    },
+    {
+      "key": "reference_blend_rule_validation_window_precision",
+      "value": 0.5886990801576872,
+      "timestamp": 1793562855452,
+      "step": 4
+    }
+  ],
+  "reference_blend_rule_validation_window_recall": [
+    {
+      "key": "reference_blend_rule_validation_window_recall",
+      "value": 0.5016181229773463,
+      "timestamp": 1793562855388,
+      "step": 0
+    },
+    {
+      "key": "reference_blend_rule_validation_window_recall",
+      "value": 0.3120837297811608,
+      "timestamp": 1793562855409,
+      "step": 1
+    },
+    {
+      "key": "reference_blend_rule_validation_window_recall",
+      "value": 0.3526170798898072,
+      "timestamp": 1793562855424,
+      "step": 2
+    },
+    {
+      "key": "reference_blend_rule_validation_window_recall",
+      "value": 0.35013262599469497,
+      "timestamp": 1793562855439,
+      "step": 3
+    },
+    {
+      "key": "reference_blend_rule_validation_window_recall",
+      "value": 0.28426395939086296,
+      "timestamp": 1793562855452,
+      "step": 4
+    }
+  ],
+  "reference_blend_rule_validation_window_f1": [
+    {
+      "key": "reference_blend_rule_validation_window_f1",
+      "value": 0.2897196261682243,
+      "timestamp": 1793562855388,
+      "step": 0
+    },
+    {
+      "key": "reference_blend_rule_validation_window_f1",
+      "value": 0.3620309050772627,
+      "timestamp": 1793562855409,
+      "step": 1
+    },
+    {
+      "key": "reference_blend_rule_validation_window_f1",
+      "value": 0.2277580071174377,
+      "timestamp": 1793562855424,
+      "step": 2
+    },
+    {
+      "key": "reference_blend_rule_validation_window_f1",
+      "value": 0.3485148514851485,
+      "timestamp": 1793562855439,
+      "step": 3
+    },
+    {
+      "key": "reference_blend_rule_validation_window_f1",
+      "value": 0.38339751818570816,
+      "timestamp": 1793562855452,
+      "step": 4
+    }
+  ],
+  "reference_blend_rule_validation_window_mcc": [
+    {
+      "key": "reference_blend_rule_validation_window_mcc",
+      "value": 0.2753478228740548,
+      "timestamp": 1793562855388,
+      "step": 0
+    },
+    {
+      "key": "reference_blend_rule_validation_window_mcc",
+      "value": 0.2828758560395761,
+      "timestamp": 1793562855409,
+      "step": 1
+    },
+    {
+      "key": "reference_blend_rule_validation_window_mcc",
+      "value": 0.18838810557617813,
+      "timestamp": 1793562855424,
+      "step": 2
+    },
+    {
+      "key": "reference_blend_rule_validation_window_mcc",
+      "value": 0.27640797790590105,
+      "timestamp": 1793562855439,
+      "step": 3
+    },
+    {
+      "key": "reference_blend_rule_validation_window_mcc",
+      "value": 0.3137550717068618,
+      "timestamp": 1793562855452,
+      "step": 4
+    }
+  ],
+  "reference_blend_rule_validation_window_roc_auc": [
+    {
+      "key": "reference_blend_rule_validation_window_roc_auc",
+      "value": 0.8263863458917076,
+      "timestamp": 1793562855388,
+      "step": 0
+    },
+    {
+      "key": "reference_blend_rule_validation_window_roc_auc",
+      "value": 0.7394004256215454,
+      "timestamp": 1793562855409,
+      "step": 1
+    },
+    {
+      "key": "reference_blend_rule_validation_window_roc_auc",
+      "value": 0.7276946282133552,
+      "timestamp": 1793562855424,
+      "step": 2
+    },
+    {
+      "key": "reference_blend_rule_validation_window_roc_auc",
+      "value": 0.7621146398411046,
+      "timestamp": 1793562855439,
+      "step": 3
+    },
+    {
+      "key": "reference_blend_rule_validation_window_roc_auc",
+      "value": 0.7421996131379726,
+      "timestamp": 1793562855452,
+      "step": 4
+    }
+  ],
+  "reference_blend_rule_validation_window_pr_auc": [
+    {
+      "key": "reference_blend_rule_validation_window_pr_auc",
+      "value": 0.39008720850411016,
+      "timestamp": 1793562855388,
+      "step": 0
+    },
+    {
+      "key": "reference_blend_rule_validation_window_pr_auc",
+      "value": 0.41078750205732534,
+      "timestamp": 1793562855409,
+      "step": 1
+    },
+    {
+      "key": "reference_blend_rule_validation_window_pr_auc",
+      "value": 0.2790779797766562,
+      "timestamp": 1793562855424,
+      "step": 2
+    },
+    {
+      "key": "reference_blend_rule_validation_window_pr_auc",
+      "value": 0.35559710906522757,
+      "timestamp": 1793562855439,
+      "step": 3
+    },
+    {
+      "key": "reference_blend_rule_validation_window_pr_auc",
+      "value": 0.47973217019575964,
+      "timestamp": 1793562855452,
+      "step": 4
+    }
+  ],
+  "reference_blend_rule_validation_mean_precision": [
+    {
+      "key": "reference_blend_rule_validation_mean_precision",
+      "value": 0.34770039421813403,
+      "timestamp": 1793562855484,
+      "step": 0
+    }
+  ],
+  "reference_blend_rule_validation_mean_recall": [
+    {
+      "key": "reference_blend_rule_validation_mean_recall",
+      "value": 0.36014310360677443,
+      "timestamp": 1793562855484,
+      "step": 0
+    }
+  ],
+  "reference_blend_rule_validation_mean_f1": [
+    {
+      "key": "reference_blend_rule_validation_mean_f1",
+      "value": 0.32228418160675626,
+      "timestamp": 1793562855484,
+      "step": 0
+    }
+  ],
+  "reference_blend_rule_validation_mean_mcc": [
+    {
+      "key": "reference_blend_rule_validation_mean_mcc",
+      "value": 0.26735496682051435,
+      "timestamp": 1793562855484,
+      "step": 0
+    }
+  ],
+  "reference_blend_rule_validation_mean_roc_auc": [
+    {
+      "key": "reference_blend_rule_validation_mean_roc_auc",
+      "value": 0.7595591305411371,
+      "timestamp": 1793562855484,
+      "step": 0
+    }
+  ],
+  "reference_blend_rule_validation_mean_pr_auc": [
+    {
+      "key": "reference_blend_rule_validation_mean_pr_auc",
+      "value": 0.38305639391981583,
+      "timestamp": 1793562855484,
+      "step": 0
+    }
+  ],
+  "reference_blend_rule_test_pr_auc": [
+    {
+      "key": "reference_blend_rule_test_pr_auc",
+      "value": 0.5219604493187078,
+      "timestamp": 1793562855505,
+      "step": 0
+    }
+  ],
+  "reference_blend_rule_test_gap_vs_headline": [
+    {
+      "key": "reference_blend_rule_test_gap_vs_headline",
+      "value": 0.002579958726033338,
+      "timestamp": 1793562855541,
+      "step": 0
+    }
+  ],
+  "reference_blend_rule_test_gap_low_vs_headline": [
+    {
+      "key": "reference_blend_rule_test_gap_low_vs_headline",
+      "value": -0.01127716536239094,
+      "timestamp": 1793562855541,
+      "step": 0
+    }
+  ],
+  "reference_blend_rule_test_gap_high_vs_headline": [
+    {
+      "key": "reference_blend_rule_test_gap_high_vs_headline",
+      "value": 0.023028902002465282,
+      "timestamp": 1793562855541,
+      "step": 0
+    }
+  ],
+  "reference_random_rule_validation_window_pr_auc": [
+    {
+      "key": "reference_random_rule_validation_window_pr_auc",
+      "value": 0.04065789473684211,
+      "timestamp": 1793562855643,
+      "step": 0
+    },
+    {
+      "key": "reference_random_rule_validation_window_pr_auc",
+      "value": 0.1382712800947244,
+      "timestamp": 1793562855659,
+      "step": 1
+    },
+    {
+      "key": "reference_random_rule_validation_window_pr_auc",
+      "value": 0.04775687409551375,
+      "timestamp": 1793562855675,
+      "step": 2
+    },
+    {
+      "key": "reference_random_rule_validation_window_pr_auc",
+      "value": 0.09919747401657676,
+      "timestamp": 1793562855691,
+      "step": 3
+    },
+    {
+      "key": "reference_random_rule_validation_window_pr_auc",
+      "value": 0.2073684210526316,
+      "timestamp": 1793562855711,
+      "step": 4
+    }
+  ],
+  "reference_random_rule_validation_mean_pr_auc": [
+    {
+      "key": "reference_random_rule_validation_mean_pr_auc",
+      "value": 0.10665038879925773,
+      "timestamp": 1793562855727,
+      "step": 0
+    }
+  ],
+  "reference_random_rule_test_pr_auc": [
+    {
+      "key": "reference_random_rule_test_pr_auc",
+      "value": 0.03494539781591264,
+      "timestamp": 1793562855747,
+      "step": 0
+    }
+  ],
+  "train_apparent_orders": [
+    {
+      "key": "train_apparent_orders",
+      "value": 75039,
+      "timestamp": 1793562855781,
+      "step": 0
+    }
+  ],
+  "train_apparent_late_orders": [
+    {
+      "key": "train_apparent_late_orders",
+      "value": 5333,
+      "timestamp": 1793562855781,
+      "step": 0
+    }
+  ],
+  "train_apparent_late_rate": [
+    {
+      "key": "train_apparent_late_rate",
+      "value": 0.0710697104172497,
+      "timestamp": 1793562855781,
+      "step": 0
+    }
+  ],
+  "train_apparent_pr_auc": [
+    {
+      "key": "train_apparent_pr_auc",
+      "value": 0.3744031261205505,
+      "timestamp": 1793562855781,
+      "step": 0
+    }
+  ],
+  "train_apparent_roc_auc": [
+    {
+      "key": "train_apparent_roc_auc",
+      "value": 0.8128915896956066,
+      "timestamp": 1793562855781,
+      "step": 0
+    }
+  ],
+  "train_apparent_precision_top10pct": [
+    {
+      "key": "train_apparent_precision_top10pct",
+      "value": 0.27139624650605615,
+      "timestamp": 1793562855800,
+      "step": 0
+    }
+  ],
+  "train_apparent_recall_top10pct": [
+    {
+      "key": "train_apparent_recall_top10pct",
+      "value": 0.38233639602475156,
+      "timestamp": 1793562855800,
+      "step": 0
+    }
+  ],
+  "train_apparent_f1_top10pct": [
+    {
+      "key": "train_apparent_f1_top10pct",
+      "value": 0.3174529036275884,
+      "timestamp": 1793562855800,
+      "step": 0
+    }
+  ],
+  "train_apparent_mcc_top10pct": [
+    {
+      "key": "train_apparent_mcc_top10pct",
+      "value": 0.26006135964286414,
+      "timestamp": 1793562855800,
+      "step": 0
+    }
+  ]
+}
