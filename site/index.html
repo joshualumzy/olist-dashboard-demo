@@ -1117,9 +1117,10 @@
 
 <dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title">
   <h2 id="about-title">About this demo</h2>
-  <p>Built by Team 6 for NUS IT5006 (AY2026/27 Semester 1): Jiayi, Winnie, Pratik and Joshua.</p>
-  <p>The original runs live with a server and an AI model. This copy shows the same screens
-     from saved answers, so the date is fixed and Ask can only replay saved questions.</p>
+  <p>Built by Team 6 for NUS IT5006 (AY2026/27 Semester 1): Jiayi, Winnie, Pratik, Thomas, Hieu and Joshua.</p>
+  <p>The original ran live with a server and an AI model. The live Azure site was taken down
+     on 2 Dec 2026; this demo replaces it. It shows the same screens from saved answers, so the
+     date is fixed and Ask can only replay saved questions.</p>
   <h3>Dashboard features</h3>
   <ul>
     <li><strong>The morning rescue list (Actions):</strong> parcels already with the carrier are ranked each morning by their risk of arriving late, sized to what the team can handle — and "Why this rank" explains each parcel.</li>
@@ -1127,7 +1128,7 @@
     <li><strong>Pin to Overview:</strong> any answer's chart can be pinned onto the Overview tab, so a one-off question becomes part of the morning dashboard.</li>
     <li><strong>Delivery-time and late-risk models:</strong> every model is tracked in MLflow, so each training run, its settings and scores are recorded and auditable, and each model is compared openly against the simple rule a team would use without ML.</li>
     <li><strong>Drift monitoring (Evidently):</strong> each month it checks whether incoming orders, delivery outcomes and model accuracy have shifted; only a real drop in model accuracy triggers retraining.</li>
-    <li><strong>Predict an order:</strong> enter any order's ID on Actions to see its late risk, its predicted delivery date next to the promise, and where it would rank today.</li>
+    <li><strong>Predict an order:</strong> enter an order's ID on Actions to see its late risk, its predicted delivery date next to the promise, and where it would rank today. In this demo it works for the orders in that morning's lists.</li>
   </ul>
   <p>Data: <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Brazilian E-Commerce Public Dataset by Olist (Kaggle)</a>, CC BY-NC-SA 4.0.</p>
   <p><a href="https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1" target="_blank" rel="noopener">Source code</a></p>

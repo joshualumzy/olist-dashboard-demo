@@ -146,13 +146,23 @@ async function main() {
       const host = document.getElementById("ask-suggestions");
       return host && !host.hidden && host.childElementCount > 0;
     }, null, { timeout: 10000 });
-    check("ask: sidebar empty on first load",
-      (await page.locator("#ask-chat-list [data-ask-select]").count()) === 0);
-    const suggestions = await page.locator("#ask-suggestions button").all();
-    check("ask: suggestion buttons shown on a new chat", suggestions.length === 7, String(suggestions.length) + " buttons");
+    // The 4 saved chats start in the history sidebar (newest first); the other 3 saved
+    // questions are suggestion buttons.
+    const chatCountAfter = async () => (await page.locator("#ask-chat-list [data-ask-select]").count());
+    await page.waitForFunction(
+      () => document.querySelectorAll("#ask-chat-list [data-ask-select]").length === 4,
+      null,
+      { timeout: 10000 }
+    );
+    check("ask: 4 saved chats in the history on first load", (await chatCountAfter()) === 4);
+    check("ask: reviews chat is first in the history",
+      ((await page.locator("#ask-chat-list [data-ask-select]").first().textContent()) || "").includes("worse reviews"));
+    const suggestions = await page.locator("#ask-suggestions button").allTextContents();
+    check("ask: 3 suggestion buttons", suggestions.length === 3, String(suggestions.length) + " buttons");
+    check("ask: no suggestion repeats a history chat",
+      !suggestions.some((text) => /worse reviews|delivery time changed|worst late delivery rate|carrier/i.test(text)));
 
     // Ask two suggestions: each becomes its own chat in the sidebar.
-    const chatCountAfter = async () => (await page.locator("#ask-chat-list [data-ask-select]").count());
     async function askSuggestion(index, expectedChats) {
       await page.locator("#ask-suggestions button").nth(index).click();
       await page.waitForFunction(
@@ -165,14 +175,31 @@ async function main() {
         { timeout: 15000 }
       );
     }
-    await askSuggestion(0, 1);
-    check("ask: first suggestion adds a chat", (await chatCountAfter()) === 1);
-    await askSuggestion(6, 2);
-    check("ask: second suggestion adds a second chat", (await chatCountAfter()) === 2);
+    await askSuggestion(0, 5);
+    check("ask: first suggestion adds a chat", (await chatCountAfter()) === 5);
+    await askSuggestion(2, 6);
+    check("ask: second suggestion adds a second chat", (await chatCountAfter()) === 6);
     const threadText = await page.locator("#ask-thread").textContent();
     check("ask: saved answers rendered", threadText.length > 200);
-    check("ask: saved refusal answer rendered", threadText.includes("No grounded answer"));
     check("ask: no 'could not reach server' errors", !threadText.includes("could not reach the local server"));
+
+    // Clicking an already-asked suggestion reopens that chat instead of duplicating it.
+    await page.locator("#ask-suggestions button").nth(0).click();
+    await page.waitForFunction(
+      (q) => document.getElementById("ask-thread").textContent.includes(q),
+      suggestions[0],
+      { timeout: 10000 }
+    );
+    check("ask: repeated suggestion reopens its chat", (await chatCountAfter()) === 6);
+
+    // The saved refusal shows in its history chat.
+    await page.locator("[data-ask-select]", { hasText: "carrier" }).first().click();
+    await page.waitForFunction(
+      () => document.getElementById("ask-thread").textContent.includes("No grounded answer"),
+      null,
+      { timeout: 10000 }
+    );
+    check("ask: saved refusal answer rendered", true);
 
     // History survives a reload, still per visitor (this context started empty).
     await page.reload({ waitUntil: "domcontentloaded" });
@@ -180,19 +207,19 @@ async function main() {
     await gotoView(page, "ask");
     await page.waitForFunction(
       (n) => document.querySelectorAll("#ask-chat-list [data-ask-select]").length === n,
-      2,
+      6,
       { timeout: 10000 }
     );
-    check("ask: both chats still in the sidebar after reload", (await chatCountAfter()) === 2);
+    check("ask: all 6 chats still in the sidebar after reload", (await chatCountAfter()) === 6);
 
     // Delete one chat (dialog auto-accepted) -> one left.
     await page.locator("[data-ask-delete]").first().click();
     await page.waitForFunction(
       (n) => document.querySelectorAll("#ask-chat-list [data-ask-select]").length === n,
-      1,
+      5,
       { timeout: 10000 }
     );
-    check("ask: delete one chat leaves one", (await chatCountAfter()) === 1);
+    check("ask: delete one chat leaves five", (await chatCountAfter()) === 5);
 
     // Free text still gets the snapshot refusal.
     await page.fill("#ask-input", "What was the average freight value last week?");
@@ -363,7 +390,8 @@ async function main() {
       l.href === "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1" &&
       l.text === "Source code"));
     const aboutText = await page.locator("#about-dialog").textContent();
-    check("about: credits line", aboutText.includes("Team 6") && aboutText.includes("Jiayi, Winnie, Pratik and Joshua"));
+    check("about: Azure takedown line", aboutText.includes("taken down") && aboutText.includes("2 Dec 2026"));
+    check("about: credits line", aboutText.includes("Team 6") && aboutText.includes("Jiayi, Winnie, Pratik, Thomas, Hieu and Joshua"));
     check("about: snapshot explanation", aboutText.includes("saved answers"));
     check("about: Dashboard features list", aboutText.includes("Dashboard features") &&
       aboutText.includes("morning rescue list") &&

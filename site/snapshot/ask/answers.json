@@ -18,7 +18,7 @@
         "kind": "query",
         "answer_id": "1b696447a46acfd32b4c6f0c40f35b63",
         "title": "Highest late-delivery rates by state",
-        "text": "As of 22 Aug 2018, PI had the highest late-delivery rate in the selected period at 34.3%, followed by MA at 16.7% — both on small delivery counts — then BA and ES at 4.7% each. Most other states sit at or near zero.",
+        "text": "As of 22 Aug 2018, PI had the highest late-delivery rate in July 2018 at 34.3%, followed by MA at 16.7% — both on small delivery counts — then BA and ES at 4.7% each. Most other states sit at or near zero.",
         "sql": "WITH delivered AS (\n  SELECT c.customer_state AS state,\n         CASE WHEN date(o.order_delivered_customer_date) > date(o.order_estimated_delivery_date) THEN 1 ELSE 0 END AS late\n  FROM orders o\n  JOIN customers c ON c.customer_id = o.customer_id\n  WHERE o.order_delivered_customer_date IS NOT NULL\n    AND o.order_estimated_delivery_date IS NOT NULL\n    AND date(o.order_delivered_customer_date) >= '2018-07-01'\n    AND date(o.order_delivered_customer_date) < '2018-08-01'\n    AND date(o.order_delivered_customer_date) < date(:as_of)\n)\nSELECT state,\n       ROUND(100.0 * SUM(late) / COUNT(*), 1) AS late_pct,\n       COUNT(*) AS deliveries\nFROM delivered\nGROUP BY state\nORDER BY late_pct DESC, deliveries DESC;",
         "chart": {
           "type": "bar",

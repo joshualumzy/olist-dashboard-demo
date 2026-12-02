@@ -45,6 +45,7 @@
     pinContexts: Object.create(null),
     askChats: [],
     askActiveChatId: null,
+    askSeedsAdded: [],
     askRenamingId: null,
     askUnread: false
   };
@@ -1042,12 +1043,15 @@
       setAskStorageNote("Chats cannot be saved in this browser. This session is still usable.");
       return;
     }
-    const result = AskChats.saveStore(storage, state.askChats, state.askActiveChatId, {});
+    const result = AskChats.saveStore(storage, state.askChats, state.askActiveChatId, {
+      seedsAdded: state.askSeedsAdded
+    });
     if (!result.ok) {
       setAskStorageNote("Chats could not be saved. This session is still usable.");
       return;
     }
     if (result.chats) state.askChats = result.chats;
+    if (Array.isArray(result.seedsAdded)) state.askSeedsAdded = result.seedsAdded;
     if (result.pruned) {
       setAskStorageNote("Older chats were removed to keep browser storage small.");
       return;
@@ -1068,6 +1072,7 @@
     if (!loaded.ok) askStorageLoadFailed = true;
     state.askChats = loaded.chats || [];
     state.askActiveChatId = loaded.activeChatId || null;
+    state.askSeedsAdded = loaded.seedsAdded || [];
     let active = activeAskChat();
     if (!active) {
       const draft = AskChats.emptyChat(state.asOf, AskChats.makeId("chat"), Date.now());
@@ -1081,6 +1086,36 @@
     }
     renderChrome();
     renderAsk();
+    mergeAskSeeds();
+  }
+
+  let askSeedsRequest = null;
+
+  function mergeAskSeeds() {
+    if (!AskChats || askSeedsRequest) return askSeedsRequest;
+    askSeedsRequest = fetch("data/ask-seed-chats.json", { cache: "no-store" })
+      .then(function (response) {
+        return response.ok ? response.json() : null;
+      })
+      .then(function (payload) {
+        if (!payload) return;
+        // SNAPSHOT: only seeds marked for the history sidebar are added; the others are
+        // offered as suggestion buttons instead (see renderAskSuggestions).
+        payload = Object.assign({}, payload, {
+          chats: (payload.chats || []).filter(function (chat) { return chat && chat.sidebar !== false; })
+        });
+        const previousSeeds = state.askSeedsAdded.length;
+        const merged = AskChats.applySeeds(state.askChats, payload, state.askSeedsAdded);
+        state.askChats = merged.chats;
+        state.askSeedsAdded = merged.seedsAdded;
+        if (!merged.changed && state.askSeedsAdded.length === previousSeeds) return;
+        persistAsk();
+        renderAsk();
+      })
+      .catch(function () {
+        askSeedsRequest = null;
+      });
+    return askSeedsRequest;
   }
 
   function foldAvatar(mode) {
@@ -1282,7 +1317,6 @@
   function renderAsk() {
     renderAskHistory();
     renderAskThread();
-    renderAskSuggestions();
     syncAskComposer();
   }
 
@@ -1767,40 +1801,41 @@
     }
   }
 
-  // SNAPSHOT: the saved questions as clickable buttons under the Ask composer.
-  // They show on a new/empty chat and stay available afterwards; each suggestion
-  // asks in its own chat.
-  function renderAskSuggestions() {
-    const host = $("ask-suggestions");
-    if (!host) return;
-    if (!host.childElementCount) {
-      const questions = window.SNAPSHOT_QUESTIONS || [];
-      questions.forEach(function (question) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = question;
-        button.addEventListener("click", function () {
-          startSuggestionChat(question);
-        });
-        host.append(button);
-      });
-    }
-    host.hidden = !host.childElementCount;
+  // SNAPSHOT: the saved questions not already in the sidebar, as buttons under the Ask
+  // composer. A click reopens the visitor's chat for that question if one exists,
+  // otherwise asks it in a new chat (kept in the visitor's history); see README.
+  function normalizeSuggestion(text) {
+    return String(text || "").trim().replace(/\s+/g, " ").toLowerCase();
   }
 
-  function startSuggestionChat(question) {
-    const chat = activeAskChat();
-    if (chat && chat.turns.some(function (turn) { return turn.status === "loading"; })) return;
-    if (chat && chat.turns.length) {
-      state.askActiveChatId = null;
-      const draft = AskChats.emptyChat(state.asOf, AskChats.makeId("chat"), Date.now());
-      state.askChats.push(draft);
-      state.askActiveChatId = draft.id;
-      state.askRenamingId = null;
-      persistAsk();
-      renderAsk();
+  function askSuggestion(question) {
+    const key = normalizeSuggestion(question);
+    const existing = state.askChats.find(function (chat) {
+      return chat.turns.length && normalizeSuggestion(chat.turns[0].question) === key;
+    });
+    if (existing) {
+      selectAskChat(existing.id);
+      return;
     }
+    startNewAskChat();
     askQuestion(question);
+  }
+
+  function renderAskSuggestions() {
+    const host = $("ask-suggestions");
+    if (!host || host.childElementCount) return;
+    const questions = window.SNAPSHOT_QUESTIONS || [];
+    if (!questions.length) return;
+    host.hidden = false;
+    questions.forEach(function (question) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = question;
+      button.addEventListener("click", function () {
+        askSuggestion(question);
+      });
+      host.append(button);
+    });
   }
 
   async function askQuestion(raw) {
@@ -1990,7 +2025,8 @@
     }
     if (aboutDialog && aboutClose) {
       aboutClose.addEventListener("click", function () {
-        aboutDialog.close();
+        if (typeof aboutDialog.close === "function") aboutDialog.close();
+        else aboutDialog.removeAttribute("open");
       });
     }
 
