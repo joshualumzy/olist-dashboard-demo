@@ -637,6 +637,81 @@ async function main() {
       return { ok: fits && noBannerScroll && noPageScroll, why: "fits=" + fits + " bannerScroll=" + noBannerScroll + " pageScroll=" + noPageScroll };
     });
     check("mobile: banner fits at 390px with no horizontal scroll", mobileOk.ok, mobileOk.why);
+
+    // Header: the round logo must not sit on top of the "Data as of" label.
+    const headerOverlap = await mobilePage.evaluate(() => {
+      const mark = document.querySelector(".topbar .brand-mark");
+      const label = document.querySelector(".asof-line");
+      if (!mark || !label) return "missing elements";
+      const a = mark.getBoundingClientRect();
+      const b = label.getBoundingClientRect();
+      const overlaps = !(a.right <= b.left + 0.5 || b.right <= a.left + 0.5 ||
+        a.bottom <= b.top + 0.5 || b.bottom <= a.top + 0.5);
+      return overlaps ? "logo overlaps the date label" : "";
+    });
+    check("mobile: header logo clear of the date label at 390px", headerOverlap === "", headerOverlap);
+
+    // The About dialog must not overflow the phone width either.
+    await mobilePage.click("#about-open");
+    await mobilePage.waitForFunction(() => document.getElementById("about-dialog").open, null, { timeout: 5000 });
+    const aboutFits = await mobilePage.evaluate(() =>
+      document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
+    check("mobile: About dialog has no horizontal scroll at 390px", aboutFits,
+      "scrollWidth=" + await mobilePage.evaluate(() => document.documentElement.scrollWidth));
+    await mobilePage.keyboard.press("Escape");
+    await mobilePage.waitForFunction(() => !document.getElementById("about-dialog").open, null, { timeout: 5000 });
+
+    // Every tab must fit at 390px, including the Ask answer view.
+    const pageFits = (p) => p.evaluate(() =>
+      document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
+    for (const view of ["overview", "ask", "actions", "drift"]) {
+      await gotoView(mobilePage, view);
+      if (view === "ask") {
+        await mobilePage.waitForFunction(() => {
+          const host = document.getElementById("ask-suggestions");
+          return host && !host.hidden && host.childElementCount > 0;
+        }, null, { timeout: 10000 });
+        // Open an answer: ask the first saved suggestion.
+        await mobilePage.locator("#ask-suggestions button").first().click();
+        await mobilePage.waitForFunction(() => {
+          const turns = document.querySelectorAll("#ask-thread .ask-turn.assistant");
+          return turns.length > 0 && !turns[turns.length - 1].classList.contains("is-thinking");
+        }, null, { timeout: 15000 });
+      }
+      if (view === "actions") await mobilePage.waitForSelector(".actions-row", { timeout: 20000 }).catch(() => {});
+      if (view === "drift") await mobilePage.waitForSelector(".model-tile", { timeout: 20000 }).catch(() => {});
+      await mobilePage.waitForTimeout(500);
+      check("mobile: " + view + " tab has no horizontal scroll at 390px", await pageFits(mobilePage),
+        "scrollWidth=" + await mobilePage.evaluate(() => document.documentElement.scrollWidth));
+    }
+
+    // Tab addresses: clicking a tab writes the hash; Back returns to the previous tab.
+    await gotoView(mobilePage, "overview");
+    check("mobile: overview tab sets #overview",
+      new URL(mobilePage.url()).hash === "#overview", mobilePage.url());
+    await gotoView(mobilePage, "ask");
+    check("mobile: ask tab sets #ask", new URL(mobilePage.url()).hash === "#ask", mobilePage.url());
+    await mobilePage.goBack();
+    await mobilePage.waitForFunction(() => !document.getElementById("view-overview").hidden, null, { timeout: 10000 });
+    check("mobile: Back returns to the previous tab",
+      new URL(mobilePage.url()).hash === "#overview", mobilePage.url());
+
+    // Opening an address loads that tab.
+    await mobilePage.goto(base + "#actions", { waitUntil: "domcontentloaded" });
+    await waitForSplashGone(mobilePage);
+    await mobilePage.waitForFunction(() => !document.getElementById("view-actions").hidden, null, { timeout: 15000 });
+    check("mobile: loading #actions opens the Actions tab", true);
+    await mobilePage.goto(base + "#models/checkout_eta", { waitUntil: "domcontentloaded" });
+    await waitForSplashGone(mobilePage);
+    await mobilePage.waitForFunction(() => !document.getElementById("view-drift").hidden, null, { timeout: 15000 });
+    await mobilePage.waitForSelector(".model-tile", { timeout: 20000 });
+    check("mobile: loading #models/checkout_eta opens Models with that model",
+      await mobilePage.locator('.model-tile[data-model="checkout_eta"][aria-pressed="true"]').count() === 1,
+      mobilePage.url());
+    await mobilePage.goBack();
+    await mobilePage.waitForFunction(() => !document.getElementById("view-actions").hidden, null, { timeout: 10000 });
+    check("mobile: Back from a model deep link returns to #actions",
+      new URL(mobilePage.url()).hash === "#actions", mobilePage.url());
     await mobileContext.close();
   } catch (error) {
     problems.push("test crashed: " + error.message.split("\n")[0]);
