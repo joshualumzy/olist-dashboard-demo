@@ -1,0 +1,278 @@
+{
+  "runs": [
+    {
+      "info": {
+        "run_uuid": "4623e96a4ff14a6798ebe6d21be668c1",
+        "experiment_id": "3",
+        "run_name": "monthly refit – 2018-09",
+        "user_id": "joshualum",
+        "status": "FINISHED",
+        "start_time": 1793562917267,
+        "end_time": 1793562925554,
+        "artifact_uri": "mlflow-artifacts:/3/4623e96a4ff14a6798ebe6d21be668c1/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "4623e96a4ff14a6798ebe6d21be668c1"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "fit_rows",
+            "value": 96213,
+            "timestamp": 1793562917422,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "family",
+            "value": "linear"
+          },
+          {
+            "key": "C",
+            "value": "0.01"
+          },
+          {
+            "key": "class_weight",
+            "value": "None"
+          },
+          {
+            "key": "solver",
+            "value": "lbfgs"
+          },
+          {
+            "key": "max_iter",
+            "value": "3000"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "run_kind",
+            "value": "monthly_refit"
+          },
+          {
+            "key": "model",
+            "value": "late_risk"
+          },
+          {
+            "key": "candidate",
+            "value": "logistic_c0.01"
+          },
+          {
+            "key": "refit_date",
+            "value": "2018-09-01"
+          },
+          {
+            "key": "fit_rows",
+            "value": "96213"
+          },
+          {
+            "key": "train_cutoff",
+            "value": "2018-09-01"
+          },
+          {
+            "key": "mlflow.note.content",
+            "value": "Monthly refit live from 01 Sep 2018: trained on the 96,213 orders whose purchase, handover and outcome were recorded before that date."
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "monthly refit – 2018-09"
+          }
+        ]
+      },
+      "inputs": {},
+      "outputs": {
+        "model_outputs": [
+          {
+            "model_id": "m-a610d1ad76b24475b62993fcc22d8662",
+            "step": 0
+          }
+        ]
+      }
+    },
+    {
+      "info": {
+        "run_uuid": "d727c6cb81b34d45ad71176a4738c66e",
+        "experiment_id": "3",
+        "run_name": "monthly refit – 2018-08",
+        "user_id": "joshualum",
+        "status": "FINISHED",
+        "start_time": 1793562907966,
+        "end_time": 1793562916893,
+        "artifact_uri": "mlflow-artifacts:/3/d727c6cb81b34d45ad71176a4738c66e/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "d727c6cb81b34d45ad71176a4738c66e"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "fit_rows",
+            "value": 87954,
+            "timestamp": 1793562908008,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "family",
+            "value": "linear"
+          },
+          {
+            "key": "C",
+            "value": "0.01"
+          },
+          {
+            "key": "class_weight",
+            "value": "None"
+          },
+          {
+            "key": "solver",
+            "value": "lbfgs"
+          },
+          {
+            "key": "max_iter",
+            "value": "3000"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "run_kind",
+            "value": "monthly_refit"
+          },
+          {
+            "key": "model",
+            "value": "late_risk"
+          },
+          {
+            "key": "candidate",
+            "value": "logistic_c0.01"
+          },
+          {
+            "key": "refit_date",
+            "value": "2018-08-01"
+          },
+          {
+            "key": "fit_rows",
+            "value": "87954"
+          },
+          {
+            "key": "train_cutoff",
+            "value": "2018-08-01"
+          },
+          {
+            "key": "mlflow.note.content",
+            "value": "Monthly refit live from 01 Aug 2018: trained on the 87,954 orders whose purchase, handover and outcome were recorded before that date."
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "monthly refit – 2018-08"
+          }
+        ]
+      },
+      "inputs": {},
+      "outputs": {
+        "model_outputs": [
+          {
+            "model_id": "m-78b52aa73d28468ba60979e93ef91d82",
+            "step": 0
+          }
+        ]
+      }
+    }
+  ]
+}

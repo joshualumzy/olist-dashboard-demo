@@ -1,0 +1,209 @@
+{
+  "data": {
+    "mlflowGetRun": {
+      "__typename": "MlflowGetRunResponse",
+      "apiError": null,
+      "run": {
+        "__typename": "MlflowRunExtension",
+        "data": {
+          "__typename": "MlflowRunData",
+          "metrics": [
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "fit_rows",
+              "step": "0",
+              "timestamp": "1793562917422",
+              "value": 96213
+            }
+          ],
+          "params": [
+            {
+              "__typename": "MlflowParam",
+              "key": "family",
+              "value": "linear"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "C",
+              "value": "0.01"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "class_weight",
+              "value": "None"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "solver",
+              "value": "lbfgs"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "max_iter",
+              "value": "3000"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "numeric_imputer",
+              "value": "median"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "numeric_scaler",
+              "value": "standard"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "categorical_encoder",
+              "value": "one_hot"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "purchase_hour",
+              "value": "sin_cos"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "log_features",
+              "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "random_state",
+              "value": "42"
+            }
+          ],
+          "tags": [
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.user",
+              "value": "joshualum"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.name",
+              "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.type",
+              "value": "LOCAL"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.git.commit",
+              "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.git.branch",
+              "value": "olist-dashboard"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.git.repoURL",
+              "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "run_kind",
+              "value": "monthly_refit"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "model",
+              "value": "late_risk"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "candidate",
+              "value": "logistic_c0.01"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "refit_date",
+              "value": "2018-09-01"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "fit_rows",
+              "value": "96213"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "train_cutoff",
+              "value": "2018-09-01"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.note.content",
+              "value": "Monthly refit live from 01 Sep 2018: trained on the 96,213 orders whose purchase, handover and outcome were recorded before that date."
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.runName",
+              "value": "monthly refit – 2018-09"
+            }
+          ]
+        },
+        "experiment": {
+          "__typename": "MlflowExperiment",
+          "artifactLocation": "mlflow-artifacts:/3",
+          "experimentId": "3",
+          "lastUpdateTime": "1793560984448",
+          "lifecycleStage": "active",
+          "name": "late_risk",
+          "tags": [
+            {
+              "__typename": "MlflowExperimentTag",
+              "key": "mlflow.experimentKind",
+              "value": "custom_model_development"
+            },
+            {
+              "__typename": "MlflowExperimentTag",
+              "key": "mlflow.sharedViewState.ladder",
+              "value": "{\"orderByAsc\":false,\"orderByKey\":\"metrics.`validation_mean_pr_auc`\",\"searchFilter\":\"tags.run_kind = 'candidate'\",\"selectedColumns\":[\"metrics.`validation_mean_pr_auc`\",\"metrics.`test_pr_auc`\",\"metrics.`gap_to_best`\",\"metrics.`se_of_gap`\",\"metrics.`within_one_se`\"]}"
+            }
+          ]
+        },
+        "info": {
+          "__typename": "MlflowRunInfo",
+          "artifactUri": "mlflow-artifacts:/3/4623e96a4ff14a6798ebe6d21be668c1/artifacts",
+          "endTime": "1793562925554",
+          "experimentId": "3",
+          "lifecycleStage": "active",
+          "runName": "monthly refit – 2018-09",
+          "runUuid": "4623e96a4ff14a6798ebe6d21be668c1",
+          "startTime": "1793562917267",
+          "status": "FINISHED",
+          "userId": "joshualum"
+        },
+        "inputs": {
+          "__typename": "MlflowRunInputs",
+          "datasetInputs": [],
+          "modelInputs": []
+        },
+        "modelVersions": [
+          {
+            "__typename": "MlflowModelVersion",
+            "name": "late_risk",
+            "source": "models:/m-a610d1ad76b24475b62993fcc22d8662",
+            "status": "READY",
+            "version": "6"
+          }
+        ],
+        "outputs": {
+          "__typename": "MlflowRunOutputs",
+          "modelOutputs": [
+            {
+              "__typename": "MlflowModelOutput",
+              "modelId": "m-a610d1ad76b24475b62993fcc22d8662",
+              "step": "0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "errors": null
+}

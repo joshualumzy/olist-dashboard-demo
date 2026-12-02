@@ -1,0 +1,337 @@
+{
+  "data": {
+    "mlflowGetRun": {
+      "__typename": "MlflowGetRunResponse",
+      "apiError": null,
+      "run": {
+        "__typename": "MlflowRunExtension",
+        "data": {
+          "__typename": "MlflowRunData",
+          "metrics": [
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "validation_window_mae",
+              "step": "4",
+              "timestamp": "1793560421129",
+              "value": 7.139548703106088
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "validation_window_rmse",
+              "step": "4",
+              "timestamp": "1793560421129",
+              "value": 11.00922670728154
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "validation_window_r2",
+              "step": "4",
+              "timestamp": "1793560421129",
+              "value": 0.15510821093288474
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "fit_seconds",
+              "step": "4",
+              "timestamp": "1793560421136",
+              "value": 11.45297920901794
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "window_fit_orders",
+              "step": "4",
+              "timestamp": "1793560421136",
+              "value": 52166
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "window_validation_orders",
+              "step": "4",
+              "timestamp": "1793560421136",
+              "value": 7600
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "fit_seconds_total",
+              "step": "0",
+              "timestamp": "1793560421143",
+              "value": 41.918794499040814
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "validation_mean_mae",
+              "step": "0",
+              "timestamp": "1793560421149",
+              "value": 5.782851401162271
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "validation_mean_rmse",
+              "step": "0",
+              "timestamp": "1793560421149",
+              "value": 9.339781357139959
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "validation_mean_r2",
+              "step": "0",
+              "timestamp": "1793560421149",
+              "value": 0.17570393134017206
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "gap_to_best",
+              "step": "0",
+              "timestamp": "1793560421157",
+              "value": 0.026017947680229626
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "se_of_gap",
+              "step": "0",
+              "timestamp": "1793560421157",
+              "value": 0.018691465826384278
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "within_one_se",
+              "step": "0",
+              "timestamp": "1793560421157",
+              "value": 0
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "train_mae",
+              "step": "0",
+              "timestamp": "1793560421164",
+              "value": 4.889137618279897
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "train_rmse",
+              "step": "0",
+              "timestamp": "1793560421164",
+              "value": 7.9389959692985546
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "train_r2",
+              "step": "0",
+              "timestamp": "1793560421164",
+              "value": 0.3426831908551691
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "test_mae",
+              "step": "0",
+              "timestamp": "1793560421171",
+              "value": 4.975859892061682
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "test_rmse",
+              "step": "0",
+              "timestamp": "1793560421171",
+              "value": 6.342976807127008
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "test_r2",
+              "step": "0",
+              "timestamp": "1793560421171",
+              "value": -0.15000038633800794
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "test_gap_vs_headline",
+              "step": "0",
+              "timestamp": "1793560421178",
+              "value": 0.22340816480182024
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "test_gap_low_vs_headline",
+              "step": "0",
+              "timestamp": "1793560421178",
+              "value": -0.0041447323770201095
+            },
+            {
+              "__typename": "MlflowMetricExtension",
+              "key": "test_gap_high_vs_headline",
+              "step": "0",
+              "timestamp": "1793560421178",
+              "value": 0.41498106360499776
+            }
+          ],
+          "params": [
+            {
+              "__typename": "MlflowParam",
+              "key": "family",
+              "value": "forest"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "max_depth",
+              "value": "None"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "min_samples_leaf",
+              "value": "20"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "random_state",
+              "value": "42"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "n_estimators",
+              "value": "200"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "max_features",
+              "value": "sqrt"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "n_jobs",
+              "value": "1"
+            },
+            {
+              "__typename": "MlflowParam",
+              "key": "test_gap_method",
+              "value": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+            }
+          ],
+          "tags": [
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.user",
+              "value": "joshualum"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.name",
+              "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.type",
+              "value": "LOCAL"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.git.commit",
+              "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.git.branch",
+              "value": "olist-dashboard"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.source.git.repoURL",
+              "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "run_kind",
+              "value": "candidate"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "candidate",
+              "value": "forest_leaf20"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "selected",
+              "value": "false"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "ladder_family",
+              "value": "Tree"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "ladder_rung",
+              "value": "2"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "test_use",
+              "value": "reference_only_selection_on_validation"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.parentRunId",
+              "value": "b0ca349991574ddf9ee6be64ff7b0893"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.runName",
+              "value": "forest_leaf20"
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "mlflow.note.content",
+              "value": "Candidate: random forest, 200 trees, max features = sqrt, min samples per leaf = 20, scored on 5 time-ordered validation windows."
+            },
+            {
+              "__typename": "MlflowRunTag",
+              "key": "test_gap_verdict",
+              "value": "level"
+            }
+          ]
+        },
+        "experiment": {
+          "__typename": "MlflowExperiment",
+          "artifactLocation": "mlflow-artifacts:/1",
+          "experimentId": "1",
+          "lastUpdateTime": "1793560317977",
+          "lifecycleStage": "active",
+          "name": "checkout_eta",
+          "tags": [
+            {
+              "__typename": "MlflowExperimentTag",
+              "key": "mlflow.experimentKind",
+              "value": "custom_model_development"
+            },
+            {
+              "__typename": "MlflowExperimentTag",
+              "key": "mlflow.sharedViewState.ladder",
+              "value": "{\"orderByAsc\":true,\"orderByKey\":\"metrics.`validation_mean_mae`\",\"searchFilter\":\"tags.run_kind = 'candidate'\",\"selectedColumns\":[\"metrics.`validation_mean_mae`\",\"metrics.`test_mae`\",\"metrics.`gap_to_best`\",\"metrics.`se_of_gap`\",\"metrics.`within_one_se`\"]}"
+            }
+          ]
+        },
+        "info": {
+          "__typename": "MlflowRunInfo",
+          "artifactUri": "mlflow-artifacts:/1/4252d68e618c46e9ad65fdbe8e56afe2/artifacts",
+          "endTime": "1793560421196",
+          "experimentId": "1",
+          "lifecycleStage": "active",
+          "runName": "forest_leaf20",
+          "runUuid": "4252d68e618c46e9ad65fdbe8e56afe2",
+          "startTime": "1793560377738",
+          "status": "FINISHED",
+          "userId": "joshualum"
+        },
+        "inputs": {
+          "__typename": "MlflowRunInputs",
+          "datasetInputs": [],
+          "modelInputs": []
+        },
+        "modelVersions": [],
+        "outputs": {
+          "__typename": "MlflowRunOutputs",
+          "modelOutputs": []
+        }
+      }
+    }
+  },
+  "errors": null
+}

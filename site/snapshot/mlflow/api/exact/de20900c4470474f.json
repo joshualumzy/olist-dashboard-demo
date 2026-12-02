@@ -1,0 +1,70 @@
+{
+  "experiments": [
+    {
+      "experiment_id": "3",
+      "name": "late_risk",
+      "artifact_location": "mlflow-artifacts:/3",
+      "lifecycle_stage": "active",
+      "last_update_time": 1793560984448,
+      "creation_time": 1793560984448,
+      "tags": [
+        {
+          "key": "mlflow.experimentKind",
+          "value": "custom_model_development"
+        },
+        {
+          "key": "mlflow.sharedViewState.ladder",
+          "value": "{\"orderByAsc\":false,\"orderByKey\":\"metrics.`validation_mean_pr_auc`\",\"searchFilter\":\"tags.run_kind = 'candidate'\",\"selectedColumns\":[\"metrics.`validation_mean_pr_auc`\",\"metrics.`test_pr_auc`\",\"metrics.`gap_to_best`\",\"metrics.`se_of_gap`\",\"metrics.`within_one_se`\"]}"
+        }
+      ],
+      "workspace": "default"
+    },
+    {
+      "experiment_id": "2",
+      "name": "handover_eta",
+      "artifact_location": "mlflow-artifacts:/2",
+      "lifecycle_stage": "active",
+      "last_update_time": 1793560563176,
+      "creation_time": 1793560563176,
+      "tags": [
+        {
+          "key": "mlflow.experimentKind",
+          "value": "custom_model_development"
+        },
+        {
+          "key": "mlflow.sharedViewState.ladder",
+          "value": "{\"orderByAsc\":true,\"orderByKey\":\"metrics.`validation_mean_mae`\",\"searchFilter\":\"tags.run_kind = 'candidate'\",\"selectedColumns\":[\"metrics.`validation_mean_mae`\",\"metrics.`test_mae`\",\"metrics.`gap_to_best`\",\"metrics.`se_of_gap`\",\"metrics.`within_one_se`\"]}"
+        }
+      ],
+      "workspace": "default"
+    },
+    {
+      "experiment_id": "1",
+      "name": "checkout_eta",
+      "artifact_location": "mlflow-artifacts:/1",
+      "lifecycle_stage": "active",
+      "last_update_time": 1793560317977,
+      "creation_time": 1793560317977,
+      "tags": [
+        {
+          "key": "mlflow.experimentKind",
+          "value": "custom_model_development"
+        },
+        {
+          "key": "mlflow.sharedViewState.ladder",
+          "value": "{\"orderByAsc\":true,\"orderByKey\":\"metrics.`validation_mean_mae`\",\"searchFilter\":\"tags.run_kind = 'candidate'\",\"selectedColumns\":[\"metrics.`validation_mean_mae`\",\"metrics.`test_mae`\",\"metrics.`gap_to_best`\",\"metrics.`se_of_gap`\",\"metrics.`within_one_se`\"]}"
+        }
+      ],
+      "workspace": "default"
+    },
+    {
+      "experiment_id": "0",
+      "name": "Default",
+      "artifact_location": "mlflow-artifacts:/0",
+      "lifecycle_stage": "active",
+      "last_update_time": 1793560206854,
+      "creation_time": 1793560206854,
+      "workspace": "default"
+    }
+  ]
+}
