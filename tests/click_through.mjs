@@ -17,17 +17,6 @@ import { serveStatic } from "./static-server.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SNAPSHOT_DATE = "22 Aug 2018";
 
-// The guided tour: index -> [expected view, expected target selector, popover title].
-const TOUR_STEPS = [
-  [null, null, "Welcome"],
-  ["ask", ".ask-evidence", "Ask: an AI analyst with guardrails"],
-  ["ask", ".pin-btn", "Pin to Overview"],
-  ["actions", ".actions-table", "The morning rescue list"],
-  ["drift", ".model-links", "Traceable models with MLflow"],
-  ["drift", "#monitor-root", "Drift monitoring with Evidently"],
-  [null, null, "That's the tour"]
-];
-
 const problems = [];
 let checks = 0;
 
@@ -157,27 +146,82 @@ async function main() {
       const host = document.getElementById("ask-suggestions");
       return host && !host.hidden && host.childElementCount > 0;
     }, null, { timeout: 10000 });
+    check("ask: sidebar empty on first load",
+      (await page.locator("#ask-chat-list [data-ask-select]").count()) === 0);
     const suggestions = await page.locator("#ask-suggestions button").all();
-    check("ask: saved question buttons shown", suggestions.length === 7, String(suggestions.length) + " buttons");
-    for (const button of suggestions) {
-      const question = (await button.textContent()).trim();
-      const before = await page.locator("#ask-thread .ask-turn.assistant").count();
-      await button.click();
+    check("ask: suggestion buttons shown on a new chat", suggestions.length === 7, String(suggestions.length) + " buttons");
+
+    // Ask two suggestions: each becomes its own chat in the sidebar.
+    const chatCountAfter = async () => (await page.locator("#ask-chat-list [data-ask-select]").count());
+    async function askSuggestion(index, expectedChats) {
+      await page.locator("#ask-suggestions button").nth(index).click();
       await page.waitForFunction(
-        (n) => {
-          const turns = document.querySelectorAll("#ask-thread .ask-turn.assistant");
-          return turns.length > n && !turns[turns.length - 1].classList.contains("is-thinking");
-        },
-        before,
+        (n) => document.querySelectorAll("#ask-chat-list [data-ask-select]").length === n &&
+          (() => {
+            const turns = document.querySelectorAll("#ask-thread .ask-turn.assistant");
+            return turns.length > 0 && !turns[turns.length - 1].classList.contains("is-thinking");
+          })(),
+        expectedChats,
         { timeout: 15000 }
       );
     }
+    await askSuggestion(0, 1);
+    check("ask: first suggestion adds a chat", (await chatCountAfter()) === 1);
+    await askSuggestion(6, 2);
+    check("ask: second suggestion adds a second chat", (await chatCountAfter()) === 2);
     const threadText = await page.locator("#ask-thread").textContent();
-    check("ask: saved answers rendered", threadText.includes("Average delivery time") || threadText.length > 200);
+    check("ask: saved answers rendered", threadText.length > 200);
     check("ask: saved refusal answer rendered", threadText.includes("No grounded answer"));
     check("ask: no 'could not reach server' errors", !threadText.includes("could not reach the local server"));
 
-    // Pin a pinnable answer (the first saved answer has a Pin to Overview button).
+    // History survives a reload, still per visitor (this context started empty).
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitForSplashGone(page);
+    await gotoView(page, "ask");
+    await page.waitForFunction(
+      (n) => document.querySelectorAll("#ask-chat-list [data-ask-select]").length === n,
+      2,
+      { timeout: 10000 }
+    );
+    check("ask: both chats still in the sidebar after reload", (await chatCountAfter()) === 2);
+
+    // Delete one chat (dialog auto-accepted) -> one left.
+    await page.locator("[data-ask-delete]").first().click();
+    await page.waitForFunction(
+      (n) => document.querySelectorAll("#ask-chat-list [data-ask-select]").length === n,
+      1,
+      { timeout: 10000 }
+    );
+    check("ask: delete one chat leaves one", (await chatCountAfter()) === 1);
+
+    // Free text still gets the snapshot refusal.
+    await page.fill("#ask-input", "What was the average freight value last week?");
+    await page.click("#ask-submit");
+    await page.waitForFunction(
+      () => document.getElementById("ask-thread").textContent.includes(
+        "Live questions aren't available in this snapshot."
+      ),
+      null,
+      { timeout: 15000 }
+    );
+    check("ask: non-saved question gets snapshot message", true);
+
+    // Rename the remaining chat.
+    await page.locator("[data-ask-rename]").first().click();
+    const renameInput = page.locator("[data-ask-rename-input]").first();
+    await renameInput.fill("Renamed chat");
+    await renameInput.press("Enter");
+    await page.waitForFunction(
+      () => document.querySelector("#ask-chat-list") &&
+        document.querySelector("#ask-chat-list").textContent.includes("Renamed chat"),
+      null,
+      { timeout: 10000 }
+    );
+    check("ask: chat renamed", true);
+
+    // Pin the states answer (open its chat first) and see it on Overview.
+    await page.locator("[data-ask-select]", { hasText: "Which states had the worst late delivery rate" }).first().click();
+    await page.waitForFunction(() => document.querySelector("#ask-thread .pin-btn") !== null, null, { timeout: 10000 });
     await page.locator(".pin-btn").first().click();
     await page.waitForFunction(
       () => document.getElementById("ask-status").textContent.includes("Pinned to Overview"),
@@ -215,40 +259,6 @@ async function main() {
       { timeout: 10000 }
     );
     check("overview: unpin removes card", true);
-
-    await gotoView(page, "ask");
-    // Rename a chat.
-    await page.locator("[data-ask-rename]").first().click();
-    const renameInput = page.locator("[data-ask-rename-input]").first();
-    await renameInput.fill("Renamed chat");
-    await renameInput.press("Enter");
-    await page.waitForFunction(
-      () => document.querySelector("#ask-chat-list") &&
-        document.querySelector("#ask-chat-list").textContent.includes("Renamed chat"),
-      null,
-      { timeout: 10000 }
-    );
-    check("ask: chat renamed", true);
-    // Delete a chat (dialog auto-accepted).
-    const chatCountBefore = await page.locator("[data-ask-delete]").count();
-    await page.locator("[data-ask-delete]").first().click();
-    await page.waitForFunction(
-      (n) => document.querySelectorAll("[data-ask-delete]").length === n - 1,
-      chatCountBefore,
-      { timeout: 10000 }
-    );
-    check("ask: chat deleted", true);
-    // A question that is not saved gets the snapshot refusal.
-    await page.fill("#ask-input", "What was the average freight value last week?");
-    await page.click("#ask-submit");
-    await page.waitForFunction(
-      () => document.getElementById("ask-thread").textContent.includes(
-        "Live questions aren't available in this snapshot."
-      ),
-      null,
-      { timeout: 15000 }
-    );
-    check("ask: non-saved question gets snapshot message", true);
 
     /* ---------- Actions ---------- */
     console.log("Actions");
@@ -355,6 +365,12 @@ async function main() {
     const aboutText = await page.locator("#about-dialog").textContent();
     check("about: credits line", aboutText.includes("Team 6") && aboutText.includes("Jiayi, Winnie, Pratik and Joshua"));
     check("about: snapshot explanation", aboutText.includes("saved answers"));
+    check("about: Dashboard features list", aboutText.includes("Dashboard features") &&
+      aboutText.includes("morning rescue list") &&
+      aboutText.includes("Pin to Overview") &&
+      aboutText.includes("MLflow") &&
+      aboutText.includes("Evidently") &&
+      aboutText.includes("Predict an order"));
     await page.keyboard.press("Escape");
     await page.waitForFunction(() => !document.getElementById("about-dialog").open, null, { timeout: 5000 });
     check("about: Escape closes", true);
@@ -364,95 +380,44 @@ async function main() {
     await page.waitForFunction(() => !document.getElementById("about-dialog").open, null, { timeout: 5000 });
     check("about: close button closes", true);
 
-    /* ---------- Banner, tour (fresh browser state) ---------- */
-    console.log("Tour");
-    const freshContext = await browser.newContext({
+    /* ---------- Ask with localStorage blocked (fresh browser state) ---------- */
+    console.log("Ask, storage blocked");
+    const blockedContext = await browser.newContext({
       viewport: { width: 1440, height: 950 }
     });
-    const freshPage = await freshContext.newPage();
-    watchForProblems(freshPage);
-    freshContext.on("page", watchForProblems);
+    await blockedContext.addInitScript(() => {
+      // Make every localStorage.getItem throw, the way a blocked-storage browser does.
+      const original = Storage.prototype.getItem;
+      Storage.prototype.getItem = function () {
+        throw new Error("localStorage blocked for this check");
+      };
+      void original;
+    });
+    const blockedPage = await blockedContext.newPage();
+    watchForProblems(blockedPage);
+    blockedContext.on("page", watchForProblems);
 
-    await freshPage.goto(base, { waitUntil: "domcontentloaded" });
-    await waitForSplashGone(freshPage);
-    check("no first-visit prompt in the page",
-      (await freshPage.locator("#tour-prompt").count()) === 0);
-
-    // Run the full tour from the banner button.
-    await freshPage.click("#tour-start");
-    await freshPage.waitForSelector(".driver-popover", { timeout: 15000 });
-    const popoverTitle = () => freshPage.locator(".driver-popover-title").textContent();
-
-    // Step 1: welcome, no target, on the Overview tab.
-    await freshPage.waitForFunction(
-      (t) => document.querySelector(".driver-popover-title") &&
-        document.querySelector(".driver-popover-title").textContent === t,
-      TOUR_STEPS[0][2], { timeout: 15000 }
+    await blockedPage.goto(base, { waitUntil: "domcontentloaded" });
+    await waitForSplashGone(blockedPage);
+    await gotoView(blockedPage, "ask");
+    await blockedPage.waitForFunction(() => {
+      const host = document.getElementById("ask-suggestions");
+      return host && !host.hidden && host.childElementCount > 0;
+    }, null, { timeout: 10000 });
+    check("ask (storage blocked): suggestions shown on a new chat", true);
+    await blockedPage.locator("#ask-suggestions button").first().click();
+    await blockedPage.waitForFunction(
+      () => {
+        const turns = document.querySelectorAll("#ask-thread .ask-turn.assistant");
+        return turns.length > 0 && !turns[turns.length - 1].classList.contains("is-thinking");
+      },
+      null,
+      { timeout: 15000 }
     );
-    check("tour: step 1 (welcome) shown",
-      await freshPage.evaluate(() => !document.getElementById("view-overview").hidden));
-    check("tour: step counter shows 7 steps",
-      (await freshPage.locator(".driver-popover-progress-text").textContent()).includes("of 7"));
-
-    for (let i = 1; i < TOUR_STEPS.length; i += 1) {
-      const [view, target, title] = TOUR_STEPS[i];
-      await freshPage.locator(".driver-popover-next-btn").click();
-      await freshPage.waitForFunction(
-        (t) => document.querySelector(".driver-popover-title") &&
-          document.querySelector(".driver-popover-title").textContent === t,
-        title, { timeout: 45000 }
-      );
-      // Back works: from step 3, go back and forward again.
-      if (i === 2) {
-        await freshPage.locator(".driver-popover-prev-btn").click();
-        await freshPage.waitForFunction(
-          (t) => document.querySelector(".driver-popover-title") &&
-            document.querySelector(".driver-popover-title").textContent === t,
-          TOUR_STEPS[1][2], { timeout: 15000 }
-        );
-        await freshPage.locator(".driver-popover-next-btn").click();
-        await freshPage.waitForFunction(
-          (t) => document.querySelector(".driver-popover-title") &&
-            document.querySelector(".driver-popover-title").textContent === t,
-          title, { timeout: 15000 }
-        );
-        check("tour: Back returns to the previous step", true);
-      }
-      const stepOk = await freshPage.evaluate(({ expectedView, expectedTarget }) => {
-        const active = document.querySelector(".view:not([hidden])");
-        const viewOk = expectedView
-          ? active && active.id === "view-" + expectedView
-          : !!active;
-        let targetOk = true;
-        if (expectedTarget) {
-          const el = document.querySelector(expectedTarget);
-          targetOk = !!el && el.getClientRects().length > 0;
-        }
-        return { viewOk, targetOk };
-      }, { expectedView: view, expectedTarget: target });
-      check("tour: step " + (i + 1) + " (" + title + ") target visible on " +
-        (view || "current") + " tab", stepOk.viewOk && stepOk.targetOk,
-        "view ok: " + stepOk.viewOk + ", target ok: " + stepOk.targetOk);
-    }
-
-    // Done closes the tour.
-    await freshPage.locator(".driver-popover-next-btn").click();
-    await freshPage.waitForSelector(".driver-popover", { state: "detached", timeout: 15000 });
-    check("tour: Done on the last step closes the tour", true);
-
-    // Escape closes mid-tour.
-    await freshPage.click("#tour-start");
-    await freshPage.waitForSelector(".driver-popover", { timeout: 15000 });
-    await freshPage.locator(".driver-popover-next-btn").click();
-    await freshPage.waitForFunction(
-      (t) => document.querySelector(".driver-popover-title") &&
-        document.querySelector(".driver-popover-title").textContent === t,
-      TOUR_STEPS[1][2], { timeout: 15000 }
-    );
-    await freshPage.keyboard.press("Escape");
-    await freshPage.waitForSelector(".driver-popover", { state: "detached", timeout: 15000 });
-    check("tour: Escape closes mid-tour", true);
-    await freshContext.close();
+    const blockedText = await blockedPage.locator("#ask-thread").textContent();
+    check("ask (storage blocked): suggestion still answered",
+      blockedText.length > 200 && !blockedText.includes("could not reach the local server"));
+    await blockedContext.close();
 
     /* ---------- Mobile (390 px) ---------- */
     console.log("Mobile (390px)");

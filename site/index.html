@@ -9,9 +9,6 @@
 <!-- SNAPSHOT: static fetch shim, loaded before every other script so the splash
      poll and all /api calls are answered from the saved files (see README). -->
 <script src="snapshot.js"></script>
-<!-- SNAPSHOT: driver.js v1.14.0 (MIT, (c) Kamran Ahmed) vendored for the guided tour;
-     see site/vendor/driver.js for the licence text. -->
-<link rel="stylesheet" href="vendor/driver.css">
 <style>
   :root{
     --bg:#F2F6F9; --surface:#FFFFFF; --surface-2:#F7FAFC;
@@ -841,7 +838,7 @@
   #ask-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
   #ask-suggestions button{font-size:11px;padding:4px 9px;border:1px solid var(--line);border-radius:7px;background:var(--surface-2);color:var(--ink);text-align:left}
   #ask-suggestions button:hover{border-color:var(--line-strong);background:var(--surface)}
-  /* SNAPSHOT: demo banner, About dialog and tour prompt. */
+  /* SNAPSHOT: demo banner and About dialog. */
   .demo-banner{
     display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
     padding:7px clamp(16px,3vw,32px);
@@ -849,11 +846,6 @@
     font-size:12px;color:var(--muted);min-width:0;
   }
   .demo-banner-text{min-width:0;overflow-wrap:anywhere}
-  .demo-banner-tour{
-    font-size:12px;font-weight:600;padding:4px 12px;border-radius:7px;
-    background:var(--accent);border:1px solid var(--accent);color:#fff;white-space:nowrap;
-  }
-  .demo-banner-tour:hover{background:#08686D;border-color:#08686D}
   .demo-banner-about{font-size:12px;color:var(--accent);white-space:nowrap;padding:4px 2px}
   .demo-banner-about:hover{text-decoration:underline}
   .about-dialog{
@@ -863,21 +855,15 @@
   }
   .about-dialog::backdrop{background:rgba(10,31,51,.45)}
   .about-dialog h2{font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:10px}
+  .about-dialog h3{font-size:13px;font-weight:600;margin:14px 0 6px}
   .about-dialog p{margin:0 0 10px;color:var(--ink)}
+  .about-dialog ul{margin:0 0 10px;padding-left:18px;color:var(--ink)}
+  .about-dialog li{margin:0 0 6px}
   .about-close{
     margin-top:6px;font-size:12px;padding:7px 14px;border:1px solid var(--line);
     border-radius:7px;background:var(--surface);color:var(--ink);
   }
   .about-close:hover{border-color:var(--line-strong);background:var(--surface-2)}
-  /* SNAPSHOT: guided-tour popover restyled to match the dashboard. */
-  .driver-popover{font-family:var(--sans);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);color:var(--ink);max-width:320px}
-  .driver-popover-title{font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
-  .driver-popover-description{font-size:13px;line-height:1.6;color:var(--ink)}
-  .driver-popover-progress-text{font-family:var(--mono);font-size:10px;color:var(--faint)}
-  .driver-popover-footer-btn{font-family:var(--sans);font-size:12px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px}
-  .driver-popover-footer-btn:hover{border-color:var(--line-strong);background:var(--surface-2)}
-  .driver-popover-close-btn{color:var(--faint)}
-  .driver-popover-close-btn:hover,.driver-popover-close-btn:focus-visible{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1122,11 +1108,10 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- SNAPSHOT: demo banner + About dialog + first-visit tour prompt. This copy is a
-     frozen demo of the team's dashboard; see README.md, "Changes from the original". -->
+<!-- SNAPSHOT: demo banner + About dialog. This copy is a frozen demo of the
+     team's dashboard; see README.md, "Changes from the original". -->
 <div class="demo-banner" id="demo-banner">
   <span class="demo-banner-text">Interactive demo · a snapshot of the morning of 22 Aug 2018</span>
-  <button type="button" class="demo-banner-tour" id="tour-start">Take the tour</button>
   <button type="button" class="demo-banner-about" id="about-open">About</button>
 </div>
 
@@ -1135,6 +1120,15 @@
   <p>Built by Team 6 for NUS IT5006 (AY2026/27 Semester 1): Jiayi, Winnie, Pratik and Joshua.</p>
   <p>The original runs live with a server and an AI model. This copy shows the same screens
      from saved answers, so the date is fixed and Ask can only replay saved questions.</p>
+  <h3>Dashboard features</h3>
+  <ul>
+    <li><strong>The morning rescue list (Actions):</strong> parcels already with the carrier are ranked each morning by their risk of arriving late, sized to what the team can handle — and "Why this rank" explains each parcel.</li>
+    <li><strong>Ask:</strong> an AI analyst with guardrails that turns a plain question into one read-only database query, shows the exact SQL and rows as evidence, and says so when the data can't answer instead of guessing.</li>
+    <li><strong>Pin to Overview:</strong> any answer's chart can be pinned onto the Overview tab, so a one-off question becomes part of the morning dashboard.</li>
+    <li><strong>Delivery-time and late-risk models:</strong> every model is tracked in MLflow, so each training run, its settings and scores are recorded and auditable, and each model is compared openly against the simple rule a team would use without ML.</li>
+    <li><strong>Drift monitoring (Evidently):</strong> each month it checks whether incoming orders, delivery outcomes and model accuracy have shifted; only a real drop in model accuracy triggers retraining.</li>
+    <li><strong>Predict an order:</strong> enter any order's ID on Actions to see its late risk, its predicted delivery date next to the promise, and where it would rank today.</li>
+  </ul>
   <p>Data: <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Brazilian E-Commerce Public Dataset by Olist (Kaggle)</a>, CC BY-NC-SA 4.0.</p>
   <p><a href="https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1" target="_blank" rel="noopener">Source code</a></p>
   <button type="button" class="about-close" id="about-close">Close</button>
@@ -1459,8 +1453,5 @@
 <!-- MONITOR:START -->
 <script src="monitor.js"></script>
 <!-- MONITOR:END -->
-<!-- SNAPSHOT: guided tour (vendored driver.js + tour steps), see README.md. -->
-<script src="vendor/driver.js"></script>
-<script src="tour.js"></script>
 </body>
 </html>

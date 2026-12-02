@@ -45,7 +45,6 @@
     pinContexts: Object.create(null),
     askChats: [],
     askActiveChatId: null,
-    askSeedsAdded: [],
     askRenamingId: null,
     askUnread: false
   };
@@ -1043,15 +1042,12 @@
       setAskStorageNote("Chats cannot be saved in this browser. This session is still usable.");
       return;
     }
-    const result = AskChats.saveStore(storage, state.askChats, state.askActiveChatId, {
-      seedsAdded: state.askSeedsAdded
-    });
+    const result = AskChats.saveStore(storage, state.askChats, state.askActiveChatId, {});
     if (!result.ok) {
       setAskStorageNote("Chats could not be saved. This session is still usable.");
       return;
     }
     if (result.chats) state.askChats = result.chats;
-    if (Array.isArray(result.seedsAdded)) state.askSeedsAdded = result.seedsAdded;
     if (result.pruned) {
       setAskStorageNote("Older chats were removed to keep browser storage small.");
       return;
@@ -1072,7 +1068,6 @@
     if (!loaded.ok) askStorageLoadFailed = true;
     state.askChats = loaded.chats || [];
     state.askActiveChatId = loaded.activeChatId || null;
-    state.askSeedsAdded = loaded.seedsAdded || [];
     let active = activeAskChat();
     if (!active) {
       const draft = AskChats.emptyChat(state.asOf, AskChats.makeId("chat"), Date.now());
@@ -1086,31 +1081,6 @@
     }
     renderChrome();
     renderAsk();
-    mergeAskSeeds();
-  }
-
-  let askSeedsRequest = null;
-
-  function mergeAskSeeds() {
-    if (!AskChats || askSeedsRequest) return askSeedsRequest;
-    askSeedsRequest = fetch("data/ask-seed-chats.json", { cache: "no-store" })
-      .then(function (response) {
-        return response.ok ? response.json() : null;
-      })
-      .then(function (payload) {
-        if (!payload) return;
-        const previousSeeds = state.askSeedsAdded.length;
-        const merged = AskChats.applySeeds(state.askChats, payload, state.askSeedsAdded);
-        state.askChats = merged.chats;
-        state.askSeedsAdded = merged.seedsAdded;
-        if (!merged.changed && state.askSeedsAdded.length === previousSeeds) return;
-        persistAsk();
-        renderAsk();
-      })
-      .catch(function () {
-        askSeedsRequest = null;
-      });
-    return askSeedsRequest;
   }
 
   function foldAvatar(mode) {
@@ -1312,6 +1282,7 @@
   function renderAsk() {
     renderAskHistory();
     renderAskThread();
+    renderAskSuggestions();
     syncAskComposer();
   }
 
@@ -1796,22 +1767,40 @@
     }
   }
 
-  // SNAPSHOT: the saved questions as clickable buttons under the Ask composer; see README.
+  // SNAPSHOT: the saved questions as clickable buttons under the Ask composer.
+  // They show on a new/empty chat and stay available afterwards; each suggestion
+  // asks in its own chat.
   function renderAskSuggestions() {
     const host = $("ask-suggestions");
-    if (!host || host.childElementCount) return;
-    const questions = window.SNAPSHOT_QUESTIONS || [];
-    if (!questions.length) return;
-    host.hidden = false;
-    questions.forEach(function (question) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = question;
-      button.addEventListener("click", function () {
-        askQuestion(question);
+    if (!host) return;
+    if (!host.childElementCount) {
+      const questions = window.SNAPSHOT_QUESTIONS || [];
+      questions.forEach(function (question) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = question;
+        button.addEventListener("click", function () {
+          startSuggestionChat(question);
+        });
+        host.append(button);
       });
-      host.append(button);
-    });
+    }
+    host.hidden = !host.childElementCount;
+  }
+
+  function startSuggestionChat(question) {
+    const chat = activeAskChat();
+    if (chat && chat.turns.some(function (turn) { return turn.status === "loading"; })) return;
+    if (chat && chat.turns.length) {
+      state.askActiveChatId = null;
+      const draft = AskChats.emptyChat(state.asOf, AskChats.makeId("chat"), Date.now());
+      state.askChats.push(draft);
+      state.askActiveChatId = draft.id;
+      state.askRenamingId = null;
+      persistAsk();
+      renderAsk();
+    }
+    askQuestion(question);
   }
 
   async function askQuestion(raw) {
@@ -1986,6 +1975,22 @@
       brand.addEventListener("click", function (event) {
         event.preventDefault();
         setView("overview");
+      });
+    }
+
+    // SNAPSHOT: About dialog open/close (see the demo banner).
+    const aboutDialog = $("about-dialog");
+    const aboutOpen = $("about-open");
+    const aboutClose = $("about-close");
+    if (aboutDialog && aboutOpen) {
+      aboutOpen.addEventListener("click", function () {
+        if (typeof aboutDialog.showModal === "function") aboutDialog.showModal();
+        else aboutDialog.setAttribute("open", "");
+      });
+    }
+    if (aboutDialog && aboutClose) {
+      aboutClose.addEventListener("click", function () {
+        aboutDialog.close();
       });
     }
 

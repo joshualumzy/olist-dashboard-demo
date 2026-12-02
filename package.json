@@ -10,8 +10,5 @@
   },
   "devDependencies": {
     "playwright-core": "^1.49.0"
-  },
-  "dependencies": {
-    "driver.js": "^1.14.0"
   }
 }
