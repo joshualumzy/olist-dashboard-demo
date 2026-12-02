@@ -18,7 +18,29 @@ Captured from `http://127.0.0.1:8766` by `capture/capture.mjs`.
 | `GET /api/pins/80145251630b18939ac8a0dd2607ca33?as_of=2018-08-22&window=<choice>` | `pins/097a0e96b77d04fee5370b0925fe4fda*.json` |
 | `POST /api/pins` | `served from pins/index.json (deterministic ids)` |
 | `DELETE /api/pins/<id>` | `served from pins/index.json (always ok)` |
-| `/mlflow/* (6 registry links)` | `mlflow/*.html + *.png (screenshots)` |
+| `/mlflow/* (6 registry links)` | `../mlflow/index.html (clickable MLflow copy, see below)` |
 | `GET /api/models?date=2018-08-22` | `models-2018-08-22.json` |
 | `GET /api/models/monitor?date=2018-08-22` | `models/monitor-2018-08-22.json` |
 | `POST /api/ask (saved questions)` | `ask/answers.json` |
+
+## MLflow copy (`site/mlflow/`, captured by `npm run capture -- --mlflow-only`)
+
+MLflow 3.18's own UI, served from `site/mlflow/` with `snapshot-shim.js`
+answering its `fetch`/XHR calls from `site/snapshot/mlflow/`:
+
+| MLflow request | Saved file |
+|---|---|
+| `GET /ajax-api/2.0/mlflow/experiments/search` | `api/experiments.json` (+ exact responses) |
+| `POST /ajax-api/2.0/mlflow/runs/search` | `api/runs.json` (+ exact responses, incl. paging tokens) |
+| `POST /graphql` (runs table, run page queries) | `api/graphql/<QueryName>-<hash>.json` via `api/index.json` |
+| `GET /ajax-api/2.0/mlflow/metrics/get-history-bulk-interval` | `api/metrics/<run_id>.json` |
+| `GET /ajax-api/2.0/mlflow/artifacts/list` | `api/artifact-tree.json` |
+| `GET /ajax-api/2.0/mlflow-artifacts/artifacts/...` | `api/artifacts/...` (real artifact files) |
+| `GET /ajax-api/2.0/mlflow/registered-models/search`, `/registered-models/get`, `/model-versions/get`, `/model-versions/search` | `api/registered-models.json`, `api/model-versions.json` |
+| `POST /ajax-api/2.0/mlflow/logged-models/search`, `GET /logged-models/<id>` | `api/logged-models.json` |
+| `GET /model-versions/get-artifact` | `api/artifacts/models/...` |
+| server info, user, assistant, gateway, telemetry, other one-offs | `api/exact/<hash>.json` via `api/index.json` |
+
+Typing new searches/filters and any write action are not supported: the copy
+shows a "read-only snapshot" notice, and a request with no saved answer shows a
+notice and logs with `console.error`.

@@ -1,0 +1,129 @@
+{
+  "registered_models": [
+    {
+      "name": "checkout_eta",
+      "creation_timestamp": 1793560475840,
+      "last_updated_timestamp": 1793560475887,
+      "latest_versions": [
+        {
+          "name": "checkout_eta",
+          "version": "1",
+          "creation_timestamp": 1793560475887,
+          "last_updated_timestamp": 1793560475887,
+          "current_stage": "None",
+          "description": "",
+          "source": "models:/m-5e65d6f2225545bfb49e43aa83fd4e67",
+          "run_id": "788a2022afa6403eac54101217330489",
+          "status": "READY",
+          "tags": [
+            {
+              "key": "source",
+              "value": "phase2_selection"
+            },
+            {
+              "key": "candidate",
+              "value": "ridge_1000"
+            },
+            {
+              "key": "train_cutoff",
+              "value": "2018-05-26"
+            }
+          ],
+          "run_link": ""
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "champion",
+          "version": "1"
+        }
+      ]
+    },
+    {
+      "name": "handover_eta",
+      "creation_timestamp": 1793560833482,
+      "last_updated_timestamp": 1793560833531,
+      "latest_versions": [
+        {
+          "name": "handover_eta",
+          "version": "1",
+          "creation_timestamp": 1793560833531,
+          "last_updated_timestamp": 1793560833531,
+          "current_stage": "None",
+          "description": "",
+          "source": "models:/m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+          "run_id": "55eca5c41a354af29dd0430401325412",
+          "status": "READY",
+          "tags": [
+            {
+              "key": "source",
+              "value": "phase2_selection"
+            },
+            {
+              "key": "candidate",
+              "value": "ridge_1000"
+            },
+            {
+              "key": "train_cutoff",
+              "value": "2018-05-26"
+            }
+          ],
+          "run_link": ""
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "champion",
+          "version": "1"
+        }
+      ]
+    },
+    {
+      "name": "late_risk",
+      "creation_timestamp": 1793562871254,
+      "last_updated_timestamp": 1793562935193,
+      "latest_versions": [
+        {
+          "name": "late_risk",
+          "version": "7",
+          "creation_timestamp": 1793562935193,
+          "last_updated_timestamp": 1793562935193,
+          "current_stage": "None",
+          "description": "",
+          "source": "models:/m-6a909e9e82194d709bbc0b705a45b2c5",
+          "run_id": "782eaeae5f3949ff8d7320edf6c31fce",
+          "status": "READY",
+          "tags": [
+            {
+              "key": "source",
+              "value": "monthly_refit"
+            },
+            {
+              "key": "candidate",
+              "value": "logistic_c0.01"
+            },
+            {
+              "key": "train_cutoff",
+              "value": "2018-10-01"
+            },
+            {
+              "key": "refit_date",
+              "value": "2018-10-01"
+            },
+            {
+              "key": "fit_rows",
+              "value": "96269"
+            }
+          ],
+          "run_link": ""
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "champion",
+          "version": "1"
+        }
+      ]
+    }
+  ]
+}

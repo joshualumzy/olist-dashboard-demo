@@ -1,0 +1,31 @@
+{
+  "data": {
+    "mlflowGetExperiment": {
+      "__typename": "MlflowGetExperimentResponse",
+      "apiError": null,
+      "experiment": {
+        "__typename": "MlflowExperiment",
+        "artifactLocation": "mlflow-artifacts:/1",
+        "creationTime": "1793560317977",
+        "effectiveTraceArchivalRetention": "",
+        "experimentId": "1",
+        "lastUpdateTime": "1793560317977",
+        "lifecycleStage": "active",
+        "name": "checkout_eta",
+        "tags": [
+          {
+            "__typename": "MlflowExperimentTag",
+            "key": "mlflow.experimentKind",
+            "value": "custom_model_development"
+          },
+          {
+            "__typename": "MlflowExperimentTag",
+            "key": "mlflow.sharedViewState.ladder",
+            "value": "{\"orderByAsc\":true,\"orderByKey\":\"metrics.`validation_mean_mae`\",\"searchFilter\":\"tags.run_kind = 'candidate'\",\"selectedColumns\":[\"metrics.`validation_mean_mae`\",\"metrics.`test_mae`\",\"metrics.`gap_to_best`\",\"metrics.`se_of_gap`\",\"metrics.`within_one_se`\"]}"
+          }
+        ]
+      }
+    }
+  },
+  "errors": null
+}

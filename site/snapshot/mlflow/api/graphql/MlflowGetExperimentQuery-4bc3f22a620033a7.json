@@ -1,0 +1,31 @@
+{
+  "data": {
+    "mlflowGetExperiment": {
+      "__typename": "MlflowGetExperimentResponse",
+      "apiError": null,
+      "experiment": {
+        "__typename": "MlflowExperiment",
+        "artifactLocation": "mlflow-artifacts:/3",
+        "creationTime": "1793560984448",
+        "effectiveTraceArchivalRetention": "",
+        "experimentId": "3",
+        "lastUpdateTime": "1793560984448",
+        "lifecycleStage": "active",
+        "name": "late_risk",
+        "tags": [
+          {
+            "__typename": "MlflowExperimentTag",
+            "key": "mlflow.experimentKind",
+            "value": "custom_model_development"
+          },
+          {
+            "__typename": "MlflowExperimentTag",
+            "key": "mlflow.sharedViewState.ladder",
+            "value": "{\"orderByAsc\":false,\"orderByKey\":\"metrics.`validation_mean_pr_auc`\",\"searchFilter\":\"tags.run_kind = 'candidate'\",\"selectedColumns\":[\"metrics.`validation_mean_pr_auc`\",\"metrics.`test_pr_auc`\",\"metrics.`gap_to_best`\",\"metrics.`se_of_gap`\",\"metrics.`within_one_se`\"]}"
+          }
+        ]
+      }
+    }
+  },
+  "errors": null
+}

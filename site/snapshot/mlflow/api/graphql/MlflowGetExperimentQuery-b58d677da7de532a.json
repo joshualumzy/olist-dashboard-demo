@@ -1,0 +1,20 @@
+{
+  "data": {
+    "mlflowGetExperiment": {
+      "__typename": "MlflowGetExperimentResponse",
+      "apiError": null,
+      "experiment": {
+        "__typename": "MlflowExperiment",
+        "artifactLocation": "mlflow-artifacts:/0",
+        "creationTime": "1793560206854",
+        "effectiveTraceArchivalRetention": "",
+        "experimentId": "0",
+        "lastUpdateTime": "1793560206854",
+        "lifecycleStage": "active",
+        "name": "Default",
+        "tags": []
+      }
+    }
+  },
+  "errors": null
+}

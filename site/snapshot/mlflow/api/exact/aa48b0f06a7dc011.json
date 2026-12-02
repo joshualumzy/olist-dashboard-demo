@@ -1,0 +1,4 @@
+{
+  "error_code": "NOT_IMPLEMENTED",
+  "message": "Presigned download is not supported for the current artifact repository"
+}

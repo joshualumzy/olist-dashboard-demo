@@ -1,0 +1,31 @@
+{
+  "model_version": {
+    "name": "checkout_eta",
+    "version": "1",
+    "creation_timestamp": 1793560475887,
+    "last_updated_timestamp": 1793560475887,
+    "current_stage": "None",
+    "description": "",
+    "source": "models:/m-5e65d6f2225545bfb49e43aa83fd4e67",
+    "run_id": "788a2022afa6403eac54101217330489",
+    "status": "READY",
+    "tags": [
+      {
+        "key": "source",
+        "value": "phase2_selection"
+      },
+      {
+        "key": "candidate",
+        "value": "ridge_1000"
+      },
+      {
+        "key": "train_cutoff",
+        "value": "2018-05-26"
+      }
+    ],
+    "run_link": "",
+    "aliases": [
+      "champion"
+    ]
+  }
+}

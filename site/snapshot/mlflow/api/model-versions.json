@@ -1,0 +1,286 @@
+{
+  "model_versions": [
+    {
+      "name": "late_risk",
+      "version": "7",
+      "creation_timestamp": 1793562935193,
+      "last_updated_timestamp": 1793562935193,
+      "current_stage": "None",
+      "description": "",
+      "source": "models:/m-6a909e9e82194d709bbc0b705a45b2c5",
+      "run_id": "782eaeae5f3949ff8d7320edf6c31fce",
+      "status": "READY",
+      "tags": [
+        {
+          "key": "source",
+          "value": "monthly_refit"
+        },
+        {
+          "key": "candidate",
+          "value": "logistic_c0.01"
+        },
+        {
+          "key": "train_cutoff",
+          "value": "2018-10-01"
+        },
+        {
+          "key": "refit_date",
+          "value": "2018-10-01"
+        },
+        {
+          "key": "fit_rows",
+          "value": "96269"
+        }
+      ],
+      "run_link": ""
+    },
+    {
+      "name": "late_risk",
+      "version": "6",
+      "creation_timestamp": 1793562925508,
+      "last_updated_timestamp": 1793562925508,
+      "current_stage": "None",
+      "description": "",
+      "source": "models:/m-a610d1ad76b24475b62993fcc22d8662",
+      "run_id": "4623e96a4ff14a6798ebe6d21be668c1",
+      "status": "READY",
+      "tags": [
+        {
+          "key": "source",
+          "value": "monthly_refit"
+        },
+        {
+          "key": "candidate",
+          "value": "logistic_c0.01"
+        },
+        {
+          "key": "train_cutoff",
+          "value": "2018-09-01"
+        },
+        {
+          "key": "refit_date",
+          "value": "2018-09-01"
+        },
+        {
+          "key": "fit_rows",
+          "value": "96213"
+        }
+      ],
+      "run_link": ""
+    },
+    {
+      "name": "late_risk",
+      "version": "5",
+      "creation_timestamp": 1793562916809,
+      "last_updated_timestamp": 1793562916809,
+      "current_stage": "None",
+      "description": "",
+      "source": "models:/m-78b52aa73d28468ba60979e93ef91d82",
+      "run_id": "d727c6cb81b34d45ad71176a4738c66e",
+      "status": "READY",
+      "tags": [
+        {
+          "key": "source",
+          "value": "monthly_refit"
+        },
+        {
+          "key": "candidate",
+          "value": "logistic_c0.01"
+        },
+        {
+          "key": "train_cutoff",
+          "value": "2018-08-01"
+        },
+        {
+          "key": "refit_date",
+          "value": "2018-08-01"
+        },
+        {
+          "key": "fit_rows",
+          "value": "87954"
+        }
+      ],
+      "run_link": ""
+    },
+    {
+      "name": "late_risk",
+      "version": "4",
+      "creation_timestamp": 1793562907474,
+      "last_updated_timestamp": 1793562907474,
+      "current_stage": "None",
+      "description": "",
+      "source": "models:/m-ec329343b41b4f6db65e3d662781b6a9",
+      "run_id": "93223a1dc255414f937ad05a101800f8",
+      "status": "READY",
+      "tags": [
+        {
+          "key": "source",
+          "value": "monthly_refit"
+        },
+        {
+          "key": "candidate",
+          "value": "logistic_c0.01"
+        },
+        {
+          "key": "train_cutoff",
+          "value": "2018-07-01"
+        },
+        {
+          "key": "refit_date",
+          "value": "2018-07-01"
+        },
+        {
+          "key": "fit_rows",
+          "value": "82154"
+        }
+      ],
+      "run_link": ""
+    },
+    {
+      "name": "late_risk",
+      "version": "3",
+      "creation_timestamp": 1793562897186,
+      "last_updated_timestamp": 1793562897186,
+      "current_stage": "None",
+      "description": "",
+      "source": "models:/m-af371ca592b246a09e23e3d3c7ed825e",
+      "run_id": "d84f45effb9e4c62a6d552822ed8d75a",
+      "status": "READY",
+      "tags": [
+        {
+          "key": "source",
+          "value": "monthly_refit"
+        },
+        {
+          "key": "candidate",
+          "value": "logistic_c0.01"
+        },
+        {
+          "key": "train_cutoff",
+          "value": "2018-06-01"
+        },
+        {
+          "key": "refit_date",
+          "value": "2018-06-01"
+        },
+        {
+          "key": "fit_rows",
+          "value": "75368"
+        }
+      ],
+      "run_link": ""
+    },
+    {
+      "name": "late_risk",
+      "version": "2",
+      "creation_timestamp": 1793562883532,
+      "last_updated_timestamp": 1793562883532,
+      "current_stage": "None",
+      "description": "",
+      "source": "models:/m-cfe1cf1fc92c465a9532715855d9c6eb",
+      "run_id": "60ff490a1d5b49848423be2554a72610",
+      "status": "READY",
+      "tags": [
+        {
+          "key": "source",
+          "value": "monthly_refit"
+        },
+        {
+          "key": "candidate",
+          "value": "logistic_c0.01"
+        },
+        {
+          "key": "train_cutoff",
+          "value": "2018-05-01"
+        },
+        {
+          "key": "refit_date",
+          "value": "2018-05-01"
+        },
+        {
+          "key": "fit_rows",
+          "value": "68284"
+        }
+      ],
+      "run_link": ""
+    },
+    {
+      "name": "late_risk",
+      "version": "1",
+      "creation_timestamp": 1793562871278,
+      "last_updated_timestamp": 1793562871278,
+      "current_stage": "None",
+      "description": "",
+      "source": "models:/m-25e6868577464879911602f4b80fc6f5",
+      "run_id": "e410562a057447fd8559377c508a676d",
+      "status": "READY",
+      "tags": [
+        {
+          "key": "source",
+          "value": "phase2_selection"
+        },
+        {
+          "key": "candidate",
+          "value": "logistic_c0.01"
+        },
+        {
+          "key": "train_cutoff",
+          "value": "2018-05-26"
+        }
+      ],
+      "run_link": ""
+    },
+    {
+      "name": "handover_eta",
+      "version": "1",
+      "creation_timestamp": 1793560833531,
+      "last_updated_timestamp": 1793560833531,
+      "current_stage": "None",
+      "description": "",
+      "source": "models:/m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+      "run_id": "55eca5c41a354af29dd0430401325412",
+      "status": "READY",
+      "tags": [
+        {
+          "key": "source",
+          "value": "phase2_selection"
+        },
+        {
+          "key": "candidate",
+          "value": "ridge_1000"
+        },
+        {
+          "key": "train_cutoff",
+          "value": "2018-05-26"
+        }
+      ],
+      "run_link": ""
+    },
+    {
+      "name": "checkout_eta",
+      "version": "1",
+      "creation_timestamp": 1793560475887,
+      "last_updated_timestamp": 1793560475887,
+      "current_stage": "None",
+      "description": "",
+      "source": "models:/m-5e65d6f2225545bfb49e43aa83fd4e67",
+      "run_id": "788a2022afa6403eac54101217330489",
+      "status": "READY",
+      "tags": [
+        {
+          "key": "source",
+          "value": "phase2_selection"
+        },
+        {
+          "key": "candidate",
+          "value": "ridge_1000"
+        },
+        {
+          "key": "train_cutoff",
+          "value": "2018-05-26"
+        }
+      ],
+      "run_link": ""
+    }
+  ]
+}

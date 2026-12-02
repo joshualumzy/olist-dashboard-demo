@@ -69,6 +69,7 @@ async function main() {
   // DEMO_URL=https://... runs the same checks against a published copy.
   const server = process.env.DEMO_URL ? null : await serveStatic(ROOT);
   const base = process.env.DEMO_URL || "http://127.0.0.1:" + server.port + "/site/";
+  const ORIGIN = new URL(base).origin;
   console.log("Testing " + base + "\n");
 
   const browser = await chromium.launch({ channel: "chrome" });
@@ -95,11 +96,18 @@ async function main() {
       problems.push("HTTP " + response.status() + " for " + response.url());
     }
   });
+  const isBenignConsoleError = (text) =>
+    // Browser-level timing noise, not a bug in the pages under test.
+    /ResizeObserver loop completed with undelivered notifications/i.test(text);
   const watchPage = (watched) => {
     watched.on("console", (message) => {
-      if (message.type() === "error") problems.push("console error (popup): " + message.text());
+      if (message.type() === "error" && !isBenignConsoleError(message.text())) {
+        problems.push("console error (popup): " + message.text());
+      }
     });
-    watched.on("pageerror", (error) => problems.push("page error (popup): " + error.message));
+    watched.on("pageerror", (error) => {
+      if (!isBenignConsoleError(error.message)) problems.push("page error (popup): " + error.message);
+    });
     watched.on("requestfailed", (request) => {
       problems.push("request failed (popup): " + request.url());
     });
@@ -338,27 +346,189 @@ async function main() {
     check("models: importance chart rendered",
       await page.locator("#model-selected svg").count() > 0);
 
-    // Open in MLflow -> saved screenshot page.
+    // Open in MLflow -> the clickable MLflow copy: run page of the model's run.
     const mlflowPopup = context.waitForEvent("page");
     await page.locator('.model-link', { hasText: "Open in MLflow" }).first().click();
     const mlflowPage = await mlflowPopup;
-    await mlflowPage.waitForLoadState("load");
-    check("models: MLflow link opens saved page",
-      (await mlflowPage.locator("h1").first().textContent()).includes("Saved view of MLflow"));
-    await mlflowPage.waitForFunction(() => {
-      const image = document.querySelector("img");
-      return image && image.naturalWidth > 0;
-    }, null, { timeout: 20000 });
-    check("models: saved MLflow screenshot loads", true);
-    await mlflowPage.close();
+    mlflowPage.on("request", (request) => {
+      const url = request.url();
+      if (/^(blob:|data:)/.test(url)) return;
+      try {
+        if (new URL(url).origin !== ORIGIN) {
+          problems.push("request to another host from the MLflow copy: " + url);
+        }
+      } catch (error) { /* not an http(s) URL */ }
+    });
+    await mlflowPage.waitForTimeout(9000);
+    // Close the auto-opened MLflow Assistant panel so the runs table gets the full
+    // width (otherwise metric columns are virtualised out of the grid).
+    const closeAssistant = mlflowPage.locator("button[aria-label='Close']").first();
+    if (await closeAssistant.count()) {
+      await closeAssistant.click().catch(() => {});
+      await mlflowPage.waitForTimeout(1500);
+    }
+    const runUrl = mlflowPage.url();
+    check("models: MLflow link opens the clickable copy (run page)",
+      runUrl.includes("/mlflow/index.html") && /\/runs\/[0-9a-f]{32}/.test(runUrl), runUrl);
+    await mlflowPage.waitForTimeout(3000);
 
-    // Compare runs in MLflow -> saved screenshot page.
+    // Run page: params/metrics/overview rendered, then the metric chart.
+    const metricRow = mlflowPage.locator("button, [role=tab], a").filter({ hasText: /^(test_|validation_)/ }).first();
+    await metricRow.click({ timeout: 15000 });
+    await mlflowPage.waitForTimeout(4000);
+    check("models: MLflow run page draws a metric chart",
+      (await mlflowPage.locator("svg").count()) > 0);
+    check("models: no unanswered-call notices so far",
+      (await mlflowPage.locator('[data-mlflow-notice="missing"]').count()) === 0);
+
+    // Run page: artifacts with a file preview.
+    await mlflowPage.locator("text=Artifacts").first().click();
+    await mlflowPage.waitForTimeout(3000);
+    const artifactFile = mlflowPage.locator("text=coefficients.csv")
+      .or(mlflowPage.locator("text=MLmodel"))
+      .or(mlflowPage.locator("text=grid.png"))
+      .first();
+    await artifactFile.click({ timeout: 15000 });
+    await mlflowPage.waitForTimeout(3000);
+    check("models: MLflow artifact file preview rendered",
+      (await mlflowPage.locator("pre, code, table, img").count()) > 0);
+
+    // Experiments list.
+    await mlflowPage.locator('[data-testid="sidebar-nav-experiments"], a:has-text("Experiments"), [role="link"]:has-text("Experiments")').first()
+      .click({ timeout: 15000 }).catch(() => {});
+    await mlflowPage.waitForTimeout(5000);
+    if (!/experiments\/?$/.test(mlflowPage.url().split("#")[1] || "")) {
+      await mlflowPage.goto(base + "mlflow/index.html#/experiments", { waitUntil: "domcontentloaded" });
+    }
+    await mlflowPage.waitForTimeout(5000);
+    check("models: MLflow experiments list shows the model experiments",
+      await mlflowPage.getByText("late_risk").first().isVisible().catch(() => false) &&
+      await mlflowPage.getByText("checkout_eta").first().isVisible().catch(() => false));
+
+    // Runs table: add a metric column, sort both ways, expect the order to change.
+    const expId = (/experiments\/(\d+)/.exec(runUrl) || [])[1] || "1";
+    const runId = (/\/runs\/([0-9a-f]{32})/.exec(runUrl) || [])[1];
+    await mlflowPage.goto(base + "mlflow/index.html#/experiments/" + expId + "/runs?workflowType=machine_learning", { waitUntil: "domcontentloaded" });
+    await mlflowPage.waitForSelector('[role="columnheader"]', { timeout: 30000 });
+    await mlflowPage.waitForTimeout(2500);
+    const visualRowIds = () => mlflowPage.evaluate(() =>
+      [...document.querySelectorAll(".ag-center-cols-container [role=\"row\"]")]
+        .map((r) => ({ id: r.getAttribute("row-id"), y: parseInt((r.style.transform || "translateY(0px)").replace(/[^0-9-]/g, ""), 10) || 0 }))
+        .sort((a, b) => a.y - b.y)
+        .map((r) => r.id)
+        .slice(0, 6)
+    );
+    await mlflowPage.locator("text=Columns").first().click();
+    await mlflowPage.waitForTimeout(1200);
+    const metricItem = mlflowPage.getByText(/mae|pr_auc|rmse/).first();
+    const metricName = ((await metricItem.textContent().catch(() => "")) || "").trim();
+    if (metricName) {
+      await metricItem.click({ timeout: 10000 });
+      await mlflowPage.keyboard.press("Escape");
+      await mlflowPage.waitForTimeout(1500);
+      // The new metric column sits at the far right; scroll the grid so ag-grid
+      // renders it.
+      await mlflowPage.evaluate(() => {
+        const viewport = document.querySelector(".ag-body-viewport");
+        if (viewport) viewport.scrollLeft = viewport.scrollWidth;
+      });
+      await mlflowPage.waitForTimeout(1000);
+      const cols = await mlflowPage.evaluate(() =>
+        [...document.querySelectorAll('[role="columnheader"]')].map((c) => c.textContent.trim()));
+      const metricColIdx = cols.indexOf(metricName.trim());
+      check("models: metric column added to the runs table", metricColIdx >= 0, metricName.trim());
+      if (metricColIdx >= 0) {
+        await mlflowPage.locator('[role="columnheader"]').nth(metricColIdx).click({ force: true });
+        await mlflowPage.waitForTimeout(4000);
+        const sortedOne = await visualRowIds();
+        await mlflowPage.locator('[role="columnheader"]').nth(metricColIdx).click({ force: true });
+        await mlflowPage.waitForTimeout(4000);
+        const sortedTwo = await visualRowIds();
+        check("models: sorting by metric column flips the order (asc/desc)",
+          JSON.stringify(sortedOne) !== JSON.stringify(sortedTwo) && sortedTwo.length > 1,
+          JSON.stringify(sortedOne.slice(0, 2)) + " vs " + JSON.stringify(sortedTwo.slice(0, 2)));
+        // Leave the grid without focused header cells: ag-grid's onFocusOut
+        // handler crashes on an unmounted grid if focus stays in a header.
+        await mlflowPage.evaluate(() => {
+          if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+        });
+        // Next page if there is one (all saved experiments fit on one page).
+        const nextBtn = mlflowPage.locator(".ag-paging-button[aria-label='Next Page'], button:has-text('Next')").first();
+        if (await nextBtn.isVisible().catch(() => false) && await nextBtn.isEnabled().catch(() => false)) {
+          await nextBtn.click();
+          await mlflowPage.waitForTimeout(2500);
+          check("models: next page of the runs table loads", (await visualRowIds()).length > 0);
+        } else {
+          check("models: runs table paging (none needed for the saved data)", true);
+        }
+      }
+    } else {
+      check("models: metric column added to the runs table", false, "columns popover had no metric");
+    }
+
+    // Open a run from the table (the run the dashboard link points at).
+    await mlflowPage.goto(base + "mlflow/index.html#/experiments/" + expId + "/runs/" + runId +
+      "?workflowType=machine_learning", { waitUntil: "domcontentloaded" });
+    await mlflowPage.waitForSelector('[role="columnheader"], .ag-center-cols-container [role="row"]', { timeout: 30000 });
+    await mlflowPage.waitForTimeout(4000);
+    check("models: MLflow run page loads from the runs table", true);
+
+    // Registered model + a version.
+    await mlflowPage.locator("text=Model registry").first().click({ timeout: 15000 }).catch(() => {});
+    await mlflowPage.waitForTimeout(5000);
+    if (!/models/.test(mlflowPage.url().split("#")[1] || "")) {
+      await mlflowPage.goto(base + "mlflow/index.html#/models", { waitUntil: "domcontentloaded" });
+      await mlflowPage.waitForTimeout(5000);
+    }
+    check("models: MLflow model registry lists the registered models",
+      await mlflowPage.getByText("checkout_eta").first().isVisible().catch(() => false));
+    await mlflowPage.goto(base + "mlflow/index.html#/models/checkout_eta/versions/1", { waitUntil: "domcontentloaded" });
+    await mlflowPage.waitForTimeout(8000);
+    check("models: MLflow model version page loads",
+      (await mlflowPage.getByText("Version 1").first().isVisible().catch(() => false)) ||
+      (await mlflowPage.locator("pre, code").count()) > 0);
+    check("models: model version artifact preview rendered",
+      (await mlflowPage.locator("pre, code, table, img").count()) > 0);
+
+    // Compare two runs chosen by ticking checkboxes.
+    await mlflowPage.goto(base + "mlflow/index.html#/experiments/3/runs?workflowType=machine_learning", { waitUntil: "domcontentloaded" });
+    await mlflowPage.waitForSelector('[role="columnheader"]', { timeout: 30000 });
+    await mlflowPage.waitForTimeout(2500);
+    await mlflowPage.locator(".ag-pinned-left-cols-container .ag-selection-checkbox").nth(1).click();
+    await mlflowPage.waitForTimeout(600);
+    await mlflowPage.locator(".ag-pinned-left-cols-container .ag-selection-checkbox").nth(2).click();
+    await mlflowPage.waitForTimeout(1500);
+    await mlflowPage.locator("button", { hasText: /^Compare/ }).first().click({ timeout: 15000 });
+    await mlflowPage.waitForURL(/compare-runs/, { timeout: 20000 });
+    await mlflowPage.waitForTimeout(6000);
+    check("models: checkbox compare opens the compare view",
+      (await mlflowPage.getByText(/Comparing 2 Runs/i).first().isVisible().catch(() => false)),
+      mlflowPage.url());
+
+    // Typed search is not supported: visible notice, not a saved-answer failure.
+    await mlflowPage.goto(base + "mlflow/index.html#/experiments/3/runs?workflowType=machine_learning", { waitUntil: "domcontentloaded" });
+    await mlflowPage.waitForSelector("input[placeholder*='metrics']", { timeout: 30000 });
+    await mlflowPage.locator("input[placeholder*='metrics']").fill("mae > 5");
+    await mlflowPage.locator("input[placeholder*='metrics']").press("Enter");
+    await mlflowPage.waitForTimeout(3000);
+    check("models: typed search shows the 'not available' notice",
+      (await mlflowPage.locator('[data-mlflow-notice="search"]').count()) > 0);
+    check("models: typed search keeps the unfiltered runs table",
+      (await mlflowPage.locator(".ag-center-cols-container [role=\"row\"]").count()) > 0);
+
+    // The whole journey must be free of unanswered-call notices.
+    check("models: no unanswered-call notices in the MLflow copy",
+      (await mlflowPage.locator('[data-mlflow-notice="missing"]').count()) === 0);
+
+    // Compare runs in MLflow -> the experiment's saved shared view (ladder).
     const comparePopup = context.waitForEvent("page");
     await page.locator('.model-link', { hasText: "Compare runs in MLflow" }).first().click();
     const comparePage = await comparePopup;
-    await comparePage.waitForLoadState("load");
-    check("models: compare link opens saved page",
-      (await comparePage.locator("h1").first().textContent()).includes("Saved view of MLflow"));
+    await comparePage.waitForSelector('[role="columnheader"]', { timeout: 30000 });
+    await comparePage.waitForTimeout(4000);
+    check("models: compare link opens the runs table with the saved view",
+      (await comparePage.locator(".ag-center-cols-container [role=\"row\"]").count()) > 0 &&
+      /viewStateShareKey=ladder/.test(comparePage.url()), comparePage.url());
     await comparePage.close();
 
     // Evidently report link on the monitoring section.

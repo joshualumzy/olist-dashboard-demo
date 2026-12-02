@@ -1,0 +1,2353 @@
+{
+  "models": [
+    {
+      "info": {
+        "model_id": "m-6a909e9e82194d709bbc0b705a45b2c5",
+        "experiment_id": "3",
+        "name": "model",
+        "creation_timestamp_ms": 1793562925972,
+        "last_updated_timestamp_ms": 1793562935145,
+        "artifact_uri": "mlflow-artifacts:/3/models/m-6a909e9e82194d709bbc0b705a45b2c5/artifacts",
+        "status": "LOGGED_MODEL_READY",
+        "model_type": "",
+        "source_run_id": "782eaeae5f3949ff8d7320edf6c31fce",
+        "tags": [
+          {
+            "key": "mlflow.modelVersions",
+            "value": "[{\"name\": \"late_risk\", \"version\": 7}, {\"name\": \"late_risk\", \"version\": \"7\"}]"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          }
+        ]
+      },
+      "data": {
+        "params": [
+          {
+            "key": "C",
+            "value": "0.01"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "class_weight",
+            "value": "None"
+          },
+          {
+            "key": "family",
+            "value": "linear"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "max_iter",
+            "value": "3000"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          },
+          {
+            "key": "solver",
+            "value": "lbfgs"
+          }
+        ],
+        "metrics": [
+          {
+            "key": "fit_rows",
+            "value": 96269,
+            "timestamp": 1793562925880,
+            "step": 0,
+            "model_id": "m-6a909e9e82194d709bbc0b705a45b2c5",
+            "run_id": "782eaeae5f3949ff8d7320edf6c31fce"
+          }
+        ]
+      }
+    },
+    {
+      "info": {
+        "model_id": "m-a610d1ad76b24475b62993fcc22d8662",
+        "experiment_id": "3",
+        "name": "model",
+        "creation_timestamp_ms": 1793562917476,
+        "last_updated_timestamp_ms": 1793562925464,
+        "artifact_uri": "mlflow-artifacts:/3/models/m-a610d1ad76b24475b62993fcc22d8662/artifacts",
+        "status": "LOGGED_MODEL_READY",
+        "model_type": "",
+        "source_run_id": "4623e96a4ff14a6798ebe6d21be668c1",
+        "tags": [
+          {
+            "key": "mlflow.modelVersions",
+            "value": "[{\"name\": \"late_risk\", \"version\": 6}, {\"name\": \"late_risk\", \"version\": \"6\"}]"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          }
+        ]
+      },
+      "data": {
+        "params": [
+          {
+            "key": "C",
+            "value": "0.01"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "class_weight",
+            "value": "None"
+          },
+          {
+            "key": "family",
+            "value": "linear"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "max_iter",
+            "value": "3000"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          },
+          {
+            "key": "solver",
+            "value": "lbfgs"
+          }
+        ],
+        "metrics": [
+          {
+            "key": "fit_rows",
+            "value": 96213,
+            "timestamp": 1793562917422,
+            "step": 0,
+            "model_id": "m-a610d1ad76b24475b62993fcc22d8662",
+            "run_id": "4623e96a4ff14a6798ebe6d21be668c1"
+          }
+        ]
+      }
+    },
+    {
+      "info": {
+        "model_id": "m-78b52aa73d28468ba60979e93ef91d82",
+        "experiment_id": "3",
+        "name": "model",
+        "creation_timestamp_ms": 1793562908061,
+        "last_updated_timestamp_ms": 1793562916776,
+        "artifact_uri": "mlflow-artifacts:/3/models/m-78b52aa73d28468ba60979e93ef91d82/artifacts",
+        "status": "LOGGED_MODEL_READY",
+        "model_type": "",
+        "source_run_id": "d727c6cb81b34d45ad71176a4738c66e",
+        "tags": [
+          {
+            "key": "mlflow.modelVersions",
+            "value": "[{\"name\": \"late_risk\", \"version\": 5}, {\"name\": \"late_risk\", \"version\": \"5\"}]"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          }
+        ]
+      },
+      "data": {
+        "params": [
+          {
+            "key": "C",
+            "value": "0.01"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "class_weight",
+            "value": "None"
+          },
+          {
+            "key": "family",
+            "value": "linear"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "max_iter",
+            "value": "3000"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          },
+          {
+            "key": "solver",
+            "value": "lbfgs"
+          }
+        ],
+        "metrics": [
+          {
+            "key": "fit_rows",
+            "value": 87954,
+            "timestamp": 1793562908008,
+            "step": 0,
+            "model_id": "m-78b52aa73d28468ba60979e93ef91d82",
+            "run_id": "d727c6cb81b34d45ad71176a4738c66e"
+          }
+        ]
+      }
+    },
+    {
+      "info": {
+        "model_id": "m-ec329343b41b4f6db65e3d662781b6a9",
+        "experiment_id": "3",
+        "name": "model",
+        "creation_timestamp_ms": 1793562898591,
+        "last_updated_timestamp_ms": 1793562907442,
+        "artifact_uri": "mlflow-artifacts:/3/models/m-ec329343b41b4f6db65e3d662781b6a9/artifacts",
+        "status": "LOGGED_MODEL_READY",
+        "model_type": "",
+        "source_run_id": "93223a1dc255414f937ad05a101800f8",
+        "tags": [
+          {
+            "key": "mlflow.modelVersions",
+            "value": "[{\"name\": \"late_risk\", \"version\": 4}, {\"name\": \"late_risk\", \"version\": \"4\"}]"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          }
+        ]
+      },
+      "data": {
+        "params": [
+          {
+            "key": "C",
+            "value": "0.01"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "class_weight",
+            "value": "None"
+          },
+          {
+            "key": "family",
+            "value": "linear"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "max_iter",
+            "value": "3000"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          },
+          {
+            "key": "solver",
+            "value": "lbfgs"
+          }
+        ],
+        "metrics": [
+          {
+            "key": "fit_rows",
+            "value": 82154,
+            "timestamp": 1793562898515,
+            "step": 0,
+            "model_id": "m-ec329343b41b4f6db65e3d662781b6a9",
+            "run_id": "93223a1dc255414f937ad05a101800f8"
+          }
+        ]
+      }
+    },
+    {
+      "info": {
+        "model_id": "m-af371ca592b246a09e23e3d3c7ed825e",
+        "experiment_id": "3",
+        "name": "model",
+        "creation_timestamp_ms": 1793562884670,
+        "last_updated_timestamp_ms": 1793562897132,
+        "artifact_uri": "mlflow-artifacts:/3/models/m-af371ca592b246a09e23e3d3c7ed825e/artifacts",
+        "status": "LOGGED_MODEL_READY",
+        "model_type": "",
+        "source_run_id": "d84f45effb9e4c62a6d552822ed8d75a",
+        "tags": [
+          {
+            "key": "mlflow.modelVersions",
+            "value": "[{\"name\": \"late_risk\", \"version\": 3}, {\"name\": \"late_risk\", \"version\": \"3\"}]"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          }
+        ]
+      },
+      "data": {
+        "params": [
+          {
+            "key": "C",
+            "value": "0.01"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "class_weight",
+            "value": "None"
+          },
+          {
+            "key": "family",
+            "value": "linear"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "max_iter",
+            "value": "3000"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          },
+          {
+            "key": "solver",
+            "value": "lbfgs"
+          }
+        ],
+        "metrics": [
+          {
+            "key": "fit_rows",
+            "value": 75368,
+            "timestamp": 1793562884616,
+            "step": 0,
+            "model_id": "m-af371ca592b246a09e23e3d3c7ed825e",
+            "run_id": "d84f45effb9e4c62a6d552822ed8d75a"
+          }
+        ]
+      }
+    },
+    {
+      "info": {
+        "model_id": "m-cfe1cf1fc92c465a9532715855d9c6eb",
+        "experiment_id": "3",
+        "name": "model",
+        "creation_timestamp_ms": 1793562872539,
+        "last_updated_timestamp_ms": 1793562883437,
+        "artifact_uri": "mlflow-artifacts:/3/models/m-cfe1cf1fc92c465a9532715855d9c6eb/artifacts",
+        "status": "LOGGED_MODEL_READY",
+        "model_type": "",
+        "source_run_id": "60ff490a1d5b49848423be2554a72610",
+        "tags": [
+          {
+            "key": "mlflow.modelVersions",
+            "value": "[{\"name\": \"late_risk\", \"version\": 2}, {\"name\": \"late_risk\", \"version\": \"2\"}]"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          }
+        ]
+      },
+      "data": {
+        "params": [
+          {
+            "key": "C",
+            "value": "0.01"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "class_weight",
+            "value": "None"
+          },
+          {
+            "key": "family",
+            "value": "linear"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "max_iter",
+            "value": "3000"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          },
+          {
+            "key": "solver",
+            "value": "lbfgs"
+          }
+        ],
+        "metrics": [
+          {
+            "key": "fit_rows",
+            "value": 68284,
+            "timestamp": 1793562872475,
+            "step": 0,
+            "model_id": "m-cfe1cf1fc92c465a9532715855d9c6eb",
+            "run_id": "60ff490a1d5b49848423be2554a72610"
+          }
+        ]
+      }
+    },
+    {
+      "info": {
+        "model_id": "m-25e6868577464879911602f4b80fc6f5",
+        "experiment_id": "3",
+        "name": "model",
+        "creation_timestamp_ms": 1793562855885,
+        "last_updated_timestamp_ms": 1793562871232,
+        "artifact_uri": "mlflow-artifacts:/3/models/m-25e6868577464879911602f4b80fc6f5/artifacts",
+        "status": "LOGGED_MODEL_READY",
+        "model_type": "",
+        "source_run_id": "e410562a057447fd8559377c508a676d",
+        "tags": [
+          {
+            "key": "mlflow.modelVersions",
+            "value": "[{\"name\": \"late_risk\", \"version\": 1}, {\"name\": \"late_risk\", \"version\": \"1\"}]"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          }
+        ]
+      },
+      "data": {
+        "params": [
+          {
+            "key": "C",
+            "value": "0.01"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "class_weight",
+            "value": "None"
+          },
+          {
+            "key": "family",
+            "value": "linear"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "max_iter",
+            "value": "3000"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          },
+          {
+            "key": "reference_blend_rule_definition",
+            "value": "50/50 mean of the model's risk percentile and the remaining-slack percentile, both scored against the fitting orders' distributions (Winnie's Task 4 method)"
+          },
+          {
+            "key": "reference_blend_rule_hover",
+            "value": "Half the model's risk percentile plus half the remaining-slack percentile; this is the order the Actions list uses."
+          },
+          {
+            "key": "reference_blend_rule_label",
+            "value": "Blend, monthly refits"
+          },
+          {
+            "key": "reference_blend_rule_role",
+            "value": "context"
+          },
+          {
+            "key": "reference_blend_rule_short",
+            "value": "50/50 blend of the model and remaining slack, refitted monthly (what the Actions list uses)."
+          },
+          {
+            "key": "reference_deadline_rule_definition",
+            "value": "rank by promised_days - handover_days (fewest days left before the promise first); review the top 10% per purchase month"
+          },
+          {
+            "key": "reference_deadline_rule_hover",
+            "value": "Promised days minus days already elapsed; fewest first."
+          },
+          {
+            "key": "reference_deadline_rule_label",
+            "value": "Closest to deadline"
+          },
+          {
+            "key": "reference_deadline_rule_role",
+            "value": "context"
+          },
+          {
+            "key": "reference_deadline_rule_short",
+            "value": "Operations rule: parcels with the fewest days left go first."
+          },
+          {
+            "key": "reference_keys",
+            "value": "deadline_rule,slack_rule,blend_rule,random_rule"
+          },
+          {
+            "key": "reference_random_rule_definition",
+            "value": "a random order; PR-AUC equals the late rate"
+          },
+          {
+            "key": "reference_random_rule_hover",
+            "value": "Shuffle the parcels; a random order scores PR-AUC equal to the late rate."
+          },
+          {
+            "key": "reference_random_rule_label",
+            "value": "Random order"
+          },
+          {
+            "key": "reference_random_rule_role",
+            "value": "floor"
+          },
+          {
+            "key": "reference_random_rule_short",
+            "value": "Random order"
+          },
+          {
+            "key": "reference_slack_rule_definition",
+            "value": "rank by promised_days - handover_days - route_transit_90d_at_handover (median route transit from the fitting rows fills missing values); review the top 10% per purchase month"
+          },
+          {
+            "key": "reference_slack_rule_hover",
+            "value": "Remaining slack at handover = days left before the promised date at handover, minus the route's usual carrier time (last 90 days)."
+          },
+          {
+            "key": "reference_slack_rule_label",
+            "value": "Remaining slack"
+          },
+          {
+            "key": "reference_slack_rule_role",
+            "value": "headline"
+          },
+          {
+            "key": "reference_slack_rule_short",
+            "value": "Operations rule: parcels with the least remaining slack go first."
+          },
+          {
+            "key": "solver",
+            "value": "lbfgs"
+          },
+          {
+            "key": "test_gap_method",
+            "value": "pooled test gap; 95% interval = 2.5th-97.5th percentile of 2,000 paired bootstrap resamples of the 15 purchase weeks (seed 42); a gap counts as real only when the interval excludes zero; otherwise level. Model selection on validation still uses the one-SE rule."
+          }
+        ],
+        "metrics": [
+          {
+            "key": "test_precision_top10pct",
+            "value": 0.19594594594594594,
+            "timestamp": 1793562854958,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "test_recall_top10pct",
+            "value": 0.5610119047619048,
+            "timestamp": 1793562854958,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "test_f1_top10pct",
+            "value": 0.29044684129429893,
+            "timestamp": 1793562854958,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "test_mcc_top10pct",
+            "value": 0.29232139415852676,
+            "timestamp": 1793562854958,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "test_roc_auc",
+            "value": 0.8634053180761474,
+            "timestamp": 1793562854958,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "test_pr_auc",
+            "value": 0.4886741903468081,
+            "timestamp": 1793562854958,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "test_blend_mean_warning_days",
+            "value": 6.734375,
+            "timestamp": 1793562854958,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "test_slack_mean_warning_days",
+            "value": 4.371666666666667,
+            "timestamp": 1793562854958,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "test_blend_caught",
+            "value": 256,
+            "timestamp": 1793562854958,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "test_blend_caught_3plus",
+            "value": 152,
+            "timestamp": 1793562854958,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "test_model_caught_top10pct",
+            "value": 377,
+            "timestamp": 1793562854958,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "test_blend_caught_top10pct",
+            "value": 411,
+            "timestamp": 1793562854958,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_deadline_rule_validation_window_precision",
+            "value": 0.13797634691195795,
+            "timestamp": 1793562855019,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_deadline_rule_validation_window_recall",
+            "value": 0.33980582524271846,
+            "timestamp": 1793562855019,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_deadline_rule_validation_window_f1",
+            "value": 0.19626168224299065,
+            "timestamp": 1793562855019,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_deadline_rule_validation_window_mcc",
+            "value": 0.16437358336840563,
+            "timestamp": 1793562855019,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_deadline_rule_validation_window_roc_auc",
+            "value": 0.6983733103586947,
+            "timestamp": 1793562855019,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_deadline_rule_validation_window_pr_auc",
+            "value": 0.27716597086661726,
+            "timestamp": 1793562855019,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_deadline_rule_validation_mean_precision",
+            "value": 0.15795006570302234,
+            "timestamp": 1793562855143,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_deadline_rule_validation_mean_recall",
+            "value": 0.19243612913125635,
+            "timestamp": 1793562855143,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_deadline_rule_validation_mean_f1",
+            "value": 0.15791557311993748,
+            "timestamp": 1793562855143,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_deadline_rule_validation_mean_mcc",
+            "value": 0.07326469134764876,
+            "timestamp": 1793562855143,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_deadline_rule_validation_mean_roc_auc",
+            "value": 0.5805943939699805,
+            "timestamp": 1793562855143,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_deadline_rule_validation_mean_pr_auc",
+            "value": 0.22467536090871007,
+            "timestamp": 1793562855143,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_deadline_rule_test_pr_auc",
+            "value": 0.48693453580031665,
+            "timestamp": 1793562855158,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_deadline_rule_test_gap_vs_headline",
+            "value": -0.03244595479235779,
+            "timestamp": 1793562855170,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_deadline_rule_test_gap_low_vs_headline",
+            "value": -0.08138279595321908,
+            "timestamp": 1793562855170,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_deadline_rule_test_gap_high_vs_headline",
+            "value": -0.006850081728553789,
+            "timestamp": 1793562855170,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_slack_rule_validation_window_precision",
+            "value": 0.1747700394218134,
+            "timestamp": 1793562855220,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_slack_rule_validation_window_recall",
+            "value": 0.43042071197411,
+            "timestamp": 1793562855220,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_slack_rule_validation_window_f1",
+            "value": 0.24859813084112153,
+            "timestamp": 1793562855220,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_slack_rule_validation_window_mcc",
+            "value": 0.22651915749156915,
+            "timestamp": 1793562855220,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_slack_rule_validation_window_roc_auc",
+            "value": 0.7946648326016159,
+            "timestamp": 1793562855220,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_slack_rule_validation_window_pr_auc",
+            "value": 0.35388895243940505,
+            "timestamp": 1793562855220,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_slack_rule_validation_mean_precision",
+            "value": 0.28488830486202366,
+            "timestamp": 1793562855336,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_slack_rule_validation_mean_recall",
+            "value": 0.29939641628345814,
+            "timestamp": 1793562855336,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_slack_rule_validation_mean_f1",
+            "value": 0.26590377280944455,
+            "timestamp": 1793562855336,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_slack_rule_validation_mean_mcc",
+            "value": 0.20084041248237025,
+            "timestamp": 1793562855336,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_slack_rule_validation_mean_roc_auc",
+            "value": 0.6971096682275455,
+            "timestamp": 1793562855336,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_slack_rule_validation_mean_pr_auc",
+            "value": 0.3278710565985977,
+            "timestamp": 1793562855336,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_slack_rule_test_precision_top10pct",
+            "value": 0.20686070686070687,
+            "timestamp": 1793562855353,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_slack_rule_test_recall_top10pct",
+            "value": 0.5922619047619048,
+            "timestamp": 1793562855353,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_slack_rule_test_f1_top10pct",
+            "value": 0.3066255778120185,
+            "timestamp": 1793562855353,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_slack_rule_test_mcc_top10pct",
+            "value": 0.3121388305869604,
+            "timestamp": 1793562855353,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_slack_rule_test_roc_auc",
+            "value": 0.8757721127841156,
+            "timestamp": 1793562855353,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_slack_rule_test_pr_auc",
+            "value": 0.5193804905926744,
+            "timestamp": 1793562855353,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_blend_rule_validation_window_precision",
+            "value": 0.20367936925098554,
+            "timestamp": 1793562855388,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_blend_rule_validation_window_recall",
+            "value": 0.5016181229773463,
+            "timestamp": 1793562855388,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_blend_rule_validation_window_f1",
+            "value": 0.2897196261682243,
+            "timestamp": 1793562855388,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_blend_rule_validation_window_mcc",
+            "value": 0.2753478228740548,
+            "timestamp": 1793562855388,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_blend_rule_validation_window_roc_auc",
+            "value": 0.8263863458917076,
+            "timestamp": 1793562855388,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_blend_rule_validation_window_pr_auc",
+            "value": 0.39008720850411016,
+            "timestamp": 1793562855388,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_blend_rule_validation_mean_precision",
+            "value": 0.34770039421813403,
+            "timestamp": 1793562855484,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_blend_rule_validation_mean_recall",
+            "value": 0.36014310360677443,
+            "timestamp": 1793562855484,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_blend_rule_validation_mean_f1",
+            "value": 0.32228418160675626,
+            "timestamp": 1793562855484,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_blend_rule_validation_mean_mcc",
+            "value": 0.26735496682051435,
+            "timestamp": 1793562855484,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_blend_rule_validation_mean_roc_auc",
+            "value": 0.7595591305411371,
+            "timestamp": 1793562855484,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_blend_rule_validation_mean_pr_auc",
+            "value": 0.38305639391981583,
+            "timestamp": 1793562855484,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_blend_rule_test_pr_auc",
+            "value": 0.5219604493187078,
+            "timestamp": 1793562855505,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_blend_rule_test_gap_vs_headline",
+            "value": 0.002579958726033338,
+            "timestamp": 1793562855541,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_blend_rule_test_gap_low_vs_headline",
+            "value": -0.01127716536239094,
+            "timestamp": 1793562855541,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_blend_rule_test_gap_high_vs_headline",
+            "value": 0.023028902002465282,
+            "timestamp": 1793562855541,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_random_rule_validation_window_pr_auc",
+            "value": 0.04065789473684211,
+            "timestamp": 1793562855643,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_random_rule_validation_mean_pr_auc",
+            "value": 0.10665038879925773,
+            "timestamp": 1793562855727,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "reference_random_rule_test_pr_auc",
+            "value": 0.03494539781591264,
+            "timestamp": 1793562855747,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "train_apparent_orders",
+            "value": 75039,
+            "timestamp": 1793562855781,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "train_apparent_late_orders",
+            "value": 5333,
+            "timestamp": 1793562855781,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "train_apparent_late_rate",
+            "value": 0.0710697104172497,
+            "timestamp": 1793562855781,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "train_apparent_pr_auc",
+            "value": 0.3744031261205505,
+            "timestamp": 1793562855781,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "train_apparent_roc_auc",
+            "value": 0.8128915896956066,
+            "timestamp": 1793562855781,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "train_apparent_precision_top10pct",
+            "value": 0.27139624650605615,
+            "timestamp": 1793562855800,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "train_apparent_recall_top10pct",
+            "value": 0.38233639602475156,
+            "timestamp": 1793562855800,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "train_apparent_f1_top10pct",
+            "value": 0.3174529036275884,
+            "timestamp": 1793562855800,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          },
+          {
+            "key": "train_apparent_mcc_top10pct",
+            "value": 0.26006135964286414,
+            "timestamp": 1793562855800,
+            "step": 0,
+            "model_id": "m-25e6868577464879911602f4b80fc6f5",
+            "run_id": "e410562a057447fd8559377c508a676d"
+          }
+        ]
+      }
+    },
+    {
+      "info": {
+        "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+        "experiment_id": "2",
+        "name": "model",
+        "creation_timestamp_ms": 1793560829062,
+        "last_updated_timestamp_ms": 1793560833473,
+        "artifact_uri": "mlflow-artifacts:/2/models/m-e9ca3fa0a9fa4c2180b913ea4a4c9acf/artifacts",
+        "status": "LOGGED_MODEL_READY",
+        "model_type": "",
+        "source_run_id": "55eca5c41a354af29dd0430401325412",
+        "tags": [
+          {
+            "key": "mlflow.modelVersions",
+            "value": "[{\"name\": \"handover_eta\", \"version\": 1}, {\"name\": \"handover_eta\", \"version\": \"1\"}]"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          }
+        ]
+      },
+      "data": {
+        "params": [
+          {
+            "key": "alpha",
+            "value": "1000.0"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "family",
+            "value": "ridge"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          },
+          {
+            "key": "reference_elapsed_plus_route_baseline_definition",
+            "value": "handover_days + route_transit_90d_at_handover (median route transit from the fitting rows fills missing values)"
+          },
+          {
+            "key": "reference_elapsed_plus_route_baseline_hover",
+            "value": "Days to reach the carrier, plus the route's average carrier-to-customer days over the last 90 days."
+          },
+          {
+            "key": "reference_elapsed_plus_route_baseline_label",
+            "value": "Days so far + route time"
+          },
+          {
+            "key": "reference_elapsed_plus_route_baseline_role",
+            "value": "headline"
+          },
+          {
+            "key": "reference_elapsed_plus_route_baseline_short",
+            "value": "Operations rule: days so far + the route's average carrier time."
+          },
+          {
+            "key": "reference_keys",
+            "value": "elapsed_plus_route_baseline,mean_baseline"
+          },
+          {
+            "key": "reference_mean_baseline_definition",
+            "value": "predict the training mean of delivery_days for every order"
+          },
+          {
+            "key": "reference_mean_baseline_hover",
+            "value": "Predict the training-average delivery time for every order and ignore the route and order details."
+          },
+          {
+            "key": "reference_mean_baseline_label",
+            "value": "Predict the average for everyone"
+          },
+          {
+            "key": "reference_mean_baseline_role",
+            "value": "floor"
+          },
+          {
+            "key": "reference_mean_baseline_short",
+            "value": "Predict the average for everyone"
+          }
+        ],
+        "metrics": [
+          {
+            "key": "test_overall_mae",
+            "value": 4.199441288329846,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "test_overall_rmse",
+            "value": 5.656753668614396,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "test_overall_r2",
+            "value": 0.08536824868392057,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "test_overall_mean_signed_error",
+            "value": 3.120053851252587,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "test_month_2018-05_mae",
+            "value": 4.237641112620275,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "test_month_2018-05_rmse",
+            "value": 5.506973586233116,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "test_month_2018-05_r2",
+            "value": 0.3661877713014624,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "test_month_2018-05_mean_signed_error",
+            "value": 2.616802907070134,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "test_month_2018-06_mae",
+            "value": 5.048601419637695,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "test_month_2018-06_rmse",
+            "value": 6.673878405781988,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "test_month_2018-06_r2",
+            "value": -0.018995630917188366,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "test_month_2018-06_mean_signed_error",
+            "value": 3.9786467110366845,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "test_month_2018-07_mae",
+            "value": 4.340477624180272,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "test_month_2018-07_rmse",
+            "value": 5.84804006913547,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "test_month_2018-07_r2",
+            "value": 0.11367638879302977,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "test_month_2018-07_mean_signed_error",
+            "value": 3.1479252945359093,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "test_month_2018-08_mae",
+            "value": 3.243326318329767,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "test_month_2018-08_rmse",
+            "value": 4.246288647593564,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "test_month_2018-08_r2",
+            "value": 0.043407951593379956,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "test_month_2018-08_mean_signed_error",
+            "value": 2.3295245616416316,
+            "timestamp": 1793560828888,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_elapsed_plus_route_baseline_validation_window_mae",
+            "value": 3.4690186574636823,
+            "timestamp": 1793560828913,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_elapsed_plus_route_baseline_validation_window_rmse",
+            "value": 5.576592993111654,
+            "timestamp": 1793560828913,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_elapsed_plus_route_baseline_validation_window_r2",
+            "value": 0.4567410556333678,
+            "timestamp": 1793560828913,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_elapsed_plus_route_baseline_validation_mean_mae",
+            "value": 5.303855463832328,
+            "timestamp": 1793560828951,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_elapsed_plus_route_baseline_validation_mean_rmse",
+            "value": 8.39601559171469,
+            "timestamp": 1793560828951,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_elapsed_plus_route_baseline_validation_mean_r2",
+            "value": 0.3369891462968684,
+            "timestamp": 1793560828951,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_elapsed_plus_route_baseline_test_mae",
+            "value": 3.761730640593596,
+            "timestamp": 1793560828960,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_elapsed_plus_route_baseline_test_rmse",
+            "value": 5.240864469977945,
+            "timestamp": 1793560828960,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_elapsed_plus_route_baseline_test_r2",
+            "value": 0.21491334145391483,
+            "timestamp": 1793560828960,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_elapsed_plus_route_baseline_test_mean_signed_error",
+            "value": 2.446611704773747,
+            "timestamp": 1793560828960,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_mean_baseline_validation_window_mae",
+            "value": 5.15632607331636,
+            "timestamp": 1793560828975,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_mean_baseline_validation_window_rmse",
+            "value": 7.567500758878718,
+            "timestamp": 1793560828975,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_mean_baseline_validation_window_r2",
+            "value": -0.0004005787580894,
+            "timestamp": 1793560828975,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_mean_baseline_validation_mean_mae",
+            "value": 7.214693687035944,
+            "timestamp": 1793560829011,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_mean_baseline_validation_mean_rmse",
+            "value": 10.670604354536737,
+            "timestamp": 1793560829011,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_mean_baseline_validation_mean_r2",
+            "value": -0.07818983160614508,
+            "timestamp": 1793560829011,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_mean_baseline_test_mae",
+            "value": 6.2672889519978074,
+            "timestamp": 1793560829020,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_mean_baseline_test_rmse",
+            "value": 7.435996165397096,
+            "timestamp": 1793560829020,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_mean_baseline_test_r2",
+            "value": -0.5804838183189276,
+            "timestamp": 1793560829020,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "reference_mean_baseline_test_mean_signed_error",
+            "value": 4.5064980675785975,
+            "timestamp": 1793560829020,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "train_apparent_orders",
+            "value": 75039,
+            "timestamp": 1793560829030,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "train_apparent_mae",
+            "value": 4.594129183597787,
+            "timestamp": 1793560829030,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "train_apparent_rmse",
+            "value": 7.727741887122072,
+            "timestamp": 1793560829030,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "train_apparent_r2",
+            "value": 0.3771997314243539,
+            "timestamp": 1793560829030,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          },
+          {
+            "key": "train_apparent_mean_signed_error",
+            "value": 5.2571772930610435e-15,
+            "timestamp": 1793560829030,
+            "step": 0,
+            "model_id": "m-e9ca3fa0a9fa4c2180b913ea4a4c9acf",
+            "run_id": "55eca5c41a354af29dd0430401325412"
+          }
+        ]
+      }
+    },
+    {
+      "info": {
+        "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+        "experiment_id": "1",
+        "name": "model",
+        "creation_timestamp_ms": 1793560470346,
+        "last_updated_timestamp_ms": 1793560475811,
+        "artifact_uri": "mlflow-artifacts:/1/models/m-5e65d6f2225545bfb49e43aa83fd4e67/artifacts",
+        "status": "LOGGED_MODEL_READY",
+        "model_type": "",
+        "source_run_id": "788a2022afa6403eac54101217330489",
+        "tags": [
+          {
+            "key": "mlflow.modelVersions",
+            "value": "[{\"name\": \"checkout_eta\", \"version\": 1}, {\"name\": \"checkout_eta\", \"version\": \"1\"}]"
+          },
+          {
+            "key": "mlflow.source.git.branch",
+            "value": "olist-dashboard"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "cb56e6cfc1d84f49b500c039b69bea0725feda98"
+          },
+          {
+            "key": "mlflow.source.git.repoURL",
+            "value": "https://github.com/YuanJiayi/Team6_IT5006_Ecommerce_Analytics_AY2627Sem1.git"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/Users/joshualum/Documents/VSCode/IT5006_Grp_6-olist-dashboard/src/phase3/registry.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.user",
+            "value": "joshualum"
+          }
+        ]
+      },
+      "data": {
+        "params": [
+          {
+            "key": "alpha",
+            "value": "1000.0"
+          },
+          {
+            "key": "categorical_encoder",
+            "value": "one_hot"
+          },
+          {
+            "key": "family",
+            "value": "ridge"
+          },
+          {
+            "key": "log_features",
+            "value": "total_price,total_freight,distance_km,total_weight_g,total_volume_cm3"
+          },
+          {
+            "key": "numeric_imputer",
+            "value": "median"
+          },
+          {
+            "key": "numeric_scaler",
+            "value": "standard"
+          },
+          {
+            "key": "purchase_hour",
+            "value": "sin_cos"
+          },
+          {
+            "key": "random_state",
+            "value": "42"
+          },
+          {
+            "key": "reference_keys",
+            "value": "route_typical_days,mean_baseline"
+          },
+          {
+            "key": "reference_mean_baseline_definition",
+            "value": "predict the training mean of delivery_days for every order"
+          },
+          {
+            "key": "reference_mean_baseline_hover",
+            "value": "Predict the training-average delivery time for every order and ignore the route and order details."
+          },
+          {
+            "key": "reference_mean_baseline_label",
+            "value": "Predict the average for everyone"
+          },
+          {
+            "key": "reference_mean_baseline_role",
+            "value": "floor"
+          },
+          {
+            "key": "reference_mean_baseline_short",
+            "value": "Predict the average for everyone"
+          },
+          {
+            "key": "reference_route_typical_days_definition",
+            "value": "route_typical_days: average purchase-to-delivery days on this seller-state → customer-state route, from all orders delivered before this purchase, shrunk toward the overall average (20 pseudo-orders); the fitting rows' route median fills missing values"
+          },
+          {
+            "key": "reference_route_typical_days_hover",
+            "value": "Average purchase-to-delivery days on this route (seller's state → customer's state), from all earlier delivered orders."
+          },
+          {
+            "key": "reference_route_typical_days_label",
+            "value": "Route's average so far"
+          },
+          {
+            "key": "reference_route_typical_days_role",
+            "value": "headline"
+          },
+          {
+            "key": "reference_route_typical_days_short",
+            "value": "Operations rule: the route's average delivery time."
+          }
+        ],
+        "metrics": [
+          {
+            "key": "test_overall_mae",
+            "value": 5.114008700075504,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_overall_rmse",
+            "value": 6.54266726698552,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_overall_r2",
+            "value": -0.22354911797964183,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_overall_mean_signed_error",
+            "value": 3.7680896094337917,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-05_mae",
+            "value": 4.4798116834196495,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-05_rmse",
+            "value": 5.76851024404619,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-05_r2",
+            "value": 0.3045563215992235,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-05_mean_signed_error",
+            "value": 2.7160391290253068,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-06_mae",
+            "value": 5.74263511874263,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-06_rmse",
+            "value": 7.288014128945431,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-06_r2",
+            "value": -0.21516192765137165,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-06_mean_signed_error",
+            "value": 4.519956230151496,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-07_mae",
+            "value": 5.266357456564887,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-07_rmse",
+            "value": 6.74623707464125,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-07_r2",
+            "value": -0.17949155998761834,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-07_mean_signed_error",
+            "value": 3.6820722744553818,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-08_mae",
+            "value": 4.439001861141237,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-08_rmse",
+            "value": 5.606463150201919,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-08_r2",
+            "value": -0.6675761888414184,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "test_month_2018-08_mean_signed_error",
+            "value": 3.2561716154755285,
+            "timestamp": 1793560470180,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_validation_window_mae",
+            "value": 4.303059265349597,
+            "timestamp": 1793560470204,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_validation_window_rmse",
+            "value": 6.725403366241032,
+            "timestamp": 1793560470204,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_validation_window_r2",
+            "value": 0.20985706400145887,
+            "timestamp": 1793560470204,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_validation_mean_mae",
+            "value": 6.153824488078483,
+            "timestamp": 1793560470242,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_validation_mean_rmse",
+            "value": 9.646301398629863,
+            "timestamp": 1793560470242,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_validation_mean_r2",
+            "value": 0.12004339212075195,
+            "timestamp": 1793560470242,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_test_mae",
+            "value": 5.199268056863502,
+            "timestamp": 1793560470249,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_test_rmse",
+            "value": 6.478870243856018,
+            "timestamp": 1793560470249,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_test_r2",
+            "value": -0.19980399517060943,
+            "timestamp": 1793560470249,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_route_typical_days_test_mean_signed_error",
+            "value": 3.6484606512380644,
+            "timestamp": 1793560470249,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_validation_window_mae",
+            "value": 5.15632607331636,
+            "timestamp": 1793560470263,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_validation_window_rmse",
+            "value": 7.567500758878718,
+            "timestamp": 1793560470263,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_validation_window_r2",
+            "value": -0.0004005787580894,
+            "timestamp": 1793560470263,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_validation_mean_mae",
+            "value": 7.214693687035944,
+            "timestamp": 1793560470298,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_validation_mean_rmse",
+            "value": 10.670604354536737,
+            "timestamp": 1793560470298,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_validation_mean_r2",
+            "value": -0.07818983160614508,
+            "timestamp": 1793560470298,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_test_mae",
+            "value": 6.2672889519978074,
+            "timestamp": 1793560470305,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_test_rmse",
+            "value": 7.435996165397096,
+            "timestamp": 1793560470305,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_test_r2",
+            "value": -0.5804838183189276,
+            "timestamp": 1793560470305,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "reference_mean_baseline_test_mean_signed_error",
+            "value": 4.5064980675785975,
+            "timestamp": 1793560470305,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "train_apparent_orders",
+            "value": 75039,
+            "timestamp": 1793560470314,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "train_apparent_mae",
+            "value": 5.254272497709825,
+            "timestamp": 1793560470314,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "train_apparent_rmse",
+            "value": 8.437824310042803,
+            "timestamp": 1793560470314,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "train_apparent_r2",
+            "value": 0.2574861955881473,
+            "timestamp": 1793560470314,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          },
+          {
+            "key": "train_apparent_mean_signed_error",
+            "value": 1.1818801170942132e-14,
+            "timestamp": 1793560470314,
+            "step": 0,
+            "model_id": "m-5e65d6f2225545bfb49e43aa83fd4e67",
+            "run_id": "788a2022afa6403eac54101217330489"
+          }
+        ]
+      }
+    }
+  ]
+}
