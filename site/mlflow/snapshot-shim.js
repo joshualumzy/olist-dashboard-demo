@@ -18,6 +18,22 @@
 (function () {
   "use strict";
 
+  // SNAPSHOT: first-visit defaults so the saved pages are visible at once: MLflow
+  // Assistant panel closed (it needs a live server) and the Model Registry UI promo
+  // dismissed. Keys are MLflow 3.18's useLocalStorage keys (`<key>_v<version>`);
+  // a visitor's own later choice is kept.
+  try {
+    [
+      ["mlflow.assistant.panelOpen_v1", "false"],
+      ["mlflow.assistant.fab.autoOpenedOnFirstLoad_v1", "true"],
+      ["_mlflow_model_registry_promo_modal_dismissed_v1", "true"]
+    ].forEach(function (pair) {
+      if (window.localStorage.getItem(pair[0]) === null) window.localStorage.setItem(pair[0], pair[1]);
+    });
+  } catch (error) {
+    // Storage blocked: MLflow just shows its first-visit panels.
+  }
+
   var INDEX_URL = new URL("../snapshot/mlflow/api/index.json", document.baseURI).href;
   var nativeFetch = window.fetch ? window.fetch.bind(window) : null;
   if (!nativeFetch) return;
