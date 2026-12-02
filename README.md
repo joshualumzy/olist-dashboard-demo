@@ -57,7 +57,9 @@ npm test                   # serves the repo statically and clicks through all f
 
 Passes only when no console error, page error, failed request or snapshot
 missing-file error occurs. Batch B added checks for the demo banner, the About
-dialog and a 390 px-wide mobile viewport (banner fits, no horizontal scroll).
+dialog and a 390 px-wide phone viewport (no tab scrolls sideways, the header
+logo clears the date). The address checks cover each tab's `#overview` / `#ask` /
+`#actions` / `#models` address, opening a tab or model from its address, and Back.
 The Ask checks cover the 4 saved chats in the first-load sidebar, the 3 other
 saved questions as buttons, one chat per suggestion (a repeat click reopens it),
 history surviving a reload in the browser's localStorage, deleting a chat,
@@ -103,6 +105,10 @@ All edits are small, marked `SNAPSHOT:` in the code:
 - SNAPSHOT: `capture/capture.mjs` — the `--mlflow-only` path: starts MLflow 3.18 on a
   copy of the team's `mlflow.db`, records API responses, downloads the artifact files
   and rewrites the Models tab links to the copy.
+
+- Phone layout and tab addresses (`site/index.html`, `site/overview.js`,
+  `site/monitor.js`, `site/actions.js`): fixed here first, then applied to the team
+  repo too (commit f7cdebf), so this page still matches the original code.
 
 Nothing else in `site/` was changed. No raw data, API keys or database files are included in this repo.
 
