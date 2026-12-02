@@ -41,17 +41,6 @@
     return prefix + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
   }
 
-  function cleanSeedIds(ids) {
-    if (!Array.isArray(ids)) return [];
-    const result = [];
-    ids.forEach(function (id) {
-      if (typeof id === "string" && id.length <= 120 && result.indexOf(id) === -1) {
-        result.push(id);
-      }
-    });
-    return result;
-  }
-
   function emptyChat(date, id, updatedAt) {
     return {
       id: id || makeId("chat"),
@@ -348,100 +337,15 @@
     return chat.turns.some(function (turn) { return turn.status === "loading"; });
   }
 
-  function seedTimestamp(askedAt, asOf, index, total) {
-    const asked = Date.parse(String(askedAt || ""));
-    const base = isFinite(asked) ? asked : Date.parse(String(asOf || "") + "T00:00:00Z");
-    const safeBase = isFinite(base) ? base : 0;
-    return safeBase + Math.max(0, total - index) * 1000;
-  }
-
-  function chatFromSeed(seed, asOf, index, total, askedAt) {
-    if (!seed || typeof seed !== "object") return null;
-    const id = typeof seed.id === "string" ? seed.id : null;
-    const question = typeof seed.question === "string" ? seed.question : "";
-    if (!id || !question.trim()) return null;
-    // SNAPSHOT: a seed may also carry a saved refusal (seed-7 in the snapshot file).
-    const payload = seed.refused
-      ? compactPayload({ refused: true, refusal: seed.refusal, as_of: asOf })
-      : compactPayload({ ok: true, as_of: asOf, answer: seed.answer });
-    if (!payload || (!payload.ok && !payload.refused)) return null;
-    const seedAskedAt = seedTimestamp(askedAt, asOf, index, total);
-    return sanitizeChat({
-      id: id,
-      date: asOf,
-      title: deriveTitle(question),
-      customTitle: false,
-      updatedAt: seedAskedAt,
-      history: nextHistory([], question, payload),
-      turns: [{
-        id: id + "-turn",
-        question: question,
-        askedAt: seedAskedAt,
-        status: "complete",
-        payload: payload,
-        error: ""
-      }]
-    });
-  }
-
-  function applySeeds(chats, seedPayload, seedsAdded) {
-    const current = Array.isArray(chats) ? chats : [];
-    const added = cleanSeedIds(seedsAdded);
-    const seen = Object.create(null);
-    added.forEach(function (id) { seen[id] = true; });
-    const payload = seedPayload && typeof seedPayload === "object" ? seedPayload : {};
-    const asOf = ISO_RE.test(String(payload.as_of || "")) ? payload.as_of : null;
-    if (!asOf || !Array.isArray(payload.chats)) {
-      return { chats: current, seedsAdded: added };
-    }
-    const present = Object.create(null);
-    current.forEach(function (chat) {
-      if (chat && typeof chat.id === "string") present[chat.id] = true;
-    });
-    const result = current.slice();
-    const total = payload.chats.length;
-    const askedAt = typeof payload.asked_at === "string" ? payload.asked_at : "";
-    let changed = false;
-    payload.chats.forEach(function (seed, index) {
-      const id = seed && typeof seed.id === "string" ? seed.id : null;
-      if (!id) return;
-      // A stored ready-made chat nobody has continued or renamed mirrors the current file.
-      const storedIndex = present[id] ? result.findIndex(function (chat) { return chat.id === id; }) : -1;
-      const stored = storedIndex >= 0 ? result[storedIndex] : null;
-      if (stored && stored.turns.length === 1 && !stored.customTitle) {
-        const fresh = chatFromSeed(seed, asOf, index, total, askedAt);
-        if (fresh && JSON.stringify(fresh) !== JSON.stringify(stored)) {
-          result[storedIndex] = fresh;
-          changed = true;
-        }
-      }
-      if (seen[id]) return;
-      if (present[id]) {
-        seen[id] = true;
-        added.push(id);
-        return;
-      }
-      const chat = chatFromSeed(seed, asOf, index, total, askedAt);
-      if (!chat) return;
-      result.push(chat);
-      present[id] = true;
-      seen[id] = true;
-      added.push(id);
-      changed = true;
-    });
-    return { chats: result, seedsAdded: added, changed: changed };
-  }
-
-  function serialize(chats, activeChatId, seedsAdded) {
+  function serialize(chats, activeChatId) {
     return JSON.stringify({
       version: STORE_VERSION,
       activeChatId: activeChatId || null,
-      seedsAdded: cleanSeedIds(seedsAdded),
       chats: chats
     });
   }
 
-  function pruneChats(chats, activeChatId, maxChats, maxChars, seedsAdded) {
+  function pruneChats(chats, activeChatId, maxChats, maxChars) {
     const limitChats = Math.max(1, maxChats || MAX_CHATS);
     const limitChars = Math.max(1000, maxChars || MAX_STORE_CHARS);
     let keep = chats.slice().sort(function (a, b) { return b.updatedAt - a.updatedAt; });
@@ -456,7 +360,7 @@
       keep = protectedChats.concat(others.slice(0, room))
         .sort(function (a, b) { return b.updatedAt - a.updatedAt; });
     }
-    let json = serialize(keep, activeChatId, seedsAdded);
+    let json = serialize(keep, activeChatId);
     let pruned = keep.length !== chats.length;
     while (json.length > limitChars && keep.length > 1) {
       let dropIndex = -1;
@@ -469,14 +373,14 @@
       if (dropIndex === -1) break;
       keep.splice(dropIndex, 1);
       pruned = true;
-      json = serialize(keep, activeChatId, seedsAdded);
+      json = serialize(keep, activeChatId);
     }
     if (json.length > limitChars && keep.length === 1) {
       const chat = keep[0];
       while (json.length > limitChars && chat.turns.length > 1) {
         chat.turns.shift();
         pruned = true;
-        json = serialize(keep, activeChatId, seedsAdded);
+        json = serialize(keep, activeChatId);
       }
     }
     return { chats: keep, pruned: pruned };
@@ -484,21 +388,20 @@
 
   function saveStore(storage, chats, activeChatId, options) {
     const opts = options || {};
-    const seedsAdded = cleanSeedIds(opts.seedsAdded);
     const base = chats.filter(function (chat) {
       return chat.turns.length > 0 || chat.id === activeChatId;
     });
     const working = base.map(function (chat) {
       return JSON.parse(JSON.stringify(chat));
     });
-    let pruned = pruneChats(working, activeChatId, opts.maxChats, opts.maxChars, seedsAdded);
+    let pruned = pruneChats(working, activeChatId, opts.maxChats, opts.maxChars);
     let keep = pruned.chats;
     let attempts = 0;
     while (attempts < 6) {
       attempts += 1;
       try {
-        storage.setItem(opts.key || STORAGE_KEY, serialize(keep, activeChatId, seedsAdded));
-        return { ok: true, chats: keep, seedsAdded: seedsAdded, pruned: pruned.pruned, error: null };
+        storage.setItem(opts.key || STORAGE_KEY, serialize(keep, activeChatId));
+        return { ok: true, chats: keep, pruned: pruned.pruned, error: null };
       } catch (error) {
         if (keep.length > 1) {
           let dropIndex = -1;
@@ -518,10 +421,10 @@
           keep[0].turns.shift();
           continue;
         }
-        return { ok: false, chats: base, seedsAdded: seedsAdded, pruned: true, error: error };
+        return { ok: false, chats: base, pruned: true, error: error };
       }
     }
-    return { ok: false, chats: base, seedsAdded: seedsAdded, pruned: true, error: new Error("storage retry limit reached") };
+    return { ok: false, chats: base, pruned: true, error: new Error("storage retry limit reached") };
   }
 
   function sanitizeTurn(raw) {
@@ -572,13 +475,13 @@
     try {
       raw = storage.getItem(STORAGE_KEY);
     } catch (error) {
-      return { ok: false, chats: [], activeChatId: null, seedsAdded: [], error: error };
+      return { ok: false, chats: [], activeChatId: null, error: error };
     }
-    if (!raw) return { ok: true, chats: [], activeChatId: null, seedsAdded: [], error: null };
+    if (!raw) return { ok: true, chats: [], activeChatId: null, error: null };
     try {
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.chats)) {
-        return { ok: false, chats: [], activeChatId: null, seedsAdded: [], error: new Error("invalid chat store") };
+        return { ok: false, chats: [], activeChatId: null, error: new Error("invalid chat store") };
       }
       const chats = parsed.chats.map(sanitizeChat).filter(Boolean);
       const active = chats.filter(function (chat) {
@@ -588,11 +491,10 @@
         ok: true,
         chats: chats,
         activeChatId: active ? active.id : (chats.length ? chats[0].id : null),
-        seedsAdded: cleanSeedIds(parsed.seedsAdded),
         error: null
       };
     } catch (error) {
-      return { ok: false, chats: [], activeChatId: null, seedsAdded: [], error: error };
+      return { ok: false, chats: [], activeChatId: null, error: error };
     }
   }
 
@@ -613,7 +515,6 @@
     renameChat: renameChat,
     removeChat: removeChat,
     applyDateChange: applyDateChange,
-    applySeeds: applySeeds,
     pruneChats: pruneChats,
     saveStore: saveStore,
     loadStore: loadStore
